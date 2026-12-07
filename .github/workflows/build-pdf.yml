@@ -1,0 +1,103 @@
+name: Build PDF Modul Matematika Diskrit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.tex'
+      - '**.cls'
+      - '**.sty'
+      - '**.bib'
+      - 'assets/**'
+      - '.github/workflows/build-pdf.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: diskrit-pdf
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Discover standalone TeX files
+        id: plan
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          roots = [p for p in sorted(pathlib.Path('chapters').glob('*.tex'))
+                   if p.name != 'template-pertemuan.tex'
+                   and re.search(r'(?m)^\s*\\documentclass\b', p.read_text(encoding='utf-8-sig'))]
+          if not roots:
+              raise SystemExit('No standalone TeX documents found. Import project sources first.')
+          print('Documents:', len(roots))
+          pathlib.Path('.diskrit-roots').write_text('\n'.join(p.name for p in roots) + '\n')
+          PY
+      - name: Install cached TeX Live
+        uses: zauguin/install-texlive@fa045554710d6b4e26d4fe1bb398e2f8cf21ce95
+        with:
+          texlive_version: '2026'
+          packages: >-
+            scheme-medium xetex latexmk babel-indonesian hyphen-indonesian
+            fontspec unicode-math lm lm-math pgf pgfplots tcolorbox tikzfill
+            fontawesome5 parskip titlesec needspace fancyhdr lastpage
+            csquotes xurl enumitem etoolbox environ trimspaces pdfcol
+            booktabs caption setspace hyperref listings collection-fontsrecommended
+            collection-latexextra collection-mathscience
+          cache: true
+      - name: Configure Linux font fallback
+        run: |
+          mkdir -p "$HOME/.local/share/fonts"
+          font=$(kpsewhich latinmodern-math.otf)
+          test -n "$font"
+          ln -sf "$font" "$HOME/.local/share/fonts/latinmodern-math.otf"
+          fc-cache -f
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('class/moduluin2026.cls')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace(r'\setmonofont{Consolas}', r'\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Latin Modern Mono}}')
+          s = s.replace(r'\setmathfont{Cambria Math}[range=\mathbb, Scale=1.12]', r'\IfFontExistsTF{Cambria Math}{\setmathfont{Cambria Math}[range=\mathbb, Scale=1.12]}{}')
+          p.write_text(s, encoding='utf-8')
+          PY
+      - name: Compile standalone chapters
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/diskrit-build" output
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            base="${file%.tex}"
+            echo "::group::Build $file"
+            (cd chapters && latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir="$RUNNER_TEMP/diskrit-build" "./$file")
+            pdf="$RUNNER_TEMP/diskrit-build/$base.pdf"
+            test -s "$pdf"
+            test "$(head -c 5 "$pdf")" = '%PDF-'
+            cp "$pdf" "output/$base.pdf"
+            echo "::endgroup::"
+          done < .diskrit-roots
+      - name: Upload diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: latex-build-logs
+          path: "${{ runner.temp }}/diskrit-build/*.log"
+          if-no-files-found: ignore
+      - name: Commit PDFs to output
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            echo "Source changed during build; refusing to publish stale PDFs."
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- output/*.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'chore(latex): update output PDFs [skip ci]'
+          git push origin HEAD:main
