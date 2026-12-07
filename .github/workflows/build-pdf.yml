@@ -51,10 +51,16 @@ jobs:
       - name: Configure Linux font fallback
         run: |
           mkdir -p "$HOME/.local/share/fonts"
-          font=$(kpsewhich latinmodern-math.otf)
-          test -n "$font"
-          ln -sf "$font" "$HOME/.local/share/fonts/latinmodern-math.otf"
-          fc-cache -f
+          # Register both Latin Modern Math and all text/mono OpenType faces.
+          for font_name in latinmodern-math.otf lmmono10-regular.otf lmmono10-italic.otf lmmonolt10-bold.otf lmmonolt10-boldoblique.otf; do
+            font=$(kpsewhich "$font_name")
+            test -f "$font"
+            ln -sf "$font" "$HOME/.local/share/fonts/$font_name"
+          done
+          fc-cache -f "$HOME/.local/share/fonts"
+          fc-list : family | sort -u | grep -i 'Latin Modern'
+          fc-list : family | grep -qi 'Latin Modern Mono'
+          fc-list : family | grep -qi 'Latin Modern Math'
           python3 - <<'PY'
           from pathlib import Path
           p = Path('class/moduluin2026.cls')
