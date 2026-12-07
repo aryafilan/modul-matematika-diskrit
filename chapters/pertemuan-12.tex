@@ -1,0 +1,623 @@
+\documentclass{../class/moduluin2026}
+\usepackage{amsmath,tikz}
+\input{konfigurasi-mandiri}
+
+\judulmodul{Matematika Diskrit}
+\sesi{Pertemuan 12}
+\topik{Aplikasi Prinsip Inklusi--Eksklusi}
+
+\begin{document}
+\modulmainmatter
+
+\begin{coverpekan}{Pertemuan 12}{Aplikasi Inklusi--Eksklusi}{Menghitung objek yang harus menghindari larangan}{Memilih semesta, mengenali pelanggaran, lalu menghitung objek yang memenuhi semua syarat tanpa menghitung ganda.}
+  \begin{itemize}
+    \item Menghitung objek tanpa sifat terlarang
+    \item Solusi bilangan bulat dengan batas atas
+    \item Saringan bilangan prima
+    \item Fungsi surjektif dan pembagian tugas
+    \item \textit{Derangement} dan posisi terlarang
+  \end{itemize}
+\end{coverpekan}
+
+\begin{capaian}
+  Setelah mengikuti pertemuan ini, mahasiswa mampu:
+  \begin{enumerate}
+    \item menentukan semesta dan menyatakan pembatas sebagai sifat terlarang;
+    \item menjelaskan mengapa irisan pelanggaran harus diperhitungkan;
+    \item menghitung solusi bilangan bulat tak negatif dengan batas atas;
+    \item menggunakan penyaringan untuk menghitung bilangan prima;
+    \item menjelaskan dan menghitung fungsi surjektif; serta
+    \item menurunkan dan memakai rumus \textit{derangement} untuk menghitung susunan tanpa titik tetap.
+  \end{enumerate}
+\end{capaian}
+
+\tableofcontents
+\newpage
+
+\section{Dari Gabungan ke Objek yang Memenuhi Semua Syarat}
+
+Pada Pertemuan 11, prinsip inklusi--eksklusi digunakan untuk menghitung \emph{sedikitnya satu} sifat. Pada pertemuan ini, pertanyaan kita dibalik: berapa objek yang \emph{tidak memiliki satu pun} sifat terlarang? Kuncinya adalah menghitung semua objek terlebih dahulu, kemudian menyingkirkan objek yang melanggar syarat.
+
+\begin{contoh}[Bilangan yang tidak habis dibagi 2 maupun 3]
+  Dari bilangan $1,2,\ldots,12$, berapa bilangan yang tidak habis dibagi 2 dan juga tidak habis dibagi 3?
+\end{contoh}
+\begin{jawab}
+  Langkah pertama adalah menentukan seluruh objek yang mungkin, yaitu
+  \[
+    U=\{1,2,3,4,5,6,7,8,9,10,11,12\},\qquad \card{U}=12.
+  \]
+  Syarat yang diinginkan adalah \emph{tidak habis dibagi 2 maupun 3}. Akan lebih mudah menghitung pelanggarannya:
+  \begin{align*}
+    A&=\{2,4,6,8,10,12\} &&\text{(habis dibagi 2)},\\
+    B&=\{3,6,9,12\} &&\text{(habis dibagi 3)}.
+  \end{align*}
+  Ada $6$ anggota $A$ dan $4$ anggota $B$. Akan tetapi, $6$ dan $12$ terdapat pada keduanya, sehingga
+  \[
+    A\cap B=\{6,12\},\qquad \card{A\cap B}=2.
+  \]
+  Jika kita mengurangi $6$ lalu $4$ dari $12$, kedua bilangan tersebut tersingkir dua kali. Tambahkan kembali banyaknya anggota irisan satu kali:
+  \[
+    \card{U\setminus(A\cup B)}=12-6-4+2=\boxed{4}.
+  \]
+  Kita dapat memeriksa hasilnya dengan mendaftar langsung bilangan yang memenuhi syarat, yaitu $\{1,5,7,11\}$. Memang ada empat bilangan.
+\end{jawab}
+
+\begin{catatan}[Arti simbol pada contoh]
+  $U$ adalah \emph{semesta}, yaitu seluruh objek yang sedang dibicarakan. Simbol $A\cup B$ berarti ``anggota $A$ atau $B$, atau keduanya''. Simbol $A\cap B$ berarti ``anggota $A$ dan $B$ sekaligus''. Simbol $U\setminus(A\cup B)$ berarti ``anggota semesta yang tidak berada di $A$ maupun $B$''.
+\end{catatan}
+
+\subsection{Rumus komplemen untuk dua, tiga, dan banyak sifat}
+Misalkan $A_1,A_2,\ldots,A_n$ menyatakan himpunan objek yang melakukan masing-masing pelanggaran. Objek yang lolos \emph{semua} syarat berada di luar gabungan pelanggaran:
+\[
+  \text{objek yang lolos}=U\setminus(A_1\cup A_2\cup\cdots\cup A_n).
+\]
+Untuk dua sifat terlarang, kita memperoleh
+\[
+  \boxed{\card{U\setminus(A_1\cup A_2)}
+  =\card U-\card{A_1}-\card{A_2}+\card{A_1\cap A_2}.}
+\]
+Untuk tiga sifat terlarang, koreksinya berlanjut:
+\begin{align*}
+  \card{U\setminus(A_1\cup A_2\cup A_3)}
+  ={}&\card U-\card{A_1}-\card{A_2}-\card{A_3}\\
+     &+\card{A_1\cap A_2}+\card{A_1\cap A_3}+\card{A_2\cap A_3}\\
+     &-\card{A_1\cap A_2\cap A_3}.
+\end{align*}
+Perhatikan urutannya: \emph{semesta ditambah}, pelanggaran tunggal \emph{dikurangi}, irisan dua pelanggaran \emph{ditambah}, irisan tiga pelanggaran \emph{dikurangi}, dan seterusnya. Pola tersebut berasal dari rumus inklusi--eksklusi untuk gabungan pada Pertemuan 11.
+
+Jika $N=\card U$, bentuk ringkas untuk banyak sifat adalah
+\begin{align*}
+  \card{U\setminus(A_1\cup\cdots\cup A_n)}
+  ={}&N-\sum_{i=1}^{n}\card{A_i}
+     +\sum_{1\leq i<j\leq n}\card{A_i\cap A_j}\\
+     &-\sum_{1\leq i<j<k\leq n}\card{A_i\cap A_j\cap A_k}
+     +\cdots+(-1)^n\card{A_1\cap\cdots\cap A_n}.
+\end{align*}
+Simbol $\sum$ berarti ``jumlahkan semua suku yang sesuai dengan indeks''. Misalnya, untuk tiga himpunan,
+\[
+  \sum_{1\leq i<j\leq3}\card{A_i\cap A_j}
+  =\card{A_1\cap A_2}+\card{A_1\cap A_3}+\card{A_2\cap A_3}.
+\]
+Dengan demikian, notasi $i<j$ memastikan bahwa setiap pasangan dipilih sekali, bukan dua kali.
+
+\begin{highlight}[Lima langkah yang selalu digunakan]
+  \begin{enumerate}
+    \item Tentukan \textbf{semesta}: apa saja semua objek sebelum larangan diterapkan?
+    \item Nyatakan setiap \textbf{pelanggaran}: objek seperti apa yang \emph{tidak boleh} terpilih?
+    \item Hitung pelanggaran tunggal serta \textbf{irisan}: objek mana yang melanggar beberapa syarat sekaligus?
+    \item Gunakan inklusi--eksklusi pada \textbf{komplemen} gabungan pelanggaran.
+    \item \textbf{Periksa kewajaran} hasil: tidak negatif, tidak melebihi ukuran semesta, dan cocok dengan contoh kecil jika tersedia.
+  \end{enumerate}
+\end{highlight}
+
+\section{Solusi Bilangan Bulat dengan Batas Atas}
+
+Persamaan seperti $x_1+x_2+x_3=11$ sering dimaknai sebagai membagikan sebelas benda \emph{identik} ke tiga kotak \emph{berlabel}. Nilai $x_i$ menyatakan banyak benda di kotak ke-$i$. Karena kotak boleh kosong, setiap $x_i$ harus berupa bilangan bulat tak negatif, yaitu $0,1,2,\ldots$.
+
+\subsection{Mengulang teknik \textit{stars and bars} dari awal}
+
+Pertimbangkan persamaan yang lebih kecil:
+\[
+  x_1+x_2+x_3=3,\qquad x_1,x_2,x_3\geq0.
+\]
+Tiga bintang $\star\star\star$ melambangkan tiga benda. Kita memerlukan dua pemisah $\mid$ untuk membagi bintang menjadi tiga kelompok. Sebagai contoh,
+\[
+  \boxed{\star\;\star\;\mid\;\star\;\mid}
+  \quad\longleftrightarrow\quad (x_1,x_2,x_3)=(2,1,0).
+\]
+Dua bintang di kiri berarti $x_1=2$; satu bintang di tengah berarti $x_2=1$; tidak ada bintang setelah pemisah kedua berarti $x_3=0$. Menempatkan pemisah di awal atau berdampingan juga diperbolehkan karena ada kotak yang boleh kosong.
+
+Setiap solusi berpadanan dengan tepat satu susunan dari tiga bintang dan dua pemisah. Kita hanya perlu memilih \emph{dua dari lima posisi} untuk pemisah. Karena itu, banyak solusi adalah
+\[
+  \binom52=\frac{5!}{2!\,3!}=10.
+\]
+Di sini $5!=5\cdot4\cdot3\cdot2\cdot1$, $2!=2\cdot1$, dan secara umum $t!$ disebut \emph{faktorial} dari $t$, dengan $0!=1$. Simbol
+\[
+  \binom ab=\frac{a!}{b!(a-b)!}
+\]
+berarti banyak cara memilih $b$ objek dari $a$ objek berbeda tanpa memperhatikan urutan.
+
+\begin{highlight}[Rumus \textit{stars and bars}]
+  Jika $r\geq0$ dan ada $t\geq1$ variabel bilangan bulat tak negatif, banyak solusi
+  \[
+    x_1+x_2+\cdots+x_t=r
+  \]
+  adalah
+  \[
+    \boxed{\binom{r+t-1}{t-1}.}
+  \]
+  Alasannya: diperlukan $r$ bintang dan $t-1$ pemisah, sehingga tersedia $r+t-1$ posisi. Kita memilih posisi untuk $t-1$ pemisah.
+\end{highlight}
+
+\subsection{Mengubah batas atas menjadi pelanggaran}
+
+\begin{contoh}[Satu batas atas terlebih dahulu]
+  Berapa solusi bilangan bulat tak negatif dari $x+y=5$ jika $x\leq2$?
+\end{contoh}
+\begin{jawab}
+  Tanpa batas atas ada $6$ solusi, yaitu $(0,5),(1,4),\ldots,(5,0)$. Larangan sebenarnya adalah $x\geq3$. Jika $x\geq3$, tulis $x=3+x'$ dengan $x'\geq0$. Persamaan berubah menjadi
+  \[
+    x'+y=5-3=2.
+  \]
+  Pelanggaran tersebut mempunyai $\binom{2+2-1}{2-1}=\binom31=3$ solusi. Jadi banyak solusi yang diperbolehkan adalah $6-3=\boxed{3}$, yaitu $(0,5),(1,4),(2,3)$.
+\end{jawab}
+
+\begin{catatan}[Mengapa batasnya bertambah satu?]
+  Pelanggaran terhadap $x_i\leq u_i$ adalah $x_i\geq u_i+1$, \emph{bukan} $x_i\geq u_i$. Misalnya, jika $x_i\leq3$, nilai $x_i=3$ masih diperbolehkan. Nilai pertama yang melanggar adalah $4$.
+\end{catatan}
+
+\begin{contoh}[Distribusi dengan tiga kapasitas, contoh utama Rosen]
+  Tentukan banyak solusi bilangan bulat tak negatif dari
+  \[
+    x_1+x_2+x_3=11
+  \]
+  yang memenuhi $x_1\leq3$, $x_2\leq4$, dan $x_3\leq6$.
+\end{contoh}
+\begin{jawab}
+  \textbf{Langkah 1. Hitung seluruh solusi tanpa batas atas.} Dengan sebelas bintang dan dua pemisah,
+  \[
+    N=\binom{11+3-1}{3-1}=\binom{13}{2}=\frac{13\cdot12}{2}=78.
+  \]
+
+  \textbf{Langkah 2. Tentukan himpunan pelanggaran.} Misalkan
+  \[
+    \begin{aligned}
+      A_1&=\{(x_1,x_2,x_3):x_1\geq4\},\\
+      A_2&=\{(x_1,x_2,x_3):x_2\geq5\},\\
+      A_3&=\{(x_1,x_2,x_3):x_3\geq7\},
+    \end{aligned}
+  \]
+  dengan setiap tripel juga memenuhi persamaan dan syarat tak negatif di atas.
+
+  \textbf{Langkah 3. Hitung setiap pelanggaran tunggal.}
+  \begin{itemize}
+    \item Untuk $A_1$, tulis $x_1=4+y_1$. Persamaan menjadi $y_1+x_2+x_3=7$. Jadi $\card{A_1}=\binom92=36$.
+    \item Untuk $A_2$, tulis $x_2=5+y_2$. Persamaan menjadi $x_1+y_2+x_3=6$. Jadi $\card{A_2}=\binom82=28$.
+    \item Untuk $A_3$, tulis $x_3=7+y_3$. Persamaan menjadi $x_1+x_2+y_3=4$. Jadi $\card{A_3}=\binom62=15$.
+  \end{itemize}
+
+  \textbf{Langkah 4. Hitung irisan dua pelanggaran.} Sebuah solusi dalam $A_1\cap A_2$ melanggar \emph{dua} kapasitas sekaligus. Dua pergeseran harus dilakukan bersama-sama:
+  \[
+    x_1=4+y_1,\quad x_2=5+y_2
+    \quad\Longrightarrow\quad y_1+y_2+x_3=11-4-5=2.
+  \]
+  Dengan cara yang sama diperoleh tabel berikut.
+  \begin{center}
+  \begin{tabular}{@{}lll@{}}
+    \hline
+    Irisan & Sisa jumlah setelah pergeseran & Banyak solusi\\
+    \hline
+    $A_1\cap A_2$ & $11-4-5=2$ & $\binom42=6$\\
+    $A_1\cap A_3$ & $11-4-7=0$ & $\binom22=1$\\
+    $A_2\cap A_3$ & $11-5-7=-1$ & $0$\\
+    \hline
+  \end{tabular}
+  \end{center}
+  Sisa $0$ menghasilkan tepat satu solusi karena ketiga variabel baru harus bernilai $0$. Sebaliknya, sisa negatif tidak mungkin diperoleh dari penjumlahan bilangan tak negatif.
+
+  \textbf{Langkah 5. Periksa irisan tiga.} Ketiga pelanggaran sekaligus mengharuskan sedikitnya $4+5+7=16$ benda, padahal hanya ada $11$. Jadi $\card{A_1\cap A_2\cap A_3}=0$.
+
+  \textbf{Langkah 6. Terapkan inklusi--eksklusi.}
+  \begin{align*}
+    \text{banyak solusi yang diperbolehkan}
+     &=78-(36+28+15)+(6+1+0)-0\\
+     &=78-79+7=\boxed{6}.
+  \end{align*}
+  \textbf{Pemeriksaan langsung.} Keenam solusi yang memenuhi semua syarat ialah
+  \[
+    (1,4,6),\ (2,3,6),\ (2,4,5),\ (3,2,6),\ (3,3,5),\ (3,4,4).
+  \]
+  Semua tripel berjumlah $11$ dan tidak melampaui kapasitas masing-masing.
+\end{jawab}
+
+\begin{highlight}[Periksa kelayakan sebelum menghitung]
+  Jika $0\leq x_i\leq u_i$ untuk semua $i$, jumlah maksimum ruas kiri adalah $u_1+\cdots+u_t$. Apabila jumlah yang diminta \emph{lebih besar} daripada jumlah maksimum tersebut, tidak mungkin ada solusi. Pemeriksaan sederhana ini dapat menghemat banyak perhitungan.
+\end{highlight}
+
+\section{Menghitung Bilangan Prima dengan Saringan}
+
+\subsection{Mengapa cukup memeriksa faktor prima kecil?}
+Bilangan prima adalah bilangan bulat lebih besar dari $1$ yang pembagi positifnya hanya $1$ dan bilangan itu sendiri. Bilangan komposit adalah bilangan bulat lebih besar dari $1$ yang bukan prima. Bilangan $1$ \emph{bukan} prima dan \emph{bukan} komposit.
+
+Setiap bilangan komposit $q$ dapat ditulis sebagai $q=ab$ dengan $1<a\leq b$. Karena $a\leq b$, kita mempunyai $a^2\leq ab=q$, sehingga $a\leq\sqrt q$. Bilangan $a$ memiliki sedikitnya satu faktor prima $p\leq a$. Dengan demikian,
+\[
+  \boxed{\text{setiap bilangan komposit }q\text{ memiliki faktor prima }p\leq\sqrt q.}
+\]
+Jadi untuk mencari prima sampai $N$, cukup menyaring kelipatan bilangan prima yang tidak melebihi $\sqrt N$. \emph{Namun, bilangan prima yang dipakai sebagai penyaring harus dikembalikan ke hasil akhir}, sebab bilangan tersebut ikut terhapus sebagai kelipatannya sendiri.
+
+\begin{contoh}[Saringan kecil: prima tidak melebihi 30]
+  Berapa bilangan prima dari $2$ sampai $30$?
+\end{contoh}
+\begin{jawab}
+  Karena $\sqrt{30}\approx5{,}48$, faktor prima penyaringnya adalah $2,3,5$. Semesta $U=\{2,3,\ldots,30\}$ berukuran $29$. Misalkan $A_2,A_3,A_5$ masing-masing berisi kelipatan $2,3,5$ di semesta tersebut.
+
+  Untuk menghitung kelipatan $d$ sampai $N$ digunakan $\left\lfloor N/d\right\rfloor$, yaitu \emph{bilangan bulat terbesar yang tidak melebihi} $N/d$. Misalnya, kelipatan 3 sampai 30 ada $\lfloor30/3\rfloor=10$.
+
+  Pelanggaran tunggal berukuran $15,10,6$. Irisan pasangan adalah kelipatan KPK dua penyaring, yaitu kelipatan $6,10,15$, yang berturut-turut berukuran $5,3,2$. Irisan ketiganya adalah kelipatan $30$, berukuran $1$. Jadi
+  \[
+    29-(15+10+6)+(5+3+2)-1=7.
+  \]
+  Tujuh bilangan yang tidak habis dibagi $2,3,5$ adalah $7,11,13,17,19,23,29$. Ketujuh bilangan tersebut prima, sedangkan tiga bilangan prima lainnya, yaitu $2,3,5$, ikut terhapus saat penyaringan. Dengan menambahkan kembali ketiganya, banyak prima sampai 30 adalah $7+3=\boxed{10}$.
+\end{jawab}
+
+\begin{contoh}[Banyak bilangan prima tidak melebihi 100]
+  Gunakan inklusi--eksklusi untuk menentukan banyak bilangan prima dari $2$ sampai $100$.
+\end{contoh}
+\begin{jawab}
+  Karena $\sqrt{100}=10$, bilangan prima penyaringnya adalah $2,3,5,7$.\par
+  Ambil $U=\{2,3,\ldots,100\}$ dengan $\card U=99$. Untuk setiap penyaring $p$, himpunan $A_p$ berisi kelipatan $p$ di dalam $U$.
+
+  \textbf{Pelanggaran tunggal:}
+  \[
+    \begin{array}{c|cccc}
+      p&2&3&5&7\\ \hline
+      \card{A_p}&\lfloor100/2\rfloor=50&\lfloor100/3\rfloor=33&
+      \lfloor100/5\rfloor=20&\lfloor100/7\rfloor=14
+    \end{array}
+  \]
+  \textbf{Irisan pasangan:} karena $2,3,5,7$ adalah prima yang berbeda, setiap irisan berisi kelipatan hasil kali kedua penyaring.
+  \[
+    \begin{array}{c|rrrrrr}
+      \text{Pasangan}&2,3&2,5&2,7&3,5&3,7&5,7\\ \hline
+      \text{KPK}&6&10&14&15&21&35\\
+      \text{Banyak}&16&10&7&6&4&2
+    \end{array}
+  \]
+  Sebagai contoh, $\card{A_3\cap A_7}=\lfloor100/21\rfloor=4$, karena bilangan yang habis dibagi 3 dan 7 sekaligus merupakan kelipatan 21.
+
+  \textbf{Irisan tiga:} hasil kali penyaringnya $30,42,70,105$, sehingga banyak kelipatannya berturut-turut $3,2,1,0$. \textbf{Irisan empat:} hasil kalinya $210>100$, sehingga tidak ada anggota irisan empat.
+
+  Sekarang setiap tingkat koreksi ditulis terpisah:
+  \begin{align*}
+    \text{tidak habis dibagi satu pun penyaring}
+    ={}&99-(50+33+20+14)\\
+       &+(16+10+7+6+4+2)\\
+       &-(3+2+1+0)+0\\
+    ={}&99-117+45-6=21.
+  \end{align*}
+  Ke-21 bilangan tersebut lebih besar dari 7 dan semuanya prima: jika salah satunya komposit, ia harus mempunyai faktor prima paling besar 10, bertentangan dengan hasil penyaringan. Karena empat prima penyaring $2,3,5,7$ juga harus dihitung, diperoleh
+  \[
+    \boxed{21+4=25\text{ bilangan prima}.}
+  \]
+\end{jawab}
+
+\begin{catatan}[Dua kekeliruan yang perlu dihindari]
+  Pertama, jangan memasukkan $1$ ke daftar bilangan prima. Kedua, jangan lupa menambahkan kembali bilangan prima yang digunakan sebagai penyaring. Menghapus \emph{semua} kelipatannya juga menghapus bilangan prima penyaring itu sendiri.
+\end{catatan}
+
+\section{Fungsi Surjektif: Setiap Tujuan Harus Terpakai}
+
+\subsection{Memahami fungsi dan surjektif dari contoh kecil}
+Misalkan ada tiga tugas berbeda $T=\{t_1,t_2,t_3\}$ dan dua asisten berbeda $K=\{a,b\}$. Setiap tugas diberikan kepada \emph{tepat satu} asisten. Artinya, penugasan adalah sebuah fungsi $f:T\to K$. Asisten yang menerima tugas $t_i$ dinyatakan oleh $f(t_i)$.
+
+\emph{Domain} adalah himpunan asal, yaitu $T$. \emph{Kodomain} adalah himpunan tujuan yang mungkin, yaitu $K$. Fungsi disebut \emph{surjektif} (\textit{onto}) jika setiap elemen kodomain menjadi nilai fungsi untuk sedikitnya satu elemen domain. Dalam contoh, kedua asisten harus mendapat tugas.
+
+Tiap-tiap dari tiga tugas memiliki dua pilihan asisten. Dengan aturan perkalian, banyak seluruh fungsi adalah $2\cdot2\cdot2=2^3=8$.
+
+Gambar berikut memperlihatkan contoh fungsi surjektif: asisten $a$ menerima tugas $t_1$ dan $t_3$, sedangkan asisten $b$ menerima $t_2$. Setiap asisten menerima sedikitnya satu tugas.
+\begin{center}
+\begin{tikzpicture}[scale=.88, every node/.style={font=\small}]
+  \draw[blue!65!black,thick] (0,0) ellipse (1.25 and 1.6);
+  \draw[orange!85!black,thick] (5,0) ellipse (1.0 and 1.35);
+  \node[blue!70!black] at (0,1.9) {$T$ (domain)};
+  \node[orange!85!black] at (5,1.65) {$K$ (kodomain)};
+  \fill[black] (0,1) circle (1.8pt) node[left=5pt] {$t_1$};
+  \fill[black] (0,0) circle (1.8pt) node[left=5pt] {$t_2$};
+  \fill[black] (0,-1) circle (1.8pt) node[left=5pt] {$t_3$};
+  \fill[black] (5,.6) circle (1.8pt) node[right=5pt] {$a$};
+  \fill[black] (5,-.6) circle (1.8pt) node[right=5pt] {$b$};
+  \draw[->,thick,blue!65!black] (.12,1) -- (4.87,.6);
+  \draw[->,thick,blue!65!black] (.12,0) -- (4.87,-.6);
+  \draw[->,thick,blue!65!black] (.12,-1) -- (4.87,.6);
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  \hline
+  Penugasan $(f(t_1),f(t_2),f(t_3))$ & Asisten yang terpakai & Surjektif?\\
+  \hline
+  $(a,a,a)$ & hanya $a$ & tidak\\
+  $(b,b,b)$ & hanya $b$ & tidak\\
+  $(a,a,b)$ & $a$ dan $b$ & ya\\
+  $(a,b,a)$ & $a$ dan $b$ & ya\\
+  $(b,a,a)$ & $a$ dan $b$ & ya\\
+  $(a,b,b)$ & $a$ dan $b$ & ya\\
+  $(b,a,b)$ & $a$ dan $b$ & ya\\
+  $(b,b,a)$ & $a$ dan $b$ & ya\\
+  \hline
+\end{tabular}
+\end{center}
+Jadi ada $8-2=\boxed{6}$ fungsi surjektif. Dua fungsi yang tidak surjektif adalah fungsi yang tidak menggunakan asisten $a$ atau tidak menggunakan asisten $b$.
+
+\subsection{Dari contoh menuju rumus}
+Misalkan $X$ mempunyai $m$ elemen dan $Y$ mempunyai $n$ elemen, dengan $m,n\geq1$. Setiap elemen $X$ bebas memilih satu dari $n$ nilai di $Y$, sehingga ada $n^m$ fungsi $X\to Y$ seluruhnya.
+
+Untuk setiap $y_i\in Y$, bentuk himpunan pelanggaran
+\[
+  A_i=\{f:X\to Y:\text{nilai }y_i\text{ tidak pernah digunakan oleh }f\}.
+\]
+Surjektif berarti tidak masuk ke \emph{satu pun} $A_i$.
+
+Jika satu nilai kodomain dilarang dipakai, tiap elemen domain hanya memiliki $n-1$ pilihan, sehingga ada $(n-1)^m$ fungsi. Jika $k$ nilai kodomain tertentu dilarang dipakai sekaligus, ada $(n-k)^m$ fungsi. Banyak cara memilih $k$ nilai yang dilarang adalah $\binom nk$.
+
+\begin{teorema}[Banyak fungsi surjektif]
+  Untuk $m\geq n\geq1$, banyak fungsi surjektif dari himpunan $m$ elemen ke himpunan $n$ elemen adalah
+  \[
+    \boxed{\sum_{k=0}^{n}(-1)^k\binom nk(n-k)^m.}
+  \]
+\end{teorema}
+
+\textbf{Bukti.} Kita mulai dari $n^m$ fungsi tanpa pembatas. Jumlah ukuran semua pelanggaran tunggal adalah $\binom n1(n-1)^m$. Jumlah ukuran semua irisan dua pelanggaran adalah $\binom n2(n-2)^m$, dan seterusnya. Rumus komplemen inklusi--eksklusi memberi
+\begin{align*}
+  \text{banyak fungsi surjektif}
+  ={}&n^m-\binom n1(n-1)^m+\binom n2(n-2)^m\\
+     &-\cdots+(-1)^n\binom nn(0)^m.
+\end{align*}
+Karena $m\geq1$, kita memiliki $0^m=0$. Penulisan seluruh suku dengan indeks $k$ menghasilkan rumus yang dinyatakan. \hfill\tikz[baseline=-0.5ex]\draw[line width=0.45pt] (0,0) rectangle (1.4ex,1.4ex);
+
+\begin{contoh}[Lima tugas untuk tiga asisten]
+  Lima tugas berbeda dibagikan kepada tiga asisten berbeda dan setiap asisten harus memperoleh sedikitnya satu tugas. Berapa penugasan yang mungkin?
+\end{contoh}
+\begin{jawab}
+  Semesta seluruh penugasan berukuran $3^5=243$. Jika satu asisten tertentu tidak mendapat tugas, lima tugas hanya dapat diberikan kepada dua asisten lain, sehingga ada $2^5=32$ penugasan. Ada $\binom31=3$ pilihan asisten yang tidak mendapat tugas.
+
+  Jika dua asisten tertentu tidak mendapat tugas, semua tugas harus diberikan kepada satu asisten tersisa. Banyaknya $1^5=1$ penugasan untuk setiap $\binom32=3$ pilihan pasangan asisten. Ketiga asisten tidak mungkin semuanya tidak mendapat tugas karena tersedia lima tugas.
+  \begin{align*}
+    \text{banyak penugasan}
+      &=3^5-\binom31 2^5+\binom32 1^5\\
+      &=243-3(32)+3(1)=\boxed{150}.
+  \end{align*}
+\end{jawab}
+
+\begin{catatan}[Mengapa terkadang muncul bilangan Stirling?]
+  $S(m,n)$, bilangan Stirling jenis kedua, menghitung cara membagi $m$ objek berbeda menjadi $n$ kelompok \emph{tak kosong dan tanpa label}. Untuk memperoleh fungsi surjektif ke $n$ tujuan \emph{berlabel}, setiap kelompok diberi salah satu dari $n$ label tujuan. Ada $n!$ cara memberi label, sehingga
+  \[
+    \text{banyak fungsi surjektif}=n!S(m,n).
+  \]
+  Contoh: $S(3,2)=3$, sebab tiga tugas dapat dibagi menjadi satu kelompok berisi dua tugas dan satu kelompok berisi satu tugas dalam tiga cara. Setelah dua kelompok itu diberi label $a$ dan $b$, diperoleh $2!\,S(3,2)=2(3)=6$ penugasan surjektif.
+\end{catatan}
+
+\begin{highlight}[Dua pemeriksaan cepat]
+  Jika $m<n$, fungsi surjektif mustahil ada: $m$ elemen domain tidak cukup untuk menggunakan $n$ nilai kodomain berbeda. Jika $m=n$, setiap fungsi surjektif harus memasangkan setiap elemen domain dengan elemen kodomain yang berbeda, sehingga banyaknya $n!$.
+\end{highlight}
+
+\section{\textit{Derangement}: Tidak Ada yang Kembali ke Posisi Asal}
+
+\subsection{Mulai dari tiga objek}
+Sebuah \emph{permutasi} adalah susunan semua objek berbeda dalam suatu urutan, dengan tiap objek muncul tepat sekali. Misalnya, semua permutasi dari $1,2,3$ adalah $123,132,213,231,312,321$. Ada $3!=6$ permutasi.
+
+Suatu objek merupakan \emph{titik tetap} jika setelah diacak masih menempati posisi asal. Pada susunan awal $123$, objek $1$ berada pada posisi pertama, $2$ pada posisi kedua, dan $3$ pada posisi ketiga.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  \hline
+  Susunan & Objek yang tetap di posisi asal & Tidak ada titik tetap?\\
+  \hline
+  $123$ & $1,2,3$ & tidak\\
+  $132$ & $1$ & tidak\\
+  $213$ & $3$ & tidak\\
+  $231$ & tidak ada & ya\\
+  $312$ & tidak ada & ya\\
+  $321$ & $2$ & tidak\\
+  \hline
+\end{tabular}
+\end{center}
+Hanya $231$ dan $312$ yang tidak memiliki titik tetap. Jadi terdapat dua susunan semacam itu.
+
+\begin{definisi}[\textit{Derangement}]
+  \textit{Derangement} adalah permutasi yang \textbf{tidak memiliki satu pun titik tetap}. Banyak \textit{derangement} dari $n$ objek berbeda dinotasikan dengan $D_n$. Dari contoh, $D_3=2$.
+\end{definisi}
+
+\begin{contoh}[Mengenali \textit{derangement} pada lima objek]
+  Bandingkan $21453$ dan $21543$, masing-masing sebagai susunan dari $12345$.
+\end{contoh}
+\begin{jawab}
+  Pada $21453$, posisi pertama sampai kelima diisi berturut-turut $2,1,4,5,3$. Tidak ada angka $i$ yang menempati posisi ke-$i$, sehingga susunan tersebut merupakan \textit{derangement}. Pada $21543$, angka $4$ berada pada posisi keempat, sehingga masih ada titik tetap dan susunan itu bukan \textit{derangement}.
+\end{jawab}
+
+\subsection{Mengapa inklusi--eksklusi menghasilkan rumus \textit{derangement}?}
+Untuk setiap posisi $i$, definisikan pelanggaran $A_i$ sebagai himpunan permutasi yang \emph{mempertahankan} objek $i$ di posisi asalnya. Kita ingin menghitung permutasi yang tidak termasuk ke satu pun $A_i$.
+
+Untuk tiga objek, semesta berisi $3!=6$ permutasi. Jika satu posisi ditetapkan benar, masih ada dua objek yang dapat diurutkan dalam $2!=2$ cara. Jika dua posisi ditetapkan benar, objek terakhir sudah terpaksa menempati posisi terakhir sehingga ada $1!=1$ cara. Jika tiga posisi ditetapkan benar, hanya ada susunan asal, sebanyak $0!=1$ cara. Oleh karena itu,
+\[
+  D_3=3!-\binom31 2!+\binom32 1!-\binom33 0!
+     =6-3(2)+3(1)-1=2.
+\]
+Hasil tersebut sama dengan pencacahan langsung sebelumnya.
+
+\begin{teorema}[Rumus \textit{derangement}]
+  Untuk setiap bilangan bulat $n\geq1$,
+  \[
+    \boxed{D_n=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}}
+    =n!\left(1-\frac1{1!}+\frac1{2!}-\frac1{3!}+\cdots+\frac{(-1)^n}{n!}\right).
+  \]
+\end{teorema}
+
+\textbf{Bukti langkah demi langkah.}
+\begin{enumerate}
+  \item \textbf{Semesta.} Semua permutasi dari $n$ objek berjumlah $n!$.
+  \item \textbf{Pelanggaran.} Himpunan $A_i$ berisi permutasi yang mempertahankan objek $i$ pada posisi $i$.
+  \item \textbf{Irisan $k$ pelanggaran.} Jika $k$ posisi \emph{tertentu} harus tetap, maka hanya $n-k$ objek lainnya yang dapat disusun. Banyak susunannya adalah $(n-k)!$.
+  \item \textbf{Banyak pilihan posisi tetap.} Ada $\binom nk$ cara memilih $k$ posisi dari $n$ posisi. Maka jumlah ukuran seluruh irisan yang melibatkan tepat $k$ himpunan pelanggaran adalah $\binom nk(n-k)!$.
+  \item \textbf{Inklusi--eksklusi.} Kurangi jumlah irisan satu pelanggaran, tambahkan irisan dua pelanggaran, dan seterusnya. Hasilnya
+  \[
+    D_n=\sum_{k=0}^{n}(-1)^k\binom nk(n-k)!.
+  \]
+  \item \textbf{Sederhanakan.} Karena
+  \[
+    \binom nk(n-k)!=\frac{n!}{k!(n-k)!}(n-k)!=\frac{n!}{k!},
+  \]
+  setiap suku dapat ditulis sebagai $(-1)^k n!/k!$. Mengeluarkan faktor $n!$ dari penjumlahan menghasilkan rumus teorema.
+\end{enumerate}
+
+\begin{contoh}[Lima kartu nama]
+  Lima kartu nama berbeda dikembalikan kepada lima orang yang sesuai. Berapa susunan pengembalian jika tidak seorang pun menerima kartu miliknya sendiri?
+\end{contoh}
+\begin{jawab}
+  Terdapat $5!=120$ pengembalian jika tidak ada pembatas. Agar tidak ada kartu yang kembali ke pemiliknya, kita memerlukan $D_5$:
+  \begin{align*}
+    D_5&=5!\left(1-\frac1{1!}+\frac1{2!}-\frac1{3!}
+                     +\frac1{4!}-\frac1{5!}\right)\\
+       &=120\left(1-1+\frac12-\frac16+\frac1{24}-\frac1{120}\right)\\
+       &=120-120+60-20+5-1=\boxed{44}.
+  \end{align*}
+  Jika setiap susunan pengembalian memiliki peluang sama, peluang tidak seorang pun menerima kartu miliknya adalah
+  \[
+    \frac{44}{120}=\boxed{\frac{11}{30}}.
+  \]
+\end{jawab}
+
+\begin{catatan}[Mengapa muncul pendekatan $1/e$? (pengayaan)]
+  Nilai $D_n/n!$ untuk $n=2,3,4,5,6$ berturut-turut adalah $1/2$, $1/3$, $3/8$, $11/30$, dan $53/144$. Nilainya mendekati $0{,}368$ ketika $n$ semakin besar. Dalam matematika lanjut, nilai batasnya adalah $1/e\approx0{,}367879$, dengan $e\approx2{,}71828$. Pengetahuan tentang deret tak hingga diperlukan untuk membuktikan limit tersebut; pembuktiannya \emph{tidak menjadi prasyarat} untuk menyelesaikan soal pada pertemuan ini.
+\end{catatan}
+
+\section{Larangan Posisi yang Tidak Seragam}
+Pada \textit{derangement}, \emph{semua} objek dilarang berada di posisi masing-masing. Pada persoalan lain, hanya beberapa objek yang memiliki larangan atau setiap objek dilarang menempati posisi tertentu. Prinsip yang digunakan tetap sama; yang berubah adalah cara menghitung irisan pelanggaran.
+
+\begin{contoh}[Empat tempat duduk]
+  Empat mahasiswa bernomor $1,2,3,4$ duduk pada empat kursi bernomor $1,2,3,4$. Mahasiswa 1 tidak boleh duduk di kursi 1, mahasiswa 2 tidak boleh duduk di kursi 2, sedangkan mahasiswa 3 dan 4 tidak memiliki larangan. Berapa susunan tempat duduk yang memenuhi aturan?
+\end{contoh}
+\begin{jawab}
+  \textbf{Semesta:} semua susunan empat mahasiswa, sebanyak $4!=24$.
+
+  \textbf{Pelanggaran pertama:} $A_1$ berarti mahasiswa 1 duduk di kursi 1. Tiga mahasiswa lainnya bebas bertukar kursi, sehingga $\card{A_1}=3!=6$.
+
+  \textbf{Pelanggaran kedua:} $A_2$ berarti mahasiswa 2 duduk di kursi 2. Dengan alasan yang sama, $\card{A_2}=3!=6$.
+
+  \textbf{Irisan:} $A_1\cap A_2$ berarti mahasiswa 1 \emph{dan} 2 sama-sama menduduki kursi bernomor miliknya. Hanya mahasiswa 3 dan 4 yang tersisa, sehingga $\card{A_1\cap A_2}=2!=2$.
+
+  \textbf{Inklusi--eksklusi:}
+  \[
+    \card{U\setminus(A_1\cup A_2)}=24-6-6+2=\boxed{14}.
+  \]
+  Sebagai pemeriksaan, hasil $14$ lebih besar dari $D_4=9$ karena hanya dua mahasiswa yang dibatasi, bukan keempatnya.
+\end{jawab}
+
+\begin{catatan}[Irisan bisa kosong karena pelanggarannya bertentangan]
+  Misalkan satu mahasiswa dilarang duduk di \emph{kursi 1} dan juga dilarang duduk di \emph{kursi 2}. Dua pelanggaran yang sesuai adalah ``duduk di kursi 1'' dan ``duduk di kursi 2''. Mahasiswa yang sama tidak mungkin duduk di kedua kursi sekaligus, sehingga irisan dua pelanggaran tersebut kosong. Karena itu, irisan \emph{tidak boleh} dihitung otomatis dengan rumus faktorial tanpa melihat maknanya.
+\end{catatan}
+
+\section{Memilih Model yang Tepat}
+
+\begin{center}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.32\linewidth}p{0.37\linewidth}@{}}
+  \hline
+  Jenis masalah & Semesta yang mudah dihitung & Apa yang dianggap pelanggaran?\\
+  \hline
+  Solusi bilangan bulat berbatas & Semua solusi tak negatif tanpa batas atas & Ada variabel yang melampaui kapasitas\\
+  Saringan prima & Bilangan bulat $2$ sampai $N$ & Habis dibagi salah satu prima penyaring\\
+  Fungsi surjektif & Semua fungsi dari domain ke kodomain & Ada elemen kodomain yang tidak digunakan\\
+  \textit{Derangement} & Semua permutasi & Ada objek yang tetap di posisi asal\\
+  Larangan posisi tertentu & Semua permutasi & Ada penempatan yang melanggar aturan\\
+  \hline
+\end{tabular}
+\end{center}
+
+\begin{highlight}[Pertanyaan pemeriksaan diri]
+  Sebelum menuliskan sebuah rumus, cobalah menjawab empat hal berikut dengan kalimat biasa: (1) apa yang dihitung sebagai satu objek? (2) berapa objek sebelum larangan? (3) apa arti satu pelanggaran dan satu irisan dua pelanggaran? (4) mengapa hasil akhir menghitung objek yang tidak memiliki pelanggaran? Jika belum bisa, kembali ke pemodelan, bukan ke perhitungannya.
+\end{highlight}
+
+\section{Ringkasan dan Latihan}
+
+Prinsip inklusi--eksklusi dalam berbagai aplikasi bukanlah kumpulan rumus yang tidak berhubungan. Semua kasus mengikuti gagasan yang sama: \emph{hitung semua kemungkinan, definisikan apa yang dilarang, perbaiki hitungan tumpang tindih, lalu ambil kemungkinan tanpa pelanggaran}. Perbedaan antaraplikasi hanya terletak pada cara menghitung ukuran pelanggaran dan irisan.
+
+\begin{latihan}[Latihan mandiri bertingkat]
+  \textbf{Tingkat A: memahami model dan perhitungan dasar.}
+  \begin{enumerate}
+    \item Dari bilangan $1$ sampai $12$, tentukan banyak bilangan yang tidak habis dibagi $2$ maupun $3$. Periksa dengan membuat daftar.
+    \item Tentukan banyak solusi tak negatif dari $x+y=5$ dengan $x\leq2$, tanpa langsung menggunakan rumus umum.
+    \item Ada tiga tugas berbeda dan dua asisten berbeda. Berapa penugasan sehingga setiap asisten menerima sedikitnya satu tugas?
+    \item Daftarkan semua \textit{derangement} dari $123$.
+    \item Gunakan penyaringan dengan faktor prima kecil untuk menghitung bilangan prima tidak melebihi $30$.
+    \item Dengan \textit{stars and bars}, hitung solusi tak negatif dari $x+y+z=4$.
+  \end{enumerate}
+
+  \textbf{Tingkat B: menerapkan prosedur pada persoalan baru.}
+  \begin{enumerate}
+    \setcounter{enumi}{6}
+    \item Hitung solusi tak negatif $x_1+x_2+x_3=15$ dengan $x_i\leq7$ untuk setiap $i$.
+    \item Hitung solusi tak negatif $x_1+x_2+x_3+x_4=12$ dengan $x_1\leq3$ dan $x_2\leq4$, tanpa batas atas tambahan untuk $x_3,x_4$.
+    \item Tentukan banyak bilangan dari $2$ sampai $100$ yang tidak habis dibagi $2$, $3$, maupun $5$.
+    \item Berapa fungsi surjektif dari himpunan berukuran $5$ ke himpunan berukuran $2$?
+    \item Berapa fungsi surjektif dari himpunan berukuran $7$ ke himpunan berukuran $4$?
+    \item Jelaskan mengapa fungsi surjektif dari himpunan berukuran $4$ ke himpunan berukuran $6$ tidak mungkin ada.
+    \item Enam mainan berbeda dibagikan kepada tiga anak berbeda dan setiap anak mendapat sedikitnya satu mainan. Berapa pembagian yang mungkin?
+    \item Hitung $D_4$ dari rumus, kemudian daftarkan seluruh \textit{derangement} dari $1234$.
+    \item Hitung $D_6$ dan peluang sebuah permutasi acak dari enam objek tidak memiliki titik tetap.
+    \item Berapa permutasi dari $\{1,2,3,4,5\}$ yang mempunyai sedikitnya satu titik tetap?
+    \item Lima surat dimasukkan ke lima amplop beralamat. Surat 1 sampai 4 dilarang masuk ke amplop bernomor sama, sedangkan surat 5 bebas. Berapa susunan yang memenuhi syarat?
+    \item Empat mahasiswa mempunyai kursi bernomor. Mahasiswa 1 dan 2 tidak boleh duduk di kursi bernomor masing-masing, sedangkan dua mahasiswa lain bebas. Berapa susunan yang mungkin?
+    \item Sebelum menghitung, periksa apakah $x_1+x_2+x_3=10$ mungkin dipenuhi oleh bilangan bulat tak negatif dengan $x_1\leq2$, $x_2\leq3$, dan $x_3\leq4$.
+  \end{enumerate}
+
+  \textbf{Tingkat C: menjelaskan alasan dan membuktikan.}
+  \begin{enumerate}
+    \setcounter{enumi}{19}
+    \item Dalam pembuktian rumus \textit{derangement}, jelaskan arti $\binom nk(n-k)!$ menggunakan kalimat sendiri.
+    \item Buktikan $D_3=2$ menggunakan rumus umum dan cocokkan dengan daftar permutasi.
+    \item Jelaskan hubungan \textit{surjektif} dengan pembagian objek berbeda ke kotak berlabel yang semuanya harus terisi.
+    \item Mengapa bilangan prima kecil yang digunakan pada saringan harus dihitung kembali pada akhir penyelesaian?
+    \item Jelaskan mengapa suatu irisan pelanggaran dapat kosong meskipun setiap himpunan pelanggarannya tidak kosong.
+    \item Dari sudut pandang tabel nilai $D_n/n!$, jelaskan apa yang dimaksud dengan peluang \textit{derangement} mendekati $1/e$. Mengapa untuk $n=3$ nilainya tidak persis sama dengan $1/e$?
+  \end{enumerate}
+\end{latihan}
+
+\subsection*{Kunci singkat untuk pemeriksaan mandiri}
+\emph{Gunakan bagian ini setelah mencoba menyelesaikan soal. Untuk soal penjelasan, kunci hanya memberikan gagasan utama, bukan menggantikan argumen lengkap.}
+\begin{enumerate}
+  \item $4$, yaitu $1,5,7,11$.
+  \item $3$, yaitu $(0,5),(1,4),(2,3)$.
+  \item $6$.
+  \item $231$ dan $312$.
+  \item $10$ bilangan prima.
+  \item $\binom62=15$.
+  \item $28$.
+  \item $190$.
+  \item $25$.
+  \item $30$.
+  \item $8400$.
+  \item Tidak mungkin: ada enam tujuan, tetapi hanya empat elemen domain.
+  \item $540$.
+  \item $D_4=9$: $2143,2341,2413,3142,3412,3421,4123,4312,4321$.
+  \item $D_6=265$, peluang $265/720=53/144$.
+  \item $5!-D_5=120-44=76$.
+  \item $53$.
+  \item $14$.
+  \item Tidak ada solusi, karena jumlah terbesar adalah $2+3+4=9<10$.
+  \item Memilih $k$ posisi yang tetap dalam $\binom nk$ cara, kemudian menyusun $n-k$ objek lain dalam $(n-k)!$ cara.
+  \item $3!\left(1-1+\frac12-\frac16\right)=2$.
+  \item Setiap objek domain ditempatkan pada tepat satu kotak berlabel; surjektif berarti tidak ada kotak kosong.
+  \item Bilangan penyaring seperti 2 juga kelipatan 2, sehingga ikut terhapus walaupun prima.
+  \item Dua pelanggaran dapat menuntut kejadian yang saling bertentangan, misalnya orang yang sama duduk pada dua kursi berbeda sekaligus.
+  \item Nilainya semakin dekat ke sekitar $0{,}367879$ ketika $n$ bertambah. Untuk $n=3$, peluangnya $D_3/3!=2/6=1/3$, bukan $1/e$; pendekatan limit bukan kesamaan untuk setiap $n$.
+\end{enumerate}
+
+\begin{refleksi}
+  Pilih salah satu aplikasi pada pertemuan ini. Sebutkan (1) semesta objeknya, (2) contoh satu pelanggaran, (3) contoh irisan dua pelanggaran, dan (4) alasan operasi inklusi--eksklusi menghasilkan banyak objek yang memenuhi \emph{semua} syarat. Apakah pemodelannya tetap jelas jika angka dalam soal diganti?
+\end{refleksi}
+
+\subsection*{Rujukan materi}
+Kenneth H. Rosen, \textit{Discrete Mathematics and Its Applications}, edisi ke-8, Bagian 8.6, ``Applications of Inclusion--Exclusion'', hlm.~585--591. Ilustrasi dasar, penjelasan perantara, dan pengelompokan latihan dalam modul ini disusun untuk mendukung pembelajaran mandiri mahasiswa semester pertama.
+
+\end{document}

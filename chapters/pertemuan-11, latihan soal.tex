@@ -1,0 +1,397 @@
+% !TeX program = xelatex
+% Soal diambil dari bagian Latihan Mandiri pada chapters/pertemuan-11.tex.
+% Cakupan mengacu pada Rosen edisi 8, Bagian 8.5.
+\documentclass{../class/moduluin2026}
+\input{konfigurasi-mandiri}
+
+\judulmodul{Matematika Diskrit}
+\sesi{Latihan Pertemuan 11}
+\topik{Prinsip Inklusi--Eksklusi}
+
+\newcounter{nomorlatihan}
+\BeforeBeginEnvironment{latihan}{\refstepcounter{nomorlatihan}}
+
+\begin{document}
+\modulmainmatter
+
+\begin{coverpekan}{}{Latihan Prinsip Inklusi--Eksklusi}{20 latihan dengan pembahasan lengkap}{Menentukan himpunan yang tepat, mengoreksi hitung ganda secara bertahap, dan memakai komplemen bila yang dicari adalah objek di luar gabungan.}
+  \begin{itemize}
+    \item Gabungan dua dan tiga himpunan
+    \item Kelipatan dan penggunaan komplemen
+    \item Bentuk umum serta empat himpunan
+    \item Penalaran hitung ganda dan konsistensi data
+  \end{itemize}
+\end{coverpekan}
+
+\begin{latihan}[Latihan \thenomorlatihan: Gabungan dua himpunan]
+Jika $\card A=28$, $\card B=35$, dan $\card{A\cap B}=12$, tentukan $\card{A\cup B}$.
+\end{latihan}
+\begin{jawab}
+Elemen pada $A\cap B$ sudah terhitung dalam $\card A$ dan dalam $\card B$. Karena itu, kurangkan irisannya sekali:
+\[
+  \card{A\cup B}=28+35-12=51.
+\]
+Jadi $\boxed{\card{A\cup B}=51}$. 
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tepat satu mata kuliah]
+Dari 120 mahasiswa, 72 mengambil Kalkulus, 55 mengambil Matematika Diskrit, dan 31 mengambil keduanya. Berapa yang mengambil tepat satu mata kuliah tersebut?
+\end{latihan}
+\begin{jawab}
+Misalkan $K$ menyatakan mahasiswa yang mengambil Kalkulus dan $D$ menyatakan mahasiswa yang mengambil Matematika Diskrit. Sebanyak 31 mahasiswa pada $K\cap D$ tidak termasuk kelompok ``tepat satu mata kuliah''. Karena itu, keluarkan 31 mahasiswa tersebut dari masing-masing ukuran tunggal:
+\[
+  \card{K\setminus D}=72-31=41,
+  \qquad
+  \card{D\setminus K}=55-31=24.
+\]
+Kedua daerah pada gambar saling lepas; seorang mahasiswa tidak mungkin hanya mengambil Kalkulus sekaligus hanya mengambil Matematika Diskrit.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \fill[mbBlue!24] (-.95,0) circle (1.12);
+  \fill[mbGold!38,opacity=.82] (.95,0) circle (1.12);
+  \draw[mbNavy] (-.95,0) circle (1.12);
+  \draw[mbOrange] (.95,0) circle (1.12);
+  \node at (-1.40,0) {$41$};
+  \node at (0,0) {$31$};
+  \node at (1.40,0) {$24$};
+  \node[text=mbNavy] at (-1.45,.76) {$K$};
+  \node[text=mbOrange!85!black] at (1.45,.76) {$D$};
+\end{tikzpicture}
+\end{center}
+Maka banyak mahasiswa yang mengambil tepat satu mata kuliah adalah
+\[
+  41+24=65.
+\]
+Jadi $\boxed{65}$ mahasiswa mengambil tepat satu mata kuliah.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Kelipatan 4 atau 6]
+Tentukan banyak bilangan dari 1 sampai 200 yang habis dibagi 4 atau 6.
+\end{latihan}
+\begin{jawab}
+Misalkan $A$ berisi kelipatan 4 dan $B$ berisi kelipatan 6. Maka
+\[
+  \card A=\floor{200/4}=50,
+  \qquad
+  \card B=\floor{200/6}=33.
+\]
+Bilangan pada irisan harus habis dibagi $\operatorname{KPK}(4,6)=12$, sehingga
+\[
+  \card{A\cap B}=\floor{200/12}=16.
+\]
+Oleh karena itu,
+\[
+  \card{A\cup B}=50+33-16=67.
+\]
+Jadi banyak bilangan yang diminta adalah $\boxed{67}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Menemukan irisan]
+Dalam semesta berukuran 100, $\card A=62$, $\card B=54$, dan $\card{A\cup B}=81$. Tentukan $\card{A\cap B}$ dan banyak elemen di luar $A\cup B$.
+\end{latihan}
+\begin{jawab}
+Susun ulang rumus dua himpunan:
+\[
+  \card{A\cap B}=\card A+\card B-\card{A\cup B}.
+\]
+Maka
+\[
+  \card{A\cap B}=62+54-81=35.
+\]
+Elemen di luar gabungan merupakan komplemen gabungan dalam semesta, sehingga banyaknya
+\[
+  100-81=19.
+\]
+Jadi $\boxed{\card{A\cap B}=35}$ dan terdapat $\boxed{19}$ elemen di luar gabungan.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Gabungan tiga himpunan]
+Tiga himpunan masing-masing berukuran 40, 35, dan 30. Ukuran irisan pasangan berturut-turut 12, 10, dan 8, sedangkan irisan ketiganya berukuran 5. Tentukan ukuran gabungannya.
+\end{latihan}
+\begin{jawab}
+Misalkan irisan pasangan yang diberikan berurutan adalah $A\cap B$, $A\cap C$, dan $B\cap C$. Semua anggota pada $A\cap B\cap C$ sudah termuat dalam ketiga irisan pasangan tersebut. Rumus standar tetap dapat langsung digunakan karena ukuran irisan pasangan yang diberikan sudah mencakup anggota di bagian tengah.
+\[
+  \card A+\card B+\card C=40+35+30=105,
+\]
+sedangkan jumlah tiga irisan pasangannya adalah
+\[
+  12+10+8=30.
+\]
+Setelah semua irisan pasangan dikurangkan, bagian tengah perlu ditambahkan kembali sekali. Jadi
+\[
+  \card{A\cup B\cup C}=105-30+5=80.
+\]
+Sebagai pengecekan, daerah-daerah yang saling lepas mempunyai ukuran seperti pada gambar. Jumlahnya juga $23+20+17+7+5+3+5=80$.
+\begin{center}
+\begin{tikzpicture}[scale=.78,every node/.style={font=\small}]
+  \fill[mbBlue!22] (-.78,0) circle (1.25);
+  \fill[mbGold!36,opacity=.82] (.78,0) circle (1.25);
+  \fill[mbGreen!29,opacity=.76] (0,.86) circle (1.25);
+  \foreach \x/\y in {-.78/0,.78/0,0/.86}
+    \draw[mbNavy,line width=.65pt] (\x,\y) circle (1.25);
+  \node at (-1.43,-.13) {$23$};
+  \node at (1.43,-.13) {$20$};
+  \node at (0,1.72) {$17$};
+  \node at (0,-.42) {$7$};
+  \node at (-.62,.74) {$5$};
+  \node at (.62,.74) {$3$};
+  \node[font=\bfseries] at (0,.27) {$5$};
+\end{tikzpicture}
+\end{center}
+Jadi ukuran gabungannya adalah $\boxed{80}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Komplemen tiga himpunan]
+Dalam semesta berukuran 150, ukuran tiga himpunan adalah 70, 60, dan 50; ukuran irisan pasangan 25, 20, dan 15; ukuran irisan ketiga 8. Tentukan banyak elemen di luar gabungan.
+\end{latihan}
+\begin{jawab}
+Yang dicari adalah anggota semesta yang berada di luar ketiga himpunan. Jadi, tentukan gabungan lebih dahulu.
+\[
+  \card{A\cup B\cup C}
+  =70+60+50-25-20-15+8
+  =128.
+\]
+Komplemen gabungan dalam semesta berukuran 150 adalah $U\setminus(A\cup B\cup C)$. Banyak elemennya
+\[
+  \card{U\setminus(A\cup B\cup C)}=150-128=22.
+\]
+Jadi jawabannya $\boxed{22}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Mencari irisan tiga]
+Diketahui $\card A=45$, $\card B=38$, $\card C=31$, ukuran irisan pasangan 16, 12, dan 9, serta $\card{A\cup B\cup C}=85$. Tentukan $\card{A\cap B\cap C}$.
+\end{latihan}
+\begin{jawab}
+Misalkan $x=\card{A\cap B\cap C}$. Masukkan data yang diketahui ke rumus tiga himpunan:
+\[
+  85=45+38+31-16-12-9+x.
+\]
+Ukuran tunggal berjumlah $45+38+31=114$, sedangkan irisan pasangan berjumlah $16+12+9=37$. Persamaan di atas menjadi
+\[
+  85=114-37+x=77+x.
+\]
+Kurangkan 77 dari kedua ruas. Dengan demikian, $\boxed{x=8}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Kelipatan 3, 5, atau 7]
+Tentukan banyak bilangan dari 1 sampai 300 yang habis dibagi 3, 5, atau 7.
+\end{latihan}
+\begin{jawab}
+Misalkan $A_3,A_5,A_7$ berturut-turut menyatakan kelipatan 3, 5, dan 7 dalam $\{1,2,\ldots,300\}$. Banyak anggota tiap himpunan tunggal adalah
+\[
+  \card{A_3}=\floor{300/3}=100,
+  \qquad
+  \card{A_5}=\floor{300/5}=60,
+  \qquad
+  \card{A_7}=\floor{300/7}=42.
+\]
+Anggota pada dua himpunan sekaligus harus habis dibagi KPK kedua pembaginya. Maka
+\[
+  \card{A_3\cap A_5}=\floor{300/15}=20,
+  \qquad
+  \card{A_3\cap A_7}=\floor{300/21}=14,
+  \qquad
+  \card{A_5\cap A_7}=\floor{300/35}=8.
+\]
+Irisan ketiga berisi kelipatan $\operatorname{KPK}(3,5,7)=105$, sehingga
+\[
+  \card{A_3\cap A_5\cap A_7}=\floor{300/105}=2.
+\]
+Terapkan inklusi--eksklusi:
+\[
+  \card{A_3\cup A_5\cup A_7}
+  =100+60+42-20-14-8+2=162.
+\]
+Jadi banyak bilangan yang diminta adalah $\boxed{162}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tidak habis dibagi 5 maupun 7]
+Tentukan banyak bilangan dari 1 sampai 100 yang tidak habis dibagi 5 maupun 7.
+\end{latihan}
+\begin{jawab}
+Ambil $U=\{1,2,\ldots,100\}$. Misalkan $A$ berisi kelipatan 5 dan $B$ berisi kelipatan 7 dalam $U$. Yang ditanyakan adalah $\card{U\setminus(A\cup B)}$, sehingga hitung gabungannya terlebih dahulu. Ada
+\[
+  \card A=\floor{100/5}=20,
+  \qquad
+  \card B=\floor{100/7}=14.
+\]
+Anggota pada kedua himpunan harus habis dibagi $\operatorname{KPK}(5,7)=35$, sebanyak $\floor{100/35}=2$. Jadi
+\[
+  \card{A\cup B}=20+14-2=32.
+\]
+Dengan komplemen,
+\[
+  \card{U\setminus(A\cup B)}=100-32=68.
+\]
+Jadi jawabannya $\boxed{68}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Mendiagnosis rumus salah]
+Jelaskan mengapa rumus $\card{A\cup B\cup C}=\card A+\card B+\card C-\card{A\cap B\cap C}$ salah.
+\end{latihan}
+\begin{jawab}
+Uji dua jenis anggota yang rawan dihitung berulang. Pertama, ambil anggota pada $A\cap B$ tetapi tidak pada $C$. Anggota tersebut muncul sekali dalam $\card A$ dan sekali dalam $\card B$, sehingga mula-mula dihitung dua kali. Anggota itu tidak berada pada $A\cap B\cap C$, jadi suku terakhir tidak menguranginya. Akhirnya, anggota tersebut masih dihitung dua kali.
+
+Kedua, anggota pada ketiga himpunan dihitung tiga kali lalu dikurangi satu kali. Hasilnya masih dua hitungan, bukan satu. Rumus yang benar harus mengurangkan ketiga irisan pasangan dan kemudian menambahkan irisan tiga himpunan sekali:
+\[
+  \card{A\cup B\cup C}
+  =\card A+\card B+\card C
+  -\card{A\cap B}-\card{A\cap C}-\card{B\cap C}
+  +\card{A\cap B\cap C}.
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Rumus empat himpunan]
+Tuliskan rumus inklusi--eksklusi lengkap untuk empat himpunan.
+\end{latihan}
+\begin{jawab}
+Susun suku menurut banyak himpunan yang beririsan. Ada empat suku tunggal, enam irisan pasangan, empat irisan tiga, dan satu irisan empat. Tanda berganti mulai dari tambah:
+\begin{align*}
+  \card{A\cup B\cup C\cup D}
+  ={}&\card A+\card B+\card C+\card D\\
+    &-\card{A\cap B}-\card{A\cap C}-\card{A\cap D}-\card{B\cap C}-\card{B\cap D}-\card{C\cap D}\\
+    &+\card{A\cap B\cap C}+\card{A\cap B\cap D}+\card{A\cap C\cap D}+\card{B\cap C\cap D}\\
+    &-\card{A\cap B\cap C\cap D}.
+\end{align*}
+Jadi tanda mengikuti banyak himpunan dalam irisan: satu ditambah, dua dikurang, tiga ditambah, dan empat dikurang.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Data empat himpunan seragam]
+Empat himpunan masing-masing berukuran 100. Setiap irisan pasangan berukuran 50, setiap irisan tiga himpunan berukuran 25, dan irisan keempat himpunan berukuran 5. Tentukan ukuran gabungannya.
+\end{latihan}
+\begin{jawab}
+Untuk empat himpunan terdapat 4 ukuran tunggal, $\binom42=6$ irisan pasangan, dan $\binom43=4$ irisan tiga himpunan. Karena semua ukuran pada kelompok yang sama seragam, jumlah setiap kelompok dapat dihitung dengan perkalian:
+\[
+  \card{A\cup B\cup C\cup D}=4(100)-6(50)+4(25)-5.
+\]
+Artinya, ukuran tunggal menyumbang 400, irisan pasangan mengurangi 300, irisan tiga menambahkan 100, dan irisan empat mengurangi 5. Jadi
+\[
+  400-300+100-5=195.
+\]
+Jadi ukuran gabungannya adalah $\boxed{195}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Banyak suku]
+Berapa banyak suku pada rumus inklusi--eksklusi untuk 10 himpunan?
+\end{latihan}
+\begin{jawab}
+Setiap himpunan bagian tak kosong dari 10 himpunan menyumbang satu suku. Banyak seluruh himpunan bagian adalah $2^{10}$; satu di antaranya adalah himpunan kosong dan tidak dipakai. Jadi banyak sukunya
+\[
+  2^{10}-1=1024-1=\boxed{1023}.
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Bukti dua himpunan]
+Buktikan rumus dua himpunan dengan mempartisi $A\cup B$ menjadi tiga bagian yang saling lepas.
+\end{latihan}
+\begin{jawab}
+Bagian-bagian yang saling lepas adalah $A\setminus B$, $A\cap B$, dan $B\setminus A$. Karena ketiganya membentuk $A\cup B$,
+\[
+  \card{A\cup B}=\card{A\setminus B}+\card{A\cap B}+\card{B\setminus A}.
+\]
+Selain itu,
+\[
+  \card A=\card{A\setminus B}+\card{A\cap B},
+  \qquad
+  \card B=\card{B\setminus A}+\card{A\cap B}.
+\]
+Jumlahkan dua persamaan terakhir lalu kurangkan $\card{A\cap B}$. Hasilnya tepat
+\[
+  \begin{aligned}
+  \card A+\card B-\card{A\cap B}
+  &=(\card{A\setminus B}+\card{A\cap B})
+    +(\card{B\setminus A}+\card{A\cap B})
+    -\card{A\cap B}\\
+  &=\card{A\setminus B}+\card{A\cap B}+\card{B\setminus A}\\
+  &=\card{A\cup B}.
+  \end{aligned}
+\]
+Baris kedua memakai fakta bahwa ketiga bagian tersebut saling lepas dan tepat membentuk gabungan.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Objek pada empat himpunan]
+Jelaskan, dengan identitas binomial, mengapa objek yang berada tepat pada empat himpunan dihitung sekali oleh rumus umum.
+\end{latihan}
+\begin{jawab}
+Pilih satu objek yang berada pada keempat himpunan. Objek itu muncul $\binom41=4$ kali pada ukuran tunggal, karena ia berada dalam $A$, $B$, $C$, dan $D$. Objek itu dikurangkan $\binom42=6$ kali pada irisan pasangan, ditambahkan $\binom43=4$ kali pada irisan tiga, lalu dikurangkan $\binom44=1$ kali pada irisan empat. Jadi hitungan akhirnya
+\[
+  \binom41-\binom42+\binom43-\binom44=4-6+4-1=1.
+\]
+Identitas binomial menjelaskan pola tersebut secara umum:
+\[
+  \binom40-\binom41+\binom42-\binom43+\binom44=(1-1)^4=0.
+\]
+Pindahkan suku pertama, yaitu $\binom40=1$, ke ruas kanan. Diperoleh $\binom41-\binom42+\binom43-\binom44=1$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: String biner]
+Pada string biner panjang delapan, misalkan $A$ adalah himpunan string yang memuat sedikitnya satu 0 dan $B$ himpunan string yang memuat sedikitnya satu 1. Tentukan $\card{A\cup B}$ dan jelaskan mengapa contoh ini kurang menantang untuk inklusi--eksklusi.
+\end{latihan}
+\begin{jawab}
+Setiap string biner panjang delapan memiliki suatu simbol pada posisi pertama. Simbol itu pasti 0 atau 1. Karena itu setiap string berada dalam $A\cup B$.
+
+Jumlah seluruh string biner panjang delapan adalah $2^8=256$, sehingga
+\[
+  \boxed{\card{A\cup B}=256}.
+\]
+Soal ini kurang menantang karena gabungannya sudah sama dengan semesta. Tidak diperlukan koreksi hitung ganda untuk menyimpulkan jawabannya.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tiga kesukaan]
+Dari 270 mahasiswa, 64 menyukai sayur $X$, 94 menyukai $Y$, dan 58 menyukai $Z$. Irisan pasangan berukuran 26, 28, dan 22; irisan ketiganya berukuran 14. Berapa yang tidak menyukai ketiganya?
+\end{latihan}
+\begin{jawab}
+Misalkan $X$, $Y$, dan $Z$ menyatakan mahasiswa yang menyukai ketiga jenis sayur tersebut. Yang dicari adalah komplemen dari $X\cup Y\cup Z$. Ukuran gabungannya adalah
+\[
+  \card{X\cup Y\cup Z}
+  =64+94+58-26-28-22+14
+  =154.
+\]
+Karena semestanya berukuran 270, mahasiswa yang tidak menyukai satu pun dari ketiga sayur tersebut berjumlah
+\[
+  270-154=\boxed{116}.
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Empat himpunan tidak seragam]
+Empat himpunan berukuran 50, 60, 70, dan 80. Setiap irisan pasangan berukuran 5, setiap irisan tiga himpunan berukuran 1, dan tidak ada elemen pada keempat himpunan. Tentukan ukuran gabungannya.
+\end{latihan}
+\begin{jawab}
+Kelompokkan suku berdasarkan banyaknya himpunan pada irisan. Jumlah ukuran tunggal adalah
+\[
+  50+60+70+80=260.
+\]
+Ada $\binom42=6$ irisan pasangan, sehingga jumlah yang dikurangkan adalah $6(5)=30$. Ada $\binom43=4$ irisan tiga, sehingga jumlah yang ditambahkan adalah $4(1)=4$. Irisan empat bernilai nol, sehingga tidak mengubah hasil. Maka
+\[
+  \card{A\cup B\cup C\cup D}=260-30+4=\boxed{234}.
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Model dengan komplemen]
+Nyatakan model himpunan untuk menghitung bilangan dari 1 sampai 500 yang tidak habis dibagi 2, 3, maupun 5. Tuliskan rumusnya, tanpa menghitung nilai akhirnya.
+\end{latihan}
+\begin{jawab}
+Ambil semesta $U=\{1,2,\ldots,500\}$. Definisikan $A_2$, $A_3$, dan $A_5$ sebagai himpunan bilangan dalam $U$ yang habis dibagi 2, 3, dan 5. Bilangan yang dicari adalah anggota $U\setminus(A_2\cup A_3\cup A_5)$, sebab anggota gabungan habis dibagi sedikitnya salah satu dari 2, 3, atau 5.
+
+Ukuran irisan pasangan dihitung dengan KPK 6, 10, dan 15; irisan ketiga dihitung dengan KPK 30. Jadi banyaknya adalah
+\begin{align*}
+  500-\big(&\floor{500/2}+\floor{500/3}+\floor{500/5}\\
+  &-\floor{500/6}-\floor{500/10}-\floor{500/15}
+  +\floor{500/30}\big).
+\end{align*}
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Data yang tidak konsisten]
+Buat satu contoh data tiga himpunan yang tidak konsisten dengan prinsip inklusi--eksklusi, lalu jelaskan letak ketidakkonsistenannya.
+\end{latihan}
+\begin{jawab}
+Ambil data $\card A=10$, $\card B=8$, $\card C=7$, $\card{A\cap B}=6$, $\card{A\cap C}=5$, $\card{B\cap C}=4$, dan $\card{A\cap B\cap C}=6$.
+
+Data tersebut tidak mungkin. Setiap anggota $A\cap B\cap C$ pasti juga anggota $B\cap C$. Maka harus berlaku
+\[
+  \card{A\cap B\cap C}\leq\card{B\cap C}.
+\]
+Namun, data menyatakan $6\nleq 4$. Ketidakkonsistenannya sudah muncul sebelum rumus inklusi--eksklusi digunakan: irisan tiga tidak mungkin lebih besar daripada salah satu irisan pasangannya.
+\end{jawab}
+
+\end{document}

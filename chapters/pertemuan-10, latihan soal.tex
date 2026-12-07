@@ -1,0 +1,658 @@
+% !TeX program = xelatex
+% Soal diambil dari bagian Latihan Mandiri pada chapters/pertemuan-10.tex.
+% Cakupan mengacu pada Rosen edisi 8, Bagian 8.2.
+\documentclass{../class/moduluin2026}
+\input{konfigurasi-mandiri}
+
+\judulmodul{Matematika Diskrit}
+\sesi{Latihan Pertemuan 10}
+\topik{Penyelesaian Relasi Rekursi Linier}
+
+\newcounter{nomorlatihan}
+\BeforeBeginEnvironment{latihan}{\refstepcounter{nomorlatihan}}
+
+\begin{document}
+\modulmainmatter
+
+\begin{coverpekan}{}{Latihan Relasi Rekursi Linier}{20 latihan dengan pembahasan lengkap}{Membaca struktur relasi, membentuk persamaan karakteristik, menentukan solusi, lalu memeriksa kembali hasilnya.}
+  \begin{itemize}
+    \item Relasi homogen dengan akar berbeda dan akar berulang
+    \item Relasi berorde lebih tinggi dan kondisi awal
+    \item Solusi khusus pada relasi tak homogen
+    \item Aplikasi pada barisan Fibonacci dan string biner
+  \end{itemize}
+\end{coverpekan}
+
+\begin{latihan}[Latihan \thenomorlatihan: Mengenali jenis relasi]
+Klasifikasikan relasi
+\[
+  a_n=7a_{n-1}-10a_{n-2}
+\]
+menurut linieritas, homogenitas, orde, dan jenis koefisiennya.
+\end{latihan}
+\begin{jawab}
+Relasi ini \emph{linier} karena $a_{n-1}$ dan $a_{n-2}$ masing-masing berpangkat satu dan tidak saling dikalikan. Relasi ini \emph{homogen} karena ruas kanannya hanya memuat suku-suku barisan, tanpa tambahan yang hanya bergantung pada $n$.
+
+Untuk menghitung $a_n$, kita memakai $a_{n-1}$ dan $a_{n-2}$. Suku terjauh, yaitu $a_{n-2}$, mempunyai koefisien $-10\neq0$. Jadi relasi ini berorde dua. Koefisien 7 dan $-10$ tidak berubah ketika $n$ berubah, sehingga koefisiennya konstan.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Akar berbeda pertama]
+Selesaikan relasi
+\[
+  a_n=3a_{n-1}-2a_{n-2},\qquad a_0=2,\quad a_1=3.
+\]
+\end{latihan}
+\begin{jawab}
+Pindahkan semua suku ke satu ruas untuk membentuk persamaan karakteristik:
+\[
+  r^2-3r+2=0.
+\]
+Faktornya adalah
+\[
+  (r-1)(r-2)=0,
+\]
+sehingga akar karakteristiknya 1 dan 2. Karena kedua akar berbeda, bentuk solusi umumnya
+\[
+  a_n=\alpha\cdot1^n+\beta\cdot2^n
+      =\alpha+\beta2^n.
+\]
+
+Masukkan kondisi awal pertama:
+\[
+  a_0=\alpha+\beta=2.
+\]
+Masukkan kondisi awal kedua:
+\[
+  a_1=\alpha+2\beta=3.
+\]
+Kurangkan persamaan pertama dari persamaan kedua. Hasilnya $\beta=1$. Kemudian $\alpha=2-\beta=1$. Jadi
+\[
+  \boxed{a_n=1+2^n.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Akar berbeda kedua]
+Selesaikan relasi
+\[
+  a_n=7a_{n-1}-12a_{n-2},\qquad a_0=1,\quad a_1=5.
+\]
+\end{latihan}
+\begin{jawab}
+Persamaan karakteristiknya
+\[
+  r^2-7r+12=0.
+\]
+Karena
+\[
+  r^2-7r+12=(r-3)(r-4),
+\]
+akar karakteristiknya adalah 3 dan 4. Maka
+\[
+  a_n=\alpha3^n+\beta4^n.
+\]
+
+Dari kondisi $a_0=1$ diperoleh $\alpha+\beta=1$, sedangkan dari kondisi $a_1=5$ diperoleh $3\alpha+4\beta=5$. Dari persamaan pertama, $\alpha=1-\beta$. Substitusikan ke persamaan kedua:
+\[
+  3(1-\beta)+4\beta=5.
+\]
+Jadi $3+\beta=5$, sehingga $\beta=2$ dan $\alpha=-1$. Oleh karena itu,
+\[
+  \boxed{a_n=-3^n+2\cdot4^n.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Akar dengan tanda berbeda]
+Selesaikan relasi
+\[
+  a_n=2a_{n-1}+3a_{n-2},\qquad a_0=0,\quad a_1=4.
+\]
+\end{latihan}
+\begin{jawab}
+Persamaan karakteristiknya
+\[
+  r^2-2r-3=0=(r-3)(r+1).
+\]
+Jadi akar karakteristiknya adalah 3 dan $-1$. Bentuk solusi umum menjadi
+\[
+  a_n=\alpha3^n+\beta(-1)^n.
+\]
+
+Dari $a_0=0$, diperoleh $\alpha+\beta=0$. Dari $a_1=4$, diperoleh $3\alpha-\beta=4$. Persamaan pertama menunjukkan bahwa $\beta=-\alpha$. Masukkan ke persamaan kedua:
+\[
+  3\alpha-(-\alpha)=4.
+\]
+Maka $\alpha=1$ dan $\beta=-1$. Jadi
+\[
+  \boxed{a_n=3^n-(-1)^n.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Akar berulang]
+Selesaikan relasi
+\[
+  a_n=8a_{n-1}-16a_{n-2},\qquad a_0=3,\quad a_1=16.
+\]
+\end{latihan}
+\begin{jawab}
+Persamaan karakteristiknya
+\[
+  r^2-8r+16=0=(r-4)^2.
+\]
+Akar 4 muncul dua kali. Dua salinan $4^n$ hanya menghasilkan satu kelipatan $4^n$, padahal relasi berorde dua memerlukan dua konstanta bebas. Bentuk kedua yang memenuhi relasi adalah $n4^n$. Karena itu,
+\[
+  a_n=(\alpha+\beta n)4^n.
+\]
+
+Ketika $n=0$, diperoleh $\alpha=3$. Ketika $n=1$, diperoleh
+\[
+  (\alpha+\beta)4=16.
+\]
+Masukkan $\alpha=3$ untuk mendapatkan $\beta=1$. Jadi
+\[
+  \boxed{a_n=(n+3)4^n.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Akar berulang dengan kondisi awal berbeda]
+Selesaikan relasi
+\[
+  a_n=6a_{n-1}-9a_{n-2},\qquad a_0=2,\quad a_1=3.
+\]
+\end{latihan}
+\begin{jawab}
+Persamaan karakteristiknya
+\[
+  r^2-6r+9=0=(r-3)^2.
+\]
+Karena akar 3 berulang dua kali, bentuk solusi umum adalah
+\[
+  a_n=(\alpha+\beta n)3^n.
+\]
+
+Dari kondisi $a_0=2$ diperoleh $\alpha=2$. Dari kondisi $a_1=3$ diperoleh
+\[
+  (\alpha+\beta)3=3.
+\]
+Dengan $\alpha=2$, persamaan terakhir menjadi $3(2+\beta)=3$. Jadi $\beta=-1$. Maka
+\[
+  \boxed{a_n=(2-n)3^n.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tiga akar berbeda]
+Selesaikan relasi
+\[
+  a_n=2a_{n-1}+a_{n-2}-2a_{n-3},
+  \qquad a_0=1,\quad a_1=2,\quad a_2=3.
+\]
+\end{latihan}
+\begin{jawab}
+Persamaan karakteristiknya
+\[
+  r^3-2r^2-r+2=0.
+\]
+Kelompokkan dua suku pertama dan dua suku terakhir:
+\[
+  r^2(r-2)-1(r-2)=(r^2-1)(r-2)=(r-1)(r+1)(r-2).
+\]
+Jadi akar karakteristiknya adalah 1, 2, dan $-1$. Ketiga akar berbeda, sehingga
+\[
+  a_n=\alpha+\beta2^n+\gamma(-1)^n.
+\]
+
+Dari tiga kondisi awal diperoleh sistem
+\[
+  \alpha+\beta+\gamma=1,
+  \qquad
+  \alpha+2\beta-\gamma=2,
+  \qquad
+  \alpha+4\beta+\gamma=3.
+\]
+Kurangkan persamaan pertama dari persamaan ketiga. Kita memperoleh $3\beta=2$, sehingga $\beta=2/3$. Kurangkan persamaan pertama dari persamaan kedua:
+\[
+  \beta-2\gamma=1.
+\]
+Setelah $\beta=2/3$ dimasukkan, diperoleh $\gamma=-1/6$. Terakhir,
+\[
+  \alpha=1-\frac23-\left(-\frac16\right)=\frac12.
+\]
+Jadi
+\[
+  \boxed{a_n=\frac12+\frac23\,2^n-\frac16(-1)^n.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Bentuk solusi pada orde tiga]
+Persamaan karakteristik suatu relasi berorde tiga adalah
+\[
+  (r-2)^2(r+1)=0.
+\]
+Tuliskan bentuk solusi umumnya, tanpa menentukan konstanta.
+\end{latihan}
+\begin{jawab}
+Akar 2 mempunyai multiplisitas dua. Karena itu, akar ini menyumbang dua bentuk solusi, yaitu $2^n$ dan $n2^n$. Akar $-1$ mempunyai multiplisitas satu, sehingga menyumbang satu bentuk, yaitu $(-1)^n$.
+
+Gabungkan ketiga bentuk tersebut dengan konstanta bebas:
+\[
+  \boxed{a_n=(\alpha+\beta n)2^n+\gamma(-1)^n.}
+\]
+Ada tiga konstanta bebas, sesuai dengan orde relasinya.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Menentukan kondisi awal]
+Tentukan kondisi awal agar
+\[
+  a_n=2\cdot3^n-5(-1)^n
+\]
+menjadi solusi relasi berorde dua yang akar karakteristiknya 3 dan $-1$.
+\end{latihan}
+\begin{jawab}
+Jika akar karakteristiknya 3 dan $-1$, persamaan karakteristiknya
+\[
+  (r-3)(r+1)=r^2-2r-3=0.
+\]
+Jadi relasi yang bersesuaian adalah
+\[
+  a_n=2a_{n-1}+3a_{n-2}.
+\]
+
+Karena relasi berorde dua, kita memerlukan dua kondisi awal. Untuk $n=0$,
+\[
+  a_0=2\cdot3^0-5(-1)^0=2-5=-3.
+\]
+Untuk $n=1$,
+\[
+  a_1=2\cdot3^1-5(-1)^1=6+5=11.
+\]
+Jadi kondisi awal yang diperlukan adalah
+\[
+  \boxed{a_0=-3\quad\text{dan}\quad a_1=11.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Verifikasi solusi]
+Verifikasi langsung bahwa
+\[
+  a_n=1+2^n
+\]
+memenuhi
+\[
+  a_n=3a_{n-1}-2a_{n-2}
+\]
+untuk setiap $n\geq2$.
+\end{latihan}
+\begin{jawab}
+Mulai dari ruas kanan relasi. Dengan rumus $a_n=1+2^n$,
+\begin{align*}
+  3a_{n-1}-2a_{n-2}
+    &=3\bigl(1+2^{n-1}\bigr)-2\bigl(1+2^{n-2}\bigr)\\
+    &=3+3\cdot2^{n-1}-2-2\cdot2^{n-2}\\
+    &=1+\left(\frac32-\frac12\right)2^n\\
+    &=1+2^n\\
+    &=a_n.
+\end{align*}
+Jadi rumus tersebut memenuhi relasi untuk setiap $n\geq2$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Kombinasi linier solusi]
+Misalkan $s_n$ dan $t_n$ memenuhi relasi homogen berorde $k$
+\[
+  x_n=c_1x_{n-1}+c_2x_{n-2}+\cdots+c_kx_{n-k}.
+\]
+Buktikan bahwa $ps_n+qt_n$ juga memenuhi relasi tersebut untuk setiap konstanta $p$ dan $q$.
+\end{latihan}
+\begin{jawab}
+Definisikan barisan baru
+\[
+  u_n=ps_n+qt_n.
+\]
+Kita akan menunjukkan bahwa $u_n$ memenuhi relasi yang sama. Karena $s_n$ dan $t_n$ adalah solusi,
+\[
+  s_n=c_1s_{n-1}+\cdots+c_ks_{n-k}
+\]
+dan
+\[
+  t_n=c_1t_{n-1}+\cdots+c_kt_{n-k}.
+\]
+Kalikan persamaan pertama dengan $p$, persamaan kedua dengan $q$, lalu jumlahkan:
+\begin{align*}
+  ps_n+qt_n
+    &=c_1(ps_{n-1}+qt_{n-1})+\cdots+c_k(ps_{n-k}+qt_{n-k})\\
+    &=c_1u_{n-1}+\cdots+c_ku_{n-k}.
+\end{align*}
+Ruas kiri adalah $u_n$. Jadi
+\[
+  u_n=c_1u_{n-1}+\cdots+c_ku_{n-k}.
+\]
+Dengan demikian, $ps_n+qt_n$ memenuhi relasi homogen yang sama.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Memilih bentuk solusi khusus]
+Relasi homogen terkait memiliki akar 2 dengan multiplisitas dua dan akar $-1$ dengan multiplisitas satu. Tentukan bentuk tebakan solusi khusus untuk masing-masing tambahan berikut:
+\[
+  2^n,\qquad n2^n,\qquad (n^2+1)2^n,\qquad n(-1)^n.
+\]
+\end{latihan}
+\begin{jawab}
+Solusi homogennya memuat $(C+Dn)2^n+E(-1)^n$. Karena itu, bentuk $2^n$ dan $n2^n$ sudah termasuk solusi homogen; bentuk $(-1)^n$ juga sudah termasuk. Solusi khusus harus mempunyai bentuk baru agar dapat menghasilkan suku tambahan.
+
+Untuk tambahan $P(n)s^n$, gunakan polinomial umum dengan derajat yang sama seperti $P(n)$. Jika basis $s$ adalah akar karakteristik berulang $m$ kali, kalikan dengan $n^m$. Di sini basis 2 berulang dua kali, sehingga setiap tebakan berbasis $2^n$ memerlukan faktor $n^2$.
+\begin{enumerate}[label=(\alph*)]
+  \item Untuk $2^n$, polinomialnya berderajat nol. Tebakannya
+  \[
+    a_n^{(p)}=An^2 2^n.
+  \]
+  \item Untuk $n2^n$, polinomialnya berderajat satu. Tebakannya
+  \[
+    a_n^{(p)}=n^2(An+B)2^n.
+  \]
+  \item Untuk $(n^2+1)2^n$, polinomialnya berderajat dua. Tebakannya
+  \[
+    a_n^{(p)}=n^2(An^2+Bn+C)2^n.
+  \]
+  \item Untuk $n(-1)^n$, basis $-1$ mempunyai multiplisitas satu. Polinomialnya berderajat satu, sehingga tebakannya
+  \[
+    a_n^{(p)}=n(An+B)(-1)^n.
+  \]
+\end{enumerate}
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tambahan polinomial]
+Selesaikan relasi tak homogen
+\[
+  a_n=2a_{n-1}+n,\qquad n\geq1,\qquad a_0=1.
+\]
+\end{latihan}
+\begin{jawab}
+Relasi homogen terkaitnya adalah $a_n=2a_{n-1}$. Persamaan karakteristiknya $r-2=0$, sehingga solusi homogen berbentuk
+\[
+  a_n^{(h)}=C2^n.
+\]
+
+Suku tambahan $n$ berubah secara linier terhadap $n$. Kita mencoba solusi khusus $An+B$, dengan $A$ dan $B$ belum diketahui. Bentuk ini perlu diuji, bukan langsung dianggap sebagai solusi. Suku sebelumnya diperoleh dengan mengganti $n$ oleh $n-1$, yaitu $A(n-1)+B$. Substitusikan keduanya ke relasi:
+\begin{align*}
+  An+B
+    &=2\bigl(A(n-1)+B\bigr)+n\\
+    &=2An-2A+2B+n.
+\end{align*}
+Ruas kanan sama dengan $(2A+1)n+(-2A+2B)$. Agar sama dengan $An+B$ untuk setiap $n\geq1$, koefisien $n$ dan bagian konstanta harus sama:
+\[
+  A=2A+1,\qquad B=-2A+2B.
+\]
+Diperoleh $A=-1$ dan $B=-2$. Jadi
+\[
+  a_n=C2^n-n-2.
+\]
+Gunakan $a_0=1$:
+\[
+  C-2=1,
+\]
+sehingga $C=3$. Oleh karena itu,
+\[
+  \boxed{a_n=3\cdot2^n-n-2.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tambahan eksponensial tanpa resonansi]
+Selesaikan relasi tak homogen
+\[
+  a_n=3a_{n-1}+2^n,\qquad n\geq1,\qquad a_0=1.
+\]
+\end{latihan}
+\begin{jawab}
+Relasi homogen terkaitnya $a_n=3a_{n-1}$ mempunyai persamaan karakteristik $r-3=0$. Maka
+\[
+  a_n^{(h)}=C3^n.
+\]
+
+Tambahan $2^n$ berbasis 2. Karena 2 bukan akar karakteristik, gunakan tebakan sederhana
+\[
+  a_n^{(p)}=A2^n.
+\]
+Substitusikan:
+\begin{align*}
+  A2^n
+    &=3A2^{n-1}+2^n\\
+    &=\frac32A2^n+2^n.
+\end{align*}
+Setelah membagi dengan $2^n$, diperoleh
+\[
+  A=\frac32A+1.
+\]
+Jadi $-A/2=1$, sehingga $A=-2$. Solusi umumnya
+\[
+  a_n=C3^n-2\cdot2^n.
+\]
+Dari kondisi awal diperoleh $1=C-2$, sehingga $C=3$. Jadi
+\[
+  \boxed{a_n=3^{n+1}-2^{n+1}.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tambahan eksponensial dengan resonansi]
+Selesaikan relasi tak homogen
+\[
+  a_n=3a_{n-1}+3^n,\qquad n\geq1,\qquad a_0=0.
+\]
+Jelaskan alasan faktor $n$ pada tebakan solusi khusus.
+\end{latihan}
+\begin{jawab}
+Relasi homogen terkait mempunyai akar karakteristik 3, sehingga
+\[
+  a_n^{(h)}=C3^n.
+\]
+Tambahan juga berbasis $3^n$. Mengapa $A3^n$ tidak berhasil? Jika disubstitusikan, persamaan menjadi $A3^n=A3^n+3^n$, yang mustahil. Bentuk $A3^n$ sudah memenuhi relasi tanpa tambahan, sehingga tidak dapat menghasilkan tambahan $3^n$. Kita beri faktor yang berubah tiap langkah, yaitu $n$, dan mencoba
+\[
+  a_n^{(p)}=An3^n.
+\]
+
+Substitusikan bentuk tersebut:
+\begin{align*}
+  An3^n
+    &=3\bigl(A(n-1)3^{n-1}\bigr)+3^n\\
+    &=A(n-1)3^n+3^n.
+\end{align*}
+Setelah dibagi dengan $3^n$, diperoleh $An=A(n-1)+1$. Selisih kedua ruas adalah $A$, sehingga $A=1$. Maka
+\[
+  a_n=C3^n+n3^n.
+\]
+Gunakan $a_0=0$. Karena $a_0=C$, diperoleh $C=0$. Jadi
+\[
+  \boxed{a_n=n3^n.}
+\]
+Faktor $n$ diperlukan karena basis tambahan, yaitu 3, sudah muncul sebagai akar karakteristik homogen.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Resonansi pada akar ganda]
+Selesaikan relasi tak homogen
+\[
+  a_n=6a_{n-1}-9a_{n-2}+3^n,\qquad n\geq2,
+  \qquad a_0=0,\quad a_1=0.
+\]
+Jelaskan alasan faktor $n^2$ pada tebakan solusi khusus.
+\end{latihan}
+\begin{jawab}
+Relasi homogen terkait memiliki persamaan karakteristik
+\[
+  r^2-6r+9=(r-3)^2=0.
+\]
+Jadi akar 3 mempunyai multiplisitas dua dan solusi homogennya berbentuk
+\[
+  a_n^{(h)}=(C+Dn)3^n.
+\]
+
+Suku tambahannya $3^n$. Tebakan $A3^n$ tidak dapat menghasilkan tambahan tersebut: bentuk itu sudah termasuk solusi homogen. Menambahkan satu faktor $n$ juga belum membantu, sebab $n3^n$ masih termasuk solusi homogen. Faktor berikutnya yang perlu dicoba adalah $n^2$:
+\[
+  a_n^{(p)}=An^2 3^n.
+\]
+Perhitungan berikut memastikan bahwa tebakan ini benar-benar dapat menghasilkan tambahan $3^n$.
+
+Substitusikan ke ruas kiri dalam bentuk
+\[
+  a_n-6a_{n-1}+9a_{n-2}=3^n.
+\]
+Kita memperoleh
+\begin{align*}
+  &An^2 3^n-6A(n-1)^2 3^{n-1}+9A(n-2)^2 3^{n-2}\\
+  &\quad=A3^n\bigl[n^2-2(n-1)^2+(n-2)^2\bigr].
+\end{align*}
+Ekspresi di dalam kurung adalah
+\[
+  n^2-2(n^2-2n+1)+(n^2-4n+4)=2.
+\]
+Jadi ruas kiri sama dengan $2A3^n$. Agar sama dengan $3^n$, diperlukan $2A=1$, sehingga $A=1/2$.
+
+Gabungkan solusi homogen dan solusi khusus:
+\[
+  a_n=\left(C+Dn+\frac12n^2\right)3^n.
+\]
+Dari $a_0=0$, diperoleh $C=0$. Dari $a_1=0$, diperoleh
+\[
+  \left(D+\frac12\right)3=0,
+\]
+sehingga $D=-1/2$. Maka
+\[
+  \boxed{a_n=\frac{n^2-n}{2}\,3^n.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Rumus eksplisit Fibonacci]
+Relasi Fibonacci memenuhi
+\[
+  F_n=F_{n-1}+F_{n-2},\qquad F_0=0,\quad F_1=1.
+\]
+Gunakan persamaan karakteristik untuk menurunkan rumus eksplisit $F_n$.
+\end{latihan}
+\begin{jawab}
+Persamaan karakteristiknya
+\[
+  r^2-r-1=0.
+\]
+Dengan rumus kuadrat, akar-akarnya adalah
+\[
+  \varphi=\frac{1+\sqrt5}{2}
+  \qquad\text{dan}\qquad
+  \psi=\frac{1-\sqrt5}{2}.
+\]
+Kedua akar berbeda. Maka bentuk solusi umumnya
+\[
+  F_n=A\varphi^n+B\psi^n.
+\]
+
+Gunakan $F_0=0$:
+\[
+  A+B=0,
+\]
+sehingga $B=-A$. Gunakan $F_1=1$:
+\[
+  A\varphi+B\psi=1.
+\]
+Setelah $B=-A$ dimasukkan,
+\[
+  A(\varphi-\psi)=1.
+\]
+Karena
+\[
+  \varphi-\psi
+  =\frac{1+\sqrt5}{2}-\frac{1-\sqrt5}{2}
+  =\sqrt5,
+\]
+maka $A=1/\sqrt5$ dan $B=-1/\sqrt5$. Jadi
+\[
+  \boxed{F_n=\frac{\varphi^n-\psi^n}{\sqrt5}.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Jumlah bilangan asli]
+Misalkan
+\[
+  S_n=1+2+\cdots+n.
+\]
+Tentukan relasi tak homogen yang dipenuhi $S_n$, lalu gunakan metode solusi khusus untuk memperoleh rumus eksplisitnya.
+\end{latihan}
+\begin{jawab}
+Untuk membentuk $S_n$ dari $S_{n-1}$, tambahkan suku terakhir, yaitu $n$. Karena itu,
+\[
+  S_n=S_{n-1}+n,\qquad n\geq1,
+\]
+dengan kondisi awal $S_0=0$.
+
+Tanpa tambahan $n$, relasinya menjadi $S_n=S_{n-1}$. Barisan yang memenuhi relasi ini konstan, sehingga solusi homogennya $S_n^{(h)}=C$.
+
+Tambahan pada setiap langkah adalah $n$. Tebakan linier $An+B$ tidak cukup: selisih antara nilai di indeks $n$ dan $n-1$ hanya $A$, suatu konstanta, sedangkan kita memerlukan selisih $n$. Selisih polinomial kuadrat berubah secara linier. Karena itu, kita mencoba
+\[
+  S_n^{(p)}=An^2+Bn.
+\]
+Suku konstanta tidak diperlukan pada solusi khusus karena sudah termuat dalam solusi homogen $C$.
+
+Substitusikan ke relasi:
+\begin{align*}
+  An^2+Bn
+    &=A(n-1)^2+B(n-1)+n\\
+    &=An^2-2An+A+Bn-B+n.
+\end{align*}
+Setelah suku yang sama dikurangi dari kedua ruas, diperoleh
+\[
+  2An-A+B=n.
+\]
+Bandingkan koefisien $n$ dan konstanta:
+\[
+  2A=1,\qquad -A+B=0.
+\]
+Maka $A=1/2$ dan $B=1/2$. Jadi
+\[
+  S_n=C+\frac12n^2+\frac12n.
+\]
+Dari kondisi awal $S_0=0$ diperoleh $C=0$. Oleh karena itu,
+\[
+  \boxed{S_n=\frac{n(n+1)}{2}.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: String biner tanpa $00$]
+Banyak string biner panjang $n$ yang tidak memuat $00$ dinyatakan oleh $b_n$. Tunjukkan bahwa
+\[
+  b_n=b_{n-1}+b_{n-2}\qquad(n\geq2),
+\]
+tentukan $b_0$ dan $b_1$, lalu hitung $b_6$ dengan relasi tersebut.
+\end{latihan}
+\begin{jawab}
+Pisahkan string valid panjang $n$ menurut simbol terakhirnya.
+
+Jika string berakhir dengan 1, hapus 1 terakhir. Hasilnya adalah string valid panjang $n-1$. Sebaliknya, setiap string valid panjang $n-1$ dapat diberi akhiran 1 tanpa membentuk $00$. Jadi terdapat $b_{n-1}$ string pada kasus ini.
+
+Jika string berakhir dengan 0, simbol sebelum 0 harus 1. Maka string tersebut berakhir dengan $10$. Hapus akhiran $10$; tersisa string valid panjang $n-2$. Sebaliknya, setiap string valid panjang $n-2$ dapat diberi akhiran $10$. Jadi terdapat $b_{n-2}$ string pada kasus kedua.
+
+Kedua kasus tidak bertumpang tindih dan mencakup semua string valid. Maka
+\[
+  b_n=b_{n-1}+b_{n-2}.
+\]
+
+Untuk panjang nol, ada tepat satu string, yaitu string kosong. Jadi $b_0=1$. Untuk panjang satu, string validnya 0 dan 1, sehingga $b_1=2$. Hitung bertahap:
+\[
+  b_2=2+1=3,\quad b_3=3+2=5,\quad b_4=5+3=8,
+\]
+\[
+  b_5=8+5=13,\quad b_6=13+8=21.
+\]
+Jadi
+\[
+  \boxed{b_6=21.}
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Mendiagnosis kesalahan]
+Seorang mahasiswa menuliskan solusi umum dari relasi
+\[
+  a_n=4a_{n-1}-4a_{n-2}
+\]
+sebagai $a_n=\alpha2^n+\beta2^n$. Jelaskan kesalahannya dan tuliskan bentuk solusi umum yang benar.
+\end{latihan}
+\begin{jawab}
+Persamaan karakteristiknya $r^2-4r+4=(r-2)^2=0$, jadi 2 adalah akar ganda. Bentuk yang diajukan menyederhana menjadi $(\alpha+\beta)2^n$: dua konstanta melebur menjadi satu. Relasi berorde dua memerlukan dua konstanta untuk menyesuaikan dua kondisi awal. Bentuk kedua yang berbeda adalah $n2^n$. Maka solusi umumnya
+\[
+  \boxed{a_n=(\alpha+\beta n)2^n.}
+\]
+\end{jawab}
+
+\end{document}

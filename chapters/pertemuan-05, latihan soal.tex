@@ -1,0 +1,198 @@
+% !TeX program = xelatex
+% Sumber soal: bagian Latihan Mandiri pada chapters/pertemuan-05.tex.
+% Cakupan akademik: Rosen 8e, Bagian 6.3, Permutations and Combinations.
+\documentclass{../class/moduluin2026}
+\input{konfigurasi-mandiri}
+
+\judulmodul{Matematika Diskrit}
+\sesi{Latihan Pertemuan 5}
+\topik{Permutasi dan Kombinasi}
+
+\newcounter{nomorlatihan}
+\BeforeBeginEnvironment{latihan}{\refstepcounter{nomorlatihan}}
+
+\begin{document}
+\modulmainmatter
+
+\begin{coverpekan}{}{Latihan Permutasi dan Kombinasi}{10 latihan dengan pembahasan ringkas}{Menentukan apakah urutan penting, memilih model pencacahan, lalu menjelaskan arti setiap faktor.}
+  \begin{itemize}
+    \item Permutasi, kombinasi, dan kasus batas
+    \item String biner dan susunan berblok
+    \item Pemilihan bersyarat dan metode celah
+    \item Bukti kombinatorial dan penghitungan berlebih
+  \end{itemize}
+\end{coverpekan}
+
+\begin{latihan}[Latihan \thenomorlatihan: Nilai dasar permutasi dan kombinasi]
+Hitung $P(9,4)$, $P(9,0)$, $\binom94$, dan $\binom99$. Jelaskan makna dua nilai yang sama dengan $1$.
+\end{latihan}
+\begin{jawab}
+Gunakan rumus permutasi saat urutan penting dan rumus kombinasi saat urutan tidak penting:
+\[
+\begin{aligned}
+P(9,4)&=9\cdot8\cdot7\cdot6=3024,\\
+P(9,0)&=1,\\
+\binom94&=\frac{9\cdot8\cdot7\cdot6}{4\cdot3\cdot2\cdot1}=126,\\
+\binom99&=1.
+\end{aligned}
+\]
+Nilai $P(9,0)=1$ menyatakan bahwa hanya ada satu susunan kosong. Nilai $\binom99=1$ menyatakan bahwa hanya ada satu cara memilih seluruh sembilan objek.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Urutan \textit{finish} dan medali]
+Berapa urutan \textit{finish} lima pelari tanpa hasil seri? Berapa cara memberikan medali emas, perak, dan perunggu kepada tiga dari lima pelari?
+\end{latihan}
+\begin{jawab}
+Untuk urutan \textit{finish}, kelima pelari disusun seluruhnya. Jadi banyaknya
+\[
+5!=5\cdot4\cdot3\cdot2\cdot1=120.
+\]
+
+Untuk medali, hanya tiga pelari dipilih, tetapi emas, perak, dan perunggu merupakan posisi yang berbeda. Jadi urutan tetap penting:
+\[
+P(5,3)=5\cdot4\cdot3=60.
+\]
+Perbedaannya adalah semua pelari mempunyai posisi \textit{finish}, sedangkan hanya tiga pelari menerima medali.
+\end{jawab}
+
+\newpage
+\begin{latihan}[Latihan \thenomorlatihan: Tim dengan seorang ketua]
+Dari 12 mahasiswa, berapa cara memilih lima anggota tim? Bagaimana jawaban berubah jika seorang anggota tim menjadi ketua?
+\end{latihan}
+\begin{jawab}
+Tanpa jabatan, urutan lima anggota tidak penting. Banyak tim adalah
+\[
+\binom{12}{5}=792.
+\]
+
+Jika tim mempunyai seorang ketua, setiap tim beranggotakan lima orang memberi lima pilihan ketua. Maka
+\[
+\binom{12}{5}\cdot5=792\cdot5=3960.
+\]
+Cara lain memberi hasil sama: pilih ketua dalam 12 cara, lalu pilih empat anggota lain dari 11 mahasiswa, sehingga $12\binom{11}{4}=3960$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Banyak simbol dalam string biner]
+Hitung banyak string biner panjang 10 yang memuat:
+\begin{enumerate}[label=(\alph*)]
+  \item tepat empat simbol $1$;
+  \item paling banyak dua simbol $1$;
+  \item sama banyak simbol $0$ dan $1$.
+\end{enumerate}
+\end{latihan}
+\begin{jawab}
+Sebuah string ditentukan dengan memilih posisi yang diisi simbol $1$.
+\begin{enumerate}[label=(\alph*)]
+  \item Pilih empat dari 10 posisi:
+  \[
+    \binom{10}{4}=210.
+  \]
+  \item ``Paling banyak dua'' berarti nol, satu, atau dua simbol $1$. Ketiga kasus dijumlahkan:
+  \[
+    \binom{10}{0}+\binom{10}{1}+\binom{10}{2}
+    =1+10+45=56.
+  \]
+  \item Panjang string adalah 10, sehingga jumlah yang sama berarti lima simbol $1$ dan lima simbol $0$:
+  \[
+    \binom{10}{5}=252.
+  \]
+\end{enumerate}
+\end{jawab}
+
+\newpage
+\begin{latihan}[Latihan \thenomorlatihan: Blok huruf]
+Berapa permutasi huruf A, B, C, D, E, F, G yang memuat blok ABC? Bagaimana jika huruf A, B, C harus berdekatan tetapi urutannya bebas?
+\end{latihan}
+\begin{jawab}
+Jika blok harus berbentuk ABC, perlakukan ABC sebagai satu objek. Bersama D, E, F, dan G terdapat lima objek, sehingga banyak susunannya
+\[
+5!=120.
+\]
+
+Jika A, B, dan C hanya harus berdekatan, urutan di dalam blok dapat berubah dalam $3!$ cara. Maka banyak susunannya
+\[
+5!\cdot3!=120\cdot6=720.
+\]
+Faktor $5!$ menyusun blok bersama empat huruf lain, sedangkan faktor $3!$ menyusun huruf di dalam blok.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tidak ada dua perempuan bersebelahan]
+Delapan laki-laki dan lima perempuan, semuanya berbeda, berdiri dalam satu baris. Berapa susunan yang tidak menempatkan dua perempuan bersebelahan?
+\end{latihan}
+\begin{jawab}
+Susun dahulu delapan laki-laki dalam $8!$ cara. Susunan itu membentuk sembilan celah:
+\[
+\_\ L\ \_\ L\ \_\ L\ \_\ L\ \_\ L\ \_\ L\ \_\ L\ \_\ L\ \_.
+\]
+Pilih lima dari sembilan celah, lalu susun lima perempuan pada celah tersebut. Jadi banyak susunannya
+\[
+8!\binom95 5!
+=40320\cdot126\cdot120
+=609\,638\,400.
+\]
+Setiap celah diisi paling banyak satu perempuan, sehingga tidak ada dua perempuan yang bersebelahan.
+\end{jawab}
+
+\newpage
+\begin{latihan}[Latihan \thenomorlatihan: Panitia dengan tepat tiga dosen]
+Dari 10 dosen dan 15 mahasiswa dipilih panitia enam orang dengan tepat tiga dosen. Susun model dan hitung hasilnya.
+\end{latihan}
+\begin{jawab}
+Syarat ``tepat tiga dosen'' berarti tiga anggota lain harus mahasiswa. Pilih tiga dosen dan tiga mahasiswa secara terpisah:
+\[
+\binom{10}{3}\binom{15}{3}
+=120\cdot455
+=54\,600.
+\]
+Kedua pilihan dikalikan karena satu panitia terbentuk dari satu pilihan dosen \emph{dan} satu pilihan mahasiswa.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Sedikitnya satu anggota dari setiap kelompok]
+Dari delapan perempuan dan tujuh laki-laki dipilih panitia lima orang yang memuat sedikitnya satu anggota dari setiap kelompok. Gunakan komplemen.
+\end{latihan}
+\begin{jawab}
+Mula-mula hitung semua panitia dari 15 orang. Keluarkan panitia yang seluruh anggotanya perempuan dan panitia yang seluruh anggotanya laki-laki:
+\[
+\binom{15}{5}-\binom85-\binom75
+=3003-56-21
+=2926.
+\]
+Hasil pengurangan memuat tepat panitia yang mempunyai sedikitnya satu perempuan dan sedikitnya satu laki-laki.
+\end{jawab}
+
+\newpage
+\begin{latihan}[Latihan \thenomorlatihan: Bukti kombinatorial]
+Berikan bukti kombinatorial untuk
+\[
+\binom n1+\binom n2+\cdots+\binom nn=2^n-1,
+\qquad n\in\Z_{\geq1}.
+\]
+\end{latihan}
+\begin{jawab}
+Hitung banyak subhimpunan tak kosong dari sebuah himpunan $S$ dengan $n$ anggota melalui dua cara.
+
+Pertama, $S$ mempunyai $2^n$ subhimpunan. Tepat satu di antaranya adalah himpunan kosong. Jadi banyak subhimpunan tak kosong adalah $2^n-1$.
+
+Kedua, kelompokkan subhimpunan tak kosong menurut ukurannya. Ada $\binom nk$ subhimpunan berukuran $k$. Menjumlahkan untuk $k=1,2,\ldots,n$ memberi
+\[
+\binom n1+\binom n2+\cdots+\binom nn.
+\]
+Kedua cara menghitung objek yang sama, sehingga kedua hasil tersebut sama.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Memperbaiki penghitungan berlebih]
+Seorang mahasiswa menghitung tim tiga orang dari delapan kandidat dengan $8\cdot7\cdot6$. Jelaskan objek apa yang sebenarnya dihitung dan perbaiki hasilnya.
+\end{latihan}
+\begin{jawab}
+Hasil $8\cdot7\cdot6=336$ menghitung pilihan tiga orang yang \emph{berurutan}, misalnya orang pertama, kedua, dan ketiga. Padahal dalam sebuah tim tidak ada urutan.
+
+Setiap tim tiga orang terhitung $3!=6$ kali, satu kali untuk setiap urutan anggotanya. Karena itu,
+\[
+\frac{8\cdot7\cdot6}{3!}
+=\binom83
+=56.
+\]
+Jadi banyak tim yang sebenarnya adalah $56$.
+\end{jawab}
+
+\end{document}

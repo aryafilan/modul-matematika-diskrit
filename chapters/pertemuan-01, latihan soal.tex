@@ -1,0 +1,537 @@
+% !TeX program = xelatex
+\documentclass{../class/moduluin2026}
+\input{konfigurasi-mandiri}
+
+\judulmodul{Matematika Diskrit}
+\sesi{Latihan}
+\topik{Induksi Matematika}
+
+% Nomor latihan berlanjut antarbagian dalam dokumen ini.
+\newcounter{nomorlatihan}
+\BeforeBeginEnvironment{latihan}{\stepcounter{nomorlatihan}}
+
+\begin{document}
+\modulmainmatter
+
+\begin{coverpekan}{}{Latihan Induksi Matematika}{16 soal beragam dengan pembahasan}{Melatih penyusunan basis, hipotesis induksi, langkah induksi, dan pemeriksaan keabsahan bukti.}
+  \begin{itemize}
+    \item Rumus jumlah, ketaksamaan, dan keterbagian
+    \item Himpunan, pencacahan, dan geometri
+    \item Pemilihan basis dan penggunaan hipotesis induksi
+    \item Analisis bukti induksi yang keliru
+  \end{itemize}
+\end{coverpekan}
+
+\section{Rumus dan Identitas}
+
+\begin{latihan}[Latihan \thenomorlatihan: Jumlah berbentuk polinomial]
+Buktikan dengan induksi bahwa untuk setiap bilangan bulat $n\ge1$,
+\[
+  \sum_{j=1}^{n}j(j+1)
+  =\frac{n(n+1)(n+2)}{3}.
+\]
+\end{latihan}
+
+\begin{jawab}
+Misalkan
+\[
+P(n):\quad \sum_{j=1}^{n}j(j+1)=\frac{n(n+1)(n+2)}{3}.
+\]
+
+\textbf{Basis.} Untuk $n=1$,
+\[
+1(2)=2=\frac{1\cdot2\cdot3}{3}.
+\]
+
+\textbf{Langkah induksi.} Ambil $k\ge1$ dan andaikan
+\[
+\sum_{j=1}^{k}j(j+1)=\frac{k(k+1)(k+2)}{3}.
+\]
+Maka
+\[
+\begin{aligned}
+\sum_{j=1}^{k+1}j(j+1)
+&=\frac{k(k+1)(k+2)}{3}+(k+1)(k+2)\\
+&=(k+1)(k+2)\left(\frac{k}{3}+1\right)\\
+&=\frac{(k+1)(k+2)(k+3)}{3}.
+\end{aligned}
+\]
+Jadi $P(k+1)$ benar. Berdasarkan induksi, identitas berlaku untuk setiap $n\ge1$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Deret geometri berselang tanda]
+Buktikan bahwa untuk setiap $n\ge0$,
+\[
+  1-2+4-8+\cdots+(-2)^n
+  =\frac{1-(-2)^{n+1}}{3}.
+\]
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=0$,
+\[
+1=\frac{1-(-2)}{3}.
+\]
+
+\textbf{Langkah induksi.} Andaikan untuk suatu $k\ge0$,
+\[
+\sum_{j=0}^{k}(-2)^j=\frac{1-(-2)^{k+1}}{3}.
+\]
+Tambahkan suku berikutnya:
+\[
+\begin{aligned}
+\sum_{j=0}^{k+1}(-2)^j
+&=\frac{1-(-2)^{k+1}}{3}+(-2)^{k+1}\\
+&=\frac{1+2(-2)^{k+1}}{3}\\
+&=\frac{1-(-2)^{k+2}}{3}.
+\end{aligned}
+\]
+Maka rumus berlaku untuk semua $n\ge0$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Jumlah berbobot]
+Buktikan bahwa untuk setiap $n\ge1$,
+\[
+  1+2(2)+3(2^2)+\cdots+n2^{n-1}
+  =1+(n-1)2^n.
+\]
+\end{latihan}
+
+\begin{jawab}
+Tuliskan
+\[
+P(n):\quad \sum_{j=1}^{n}j2^{j-1}=1+(n-1)2^n.
+\]
+
+\textbf{Basis.} Untuk $n=1$, kedua ruas bernilai $1$.
+
+\textbf{Langkah induksi.} Andaikan
+\[
+\sum_{j=1}^{k}j2^{j-1}=1+(k-1)2^k.
+\]
+Maka
+\[
+\begin{aligned}
+\sum_{j=1}^{k+1}j2^{j-1}
+&=1+(k-1)2^k+(k+1)2^k\\
+&=1+2k\,2^k\\
+&=1+k2^{k+1}.
+\end{aligned}
+\]
+Ini tepat rumus untuk $k+1$. Jadi identitas berlaku untuk setiap $n\ge1$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Jumlah pecahan]
+Buktikan bahwa untuk setiap $n\ge1$,
+\[
+  \sum_{j=1}^{n}\frac1{j(j+2)}
+  =
+  \frac34-\frac1{2(n+1)}-\frac1{2(n+2)}.
+\]
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=1$,
+\[
+\frac13=\frac34-\frac14-\frac16.
+\]
+
+\textbf{Langkah induksi.} Andaikan untuk suatu $k\ge1$,
+\[
+\sum_{j=1}^{k}\frac1{j(j+2)}
+=\frac34-\frac1{2(k+1)}-\frac1{2(k+2)}.
+\]
+Maka
+\[
+\begin{aligned}
+\sum_{j=1}^{k+1}\frac1{j(j+2)}
+&=\frac34-\frac1{2(k+1)}-\frac1{2(k+2)}
+  +\frac1{(k+1)(k+3)}.
+\end{aligned}
+\]
+Karena
+\[
+-\frac1{2(k+1)}+\frac1{(k+1)(k+3)}
+=-\frac1{2(k+3)},
+\]
+diperoleh
+\[
+\sum_{j=1}^{k+1}\frac1{j(j+2)}
+=\frac34-\frac1{2(k+2)}-\frac1{2(k+3)}.
+\]
+Jadi rumus berlaku untuk semua $n\ge1$.
+\end{jawab}
+
+\section{Ketaksamaan}
+
+\begin{latihan}[Latihan \thenomorlatihan: Ketaksamaan Bernoulli]
+Misalkan $x\ge0$. Buktikan bahwa untuk setiap $n\ge0$,
+\[
+  (1+x)^n\ge1+nx.
+\]
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=0$,
+\[
+(1+x)^0=1=1+0x.
+\]
+
+\textbf{Langkah induksi.} Andaikan
+\[
+(1+x)^k\ge1+kx
+\]
+untuk suatu $k\ge0$. Karena $1+x\ge0$,
+\[
+\begin{aligned}
+(1+x)^{k+1}
+&=(1+x)^k(1+x)\\
+&\ge(1+kx)(1+x)\\
+&=1+(k+1)x+kx^2\\
+&\ge1+(k+1)x.
+\end{aligned}
+\]
+Maka ketaksamaan berlaku untuk setiap $n\ge0$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Polinomial melawan eksponensial]
+Buktikan bahwa
+\[
+  n^2\le2^n
+\]
+untuk setiap bilangan bulat $n\ge4$.
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=4$,
+\[
+4^2=16=2^4.
+\]
+
+\textbf{Langkah induksi.} Ambil $k\ge4$ dan andaikan $k^2\le2^k$. Karena
+\[
+(k+1)^2\le2k^2
+\]
+setara dengan
+\[
+k^2-2k-1\ge0,
+\]
+dan ketaksamaan terakhir benar untuk $k\ge4$, maka
+\[
+(k+1)^2\le2k^2\le2\cdot2^k=2^{k+1}.
+\]
+Jadi $n^2\le2^n$ untuk semua $n\ge4$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Eksponensial melawan faktorial]
+Buktikan bahwa
+\[
+  3^n<n!
+\]
+untuk setiap bilangan bulat $n\ge7$. Jelaskan mengapa basis $n=7$ sesuai.
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=7$,
+\[
+3^7=2187<5040=7!.
+\]
+Nilai $7$ sesuai karena klaim memang dimulai dari $n=7$; memulai lebih besar akan meninggalkan kasus yang belum terbukti.
+
+\textbf{Langkah induksi.} Ambil $k\ge7$ dan andaikan $3^k<k!$. Karena $k+1>3$,
+\[
+3^{k+1}=3\cdot3^k<3k!<(k+1)k!=(k+1)!.
+\]
+Maka klaim berlaku untuk setiap $n\ge7$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Jumlah akar]
+Buktikan tanpa menggunakan integral bahwa untuk setiap $n\ge1$,
+\[
+  1+\frac1{\sqrt2}+\frac1{\sqrt3}+\cdots+\frac1{\sqrt n}
+  <2\sqrt n.
+\]
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=1$,
+\[
+1<2.
+\]
+
+\textbf{Langkah induksi.} Andaikan untuk suatu $k\ge1$,
+\[
+\sum_{j=1}^{k}\frac1{\sqrt j}<2\sqrt k.
+\]
+Maka
+\[
+\sum_{j=1}^{k+1}\frac1{\sqrt j}
+<2\sqrt k+\frac1{\sqrt{k+1}}.
+\]
+Cukup ditunjukkan bahwa
+\[
+\frac1{\sqrt{k+1}}
+<2(\sqrt{k+1}-\sqrt k)
+=\frac{2}{\sqrt{k+1}+\sqrt k}.
+\]
+Ketaksamaan ini ekuivalen dengan
+\[
+\sqrt{k+1}+\sqrt k<2\sqrt{k+1},
+\]
+yang benar karena $\sqrt k<\sqrt{k+1}$. Jadi
+\[
+\sum_{j=1}^{k+1}\frac1{\sqrt j}<2\sqrt{k+1}.
+\]
+Maka klaim berlaku untuk semua $n\ge1$.
+\end{jawab}
+
+\section{Keterbagian}
+
+\begin{latihan}[Latihan \thenomorlatihan: Keterbagian oleh $8$]
+Buktikan bahwa
+\[
+  8\mid(3^{2n}-1)
+\]
+untuk setiap $n\ge1$.
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=1$,
+\[
+3^2-1=8.
+\]
+
+\textbf{Langkah induksi.} Andaikan $8\mid(3^{2k}-1)$. Perhatikan
+\[
+\begin{aligned}
+3^{2(k+1)}-1
+&=9\cdot3^{2k}-1\\
+&=9(3^{2k}-1)+8.
+\end{aligned}
+\]
+Suku pertama habis dibagi $8$ berdasarkan hipotesis induksi, dan suku kedua juga habis dibagi $8$. Jadi klaim berlaku untuk semua $n\ge1$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Keterbagian oleh $11$]
+Buktikan bahwa
+\[
+  11\mid\left(10^{2n-1}+1\right)
+\]
+untuk setiap $n\ge1$.
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=1$,
+\[
+10^1+1=11.
+\]
+
+\textbf{Langkah induksi.} Andaikan
+\[
+11\mid\left(10^{2k-1}+1\right).
+\]
+Maka
+\[
+\begin{aligned}
+10^{2(k+1)-1}+1
+&=100\cdot10^{2k-1}+1\\
+&=100\left(10^{2k-1}+1\right)-99.
+\end{aligned}
+\]
+Kedua suku pada baris terakhir habis dibagi $11$. Jadi klaim berlaku untuk setiap $n\ge1$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Keterbagian polinomial]
+Buktikan dengan induksi bahwa
+\[
+  5\mid(n^5-n)
+\]
+untuk setiap bilangan bulat $n\ge0$. Setelah itu, berikan satu pembuktian lain yang lebih langsung.
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=0$,
+\[
+0^5-0=0,
+\]
+yang habis dibagi $5$.
+
+\textbf{Langkah induksi.} Andaikan $5\mid(k^5-k)$. Selisih antara kasus $k+1$ dan kasus $k$ adalah
+\[
+\begin{aligned}
+[(k+1)^5-(k+1)]-(k^5-k)
+&=5k^4+10k^3+10k^2+5k\\
+&=5(k^4+2k^3+2k^2+k).
+\end{aligned}
+\]
+Karena selisih tersebut kelipatan $5$, hipotesis induksi memberikan
+\[
+5\mid\bigl((k+1)^5-(k+1)\bigr).
+\]
+Jadi klaim berlaku untuk semua $n\ge0$.
+
+\textbf{Bukti lain.} Setiap bilangan bulat kongruen dengan salah satu dari $0,1,2,3,4$ modulo $5$. Pemeriksaan langsung menunjukkan
+\[
+r^5\equiv r\pmod5
+\]
+untuk kelima kemungkinan $r$. Maka $n^5-n\equiv0\pmod5$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Keterbagian melalui selisih dua kasus]
+Buktikan bahwa
+\[
+  6\mid n(n+1)(2n+1)
+\]
+untuk setiap $n\ge1$. Pada langkah induksi, gunakan selisih antara ekspresi untuk $k+1$ dan ekspresi untuk $k$.
+\end{latihan}
+
+\begin{jawab}
+Tuliskan
+\[
+F(n)=n(n+1)(2n+1).
+\]
+
+\textbf{Basis.} Untuk $n=1$,
+\[
+F(1)=1\cdot2\cdot3=6.
+\]
+
+\textbf{Langkah induksi.} Andaikan $6\mid F(k)$. Hitung
+\[
+\begin{aligned}
+F(k+1)-F(k)
+&=(k+1)(k+2)(2k+3)-k(k+1)(2k+1)\\
+&=6(k+1)^2.
+\end{aligned}
+\]
+Jadi
+\[
+F(k+1)=F(k)+6(k+1)^2.
+\]
+Kedua suku di ruas kanan habis dibagi $6$, sehingga $6\mid F(k+1)$. Maka klaim berlaku untuk setiap $n\ge1$.
+\end{jawab}
+
+\section{Himpunan, Pencacahan, dan Geometri}
+
+\begin{latihan}[Latihan \thenomorlatihan: Subhimpunan berukuran genap dan ganjil]
+Buktikan secara bersamaan bahwa setiap himpunan dengan $n\ge1$ anggota memiliki tepat
+\[
+2^{n-1}
+\]
+subhimpunan yang banyak anggotanya genap dan tepat
+\[
+2^{n-1}
+\]
+subhimpunan yang banyak anggotanya ganjil.
+\end{latihan}
+
+\begin{jawab}
+Misalkan $P(n)$ menyatakan kedua klaim sekaligus.
+
+\textbf{Basis.} Untuk himpunan satu anggota $\{a\}$, subhimpunannya adalah $\varnothing$ dan $\{a\}$. Jadi terdapat satu subhimpunan berukuran genap dan satu berukuran ganjil:
+\[
+1=2^{1-1}.
+\]
+
+\textbf{Langkah induksi.} Andaikan setiap himpunan $S$ dengan $k$ anggota mempunyai $2^{k-1}$ subhimpunan genap dan $2^{k-1}$ subhimpunan ganjil. Ambil
+\[
+T=S\cup\{a\},\qquad a\notin S.
+\]
+Subhimpunan genap dari $T$ terdiri atas:
+\begin{itemize}
+  \item subhimpunan genap dari $S$ yang tidak memuat $a$; dan
+  \item subhimpunan ganjil dari $S$ yang setelah ditambah $a$ menjadi genap.
+\end{itemize}
+Jadi banyaknya
+\[
+2^{k-1}+2^{k-1}=2^k.
+\]
+Dengan alasan yang sama, subhimpunan ganjil dari $T$ juga berjumlah $2^k$. Maka $P(k+1)$ benar, sehingga kedua klaim berlaku untuk setiap $n\ge1$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Masalah jabat tangan]
+Dalam sebuah kelompok terdapat $n$ orang. Setiap pasangan orang berjabat tangan tepat satu kali. Buktikan bahwa banyak jabat tangan adalah
+\[
+  \frac{n(n-1)}2.
+\]
+\end{latihan}
+
+\begin{jawab}
+\textbf{Basis.} Untuk $n=1$, tidak ada jabat tangan, dan
+\[
+0=\frac{1(1-1)}2.
+\]
+
+\textbf{Langkah induksi.} Andaikan kelompok dengan $k$ orang menghasilkan
+\[
+\frac{k(k-1)}2
+\]
+jabat tangan. Ketika orang ke-$(k+1)$ masuk, orang tersebut berjabat tangan satu kali dengan masing-masing dari $k$ orang yang sudah ada. Jadi
+\[
+\frac{k(k-1)}2+k
+=\frac{k(k+1)}2
+=\frac{(k+1)k}{2}.
+\]
+Maka rumus berlaku untuk setiap $n\ge1$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Triangulasi poligon cembung]
+Buktikan bahwa setiap poligon cembung dengan $n\ge3$ titik sudut dapat dibagi menjadi tepat
+\[
+n-2
+\]
+segitiga menggunakan
+\[
+n-3
+\]
+diagonal yang tidak saling berpotongan.
+\end{latihan}
+
+\begin{jawab}
+Misalkan $P(n)$ menyatakan klaim tersebut.
+
+\textbf{Basis.} Untuk $n=3$, poligon itu sendiri merupakan satu segitiga. Banyak segitiga dan diagonal berturut-turut adalah
+\[
+1=3-2,\qquad 0=3-3.
+\]
+
+\textbf{Langkah induksi.} Andaikan setiap poligon cembung dengan $k\ge3$ titik sudut dapat ditriangulasi menjadi $k-2$ segitiga menggunakan $k-3$ diagonal yang tidak berpotongan.
+
+Ambil poligon cembung dengan $k+1$ titik sudut $v_1,\ldots,v_{k+1}$. Tarik diagonal $v_1v_k$. Karena poligon cembung, diagonal ini berada di dalam poligon dan membaginya menjadi:
+\begin{itemize}
+  \item satu segitiga $v_1v_kv_{k+1}$; dan
+  \item satu poligon cembung dengan $k$ titik sudut.
+\end{itemize}
+Menurut hipotesis induksi, poligon kedua dapat dibagi menjadi $k-2$ segitiga menggunakan $k-3$ diagonal. Dengan menambahkan diagonal $v_1v_k$, seluruh poligon terbagi menjadi
+\[
+(k-2)+1=k-1=(k+1)-2
+\]
+segitiga menggunakan
+\[
+(k-3)+1=k-2=(k+1)-3
+\]
+diagonal. Maka klaim berlaku untuk setiap $n\ge3$.
+\end{jawab}
+
+\section{Menganalisis Bukti yang Keliru}
+
+\begin{latihan}[Latihan \thenomorlatihan: Di mana langkah induksi gagal?]
+Seorang mahasiswa ingin membuktikan bahwa ``setiap kelompok $n\ge1$ orang mempunyai tanggal lahir yang sama.''
+
+Untuk $n=1$ klaim jelas benar. Untuk $k+1$ orang, ia mengeluarkan orang terakhir; menurut hipotesis induksi, $k$ orang yang tersisa mempunyai tanggal lahir sama. Kemudian ia memasukkan kembali orang terakhir dan mengeluarkan orang pertama; lagi-lagi terdapat $k$ orang, sehingga semuanya mempunyai tanggal lahir sama. Karena kedua kelompok saling beririsan, ia menyimpulkan seluruh $k+1$ orang mempunyai tanggal lahir sama.
+
+Temukan dengan tepat di mana langkah induksi gagal dan pada transisi nilai $k$ berapa kegagalan itu pertama kali muncul.
+\end{latihan}
+
+\begin{jawab}
+Basis $P(1)$ memang benar. Masalah muncul pada langkah pertama, yaitu ketika hendak membuktikan
+\[
+P(1)\Rightarrow P(2).
+\]
+
+Untuk dua orang, kelompok pertama setelah orang terakhir dikeluarkan hanya berisi orang pertama, sedangkan kelompok kedua setelah orang pertama dikeluarkan hanya berisi orang kedua. Kedua kelompok tersebut \emph{tidak memiliki anggota yang sama}. Karena itu, tidak ada orang pada irisan yang dapat dipakai untuk menyimpulkan bahwa tanggal lahir kedua kelompok sama.
+
+Argumen tentang ``kedua kelompok saling beririsan'' baru benar jika $k\ge2$. Jadi langkah induksi gagal tepat pada transisi $k=1$ menuju $k+1=2$. Rantai induksi terputus segera setelah basis.
+\end{jawab}
+
+\end{document}

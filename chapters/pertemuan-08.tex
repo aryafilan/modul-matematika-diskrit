@@ -1,0 +1,108 @@
+% !TeX program = xelatex
+% Cakupan evaluasi: Pertemuan 1--7 sesuai PETA_PERKULIAHAN.md.
+\documentclass{../class/moduluin2026}
+\input{konfigurasi-mandiri}
+
+\judulmodul{Matematika Diskrit}
+\sesi{Pertemuan 8}
+\topik{Ujian Tengah Semester}
+
+\begin{document}
+\modulmainmatter
+
+\begin{coverpekan}{Pertemuan 8}{Ujian Tengah Semester}{Menjelaskan alasan, bukan hanya menuliskan hasil}{Evaluasi materi induksi, rekursi, dan kombinatorika pada Pertemuan 1--7.}
+  \begin{itemize}
+    \item Kisi-kisi dan bobot kompetensi
+    \item Petunjuk pengerjaan
+    \item Soal UTS tanpa jawaban
+  \end{itemize}
+\end{coverpekan}
+
+\begin{capaian}
+  Ujian ini mengukur kemampuan mahasiswa untuk:
+  \begin{enumerate}
+    \item menyusun bukti induksi yang lengkap;
+    \item membaca dan menggunakan definisi rekursif;
+    \item memilih prinsip pencacahan yang sesuai;
+    \item membuktikan keberadaan dengan prinsip sarang merpati; serta
+    \item menyelesaikan masalah permutasi, kombinasi, koefisien binomial, dan pencacahan dengan pengulangan.
+  \end{enumerate}
+\end{capaian}
+
+\tableofcontents
+\newpage
+
+\section{Petunjuk Ujian}
+\begin{highlight}[Ketentuan umum]
+  \begin{enumerate}
+    \item Waktu pengerjaan adalah 120 menit.
+    \item Tuliskan model, asumsi, dan alasan pada setiap jawaban. Jawaban numerik tanpa penjelasan dapat memperoleh nilai sebagian.
+    \item Pada soal pembuktian, nyatakan domain, basis, hipotesis, dan langkah induksi secara eksplisit.
+    \item Pada soal pencacahan, jelaskan mengapa setiap objek dihitung tepat satu kali.
+    \item Kalkulator nonprogram dapat digunakan hanya jika diizinkan oleh dosen pengampu.
+  \end{enumerate}
+\end{highlight}
+
+\section{Kisi-Kisi}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}c X X c@{}}
+\toprule
+No. & Materi & Kemampuan yang diukur & Bobot \\
+\midrule
+1 & Induksi matematika & Membentuk $P(n)$ dan menulis bukti induksi & 14\% \\
+2 & Rekursi dan induksi struktural & Membaca aturan pembentukan dan membuktikan sifat struktur & 14\% \\
+3 & Dasar pencacahan & Memilih aturan penjumlahan, perkalian, dan komplemen & 12\% \\
+4 & Prinsip sarang merpati & Membentuk objek dan kategori untuk bukti keberadaan & 10\% \\
+5 & Permutasi dan kombinasi & Membedakan pemilihan dan penyusunan dengan batasan & 14\% \\
+6 & Koefisien binomial & Menentukan koefisien dan membuktikan identitas & 16\% \\
+7--8 & Pencacahan diperumum & Menggunakan pengulangan, multiset, dan \textit{stars and bars} & 20\% \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Soal Ujian Tengah Semester}
+\begin{latihan}[Soal UTS --- total 100 poin]
+  \begin{enumerate}
+    \item \textbf{Induksi matematika (14 poin).} Buktikan bahwa untuk setiap $n\in\Z_{>0}$,
+    \[
+      \sum_{k=1}^{n} k(k+1)=\frac{n(n+1)(n+2)}{3}.
+    \]
+
+    \item \textbf{Rekursi dan struktur (14 poin).} Himpunan string $S$ didefinisikan secara rekursif sebagai berikut: $\varepsilon\in S$; jika $w\in S$, maka $0w1\in S$ dan $1w0\in S$; tidak ada string lain di $S$.
+    \begin{enumerate}
+      \item Tuliskan semua anggota $S$ yang panjangnya paling banyak empat.
+      \item Buktikan dengan induksi struktural bahwa setiap $w\in S$ mempunyai banyak simbol 0 dan 1 yang sama.
+    \end{enumerate}
+
+    \item \textbf{Dasar pencacahan (12 poin).} Sebuah kode terdiri atas dua huruf kapital diikuti empat digit. Huruf boleh berulang, digit pertama tidak boleh 0, dan seluruh bagian digit harus memuat sedikitnya satu digit genap. Hitung banyak kode yang mungkin dan jelaskan penggunaan komplemen.
+
+    \item \textbf{Prinsip sarang merpati (10 poin).} Buktikan bahwa dari sembarang 11 bilangan bulat, terdapat dua bilangan yang selisihnya habis dibagi 10. Nyatakan dengan jelas objek dan kategorinya.
+
+    \item \textbf{Permutasi dan kombinasi (14 poin).} Dari delapan mahasiswa Matematika dan lima mahasiswa Fisika akan dipilih panitia beranggotakan lima orang, kemudian ditentukan seorang ketua dan seorang sekretaris dari anggota terpilih. Hitung banyak kemungkinan jika panitia harus memuat sedikitnya dua mahasiswa dari setiap program studi.
+
+    \item \textbf{Koefisien binomial (16 poin).}
+    \begin{enumerate}
+      \item Tentukan koefisien $x^8y^6$ dalam $(2x^2-y)^{10}$.
+      \item Berikan bukti kombinatorial untuk identitas
+      \[
+        \binom{n}{r}=\binom{n-1}{r}+\binom{n-1}{r-1},
+      \]
+      dengan menyebutkan domain $n$ dan $r$ yang digunakan.
+    \end{enumerate}
+
+    \item \textbf{Kombinasi dengan pengulangan (10 poin).} Tentukan banyak solusi bilangan bulat untuk
+    \[
+      x_1+x_2+x_3+x_4=18
+    \]
+    jika $x_1\geq 2$, $x_2\geq 1$, dan $x_3,x_4\geq0$. Jelaskan transformasi variabel yang digunakan.
+
+    \item \textbf{Permutasi multiset (10 poin).} Berapa banyak susunan berbeda huruf pada kata \texttt{MATEMATIKA} yang tidak menempatkan kedua huruf M berdampingan? Susun perhitungan sehingga susunan yang sama tidak dihitung berulang.
+  \end{enumerate}
+\end{latihan}
+
+\begin{catatan}[Untuk pemeriksa]
+  Rubrik perlu memberi nilai pada pemodelan dan alasan matematis, bukan hanya hasil akhir. Soal ini sengaja tidak memuat kunci jawaban dalam modul mahasiswa.
+\end{catatan}
+
+\end{document}

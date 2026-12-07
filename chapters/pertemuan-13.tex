@@ -1,0 +1,213 @@
+% !TeX program = xelatex
+% Sumber cakupan: Rosen edisi 8, Bagian 9.1 dan 9.3.
+\documentclass{../class/moduluin2026}
+\input{konfigurasi-mandiri}
+
+\judulmodul{Matematika Diskrit}
+\sesi{Pertemuan 13}
+\topik{Relasi, Sifat, dan Representasi}
+
+\begin{document}
+\modulmainmatter
+
+\begin{coverpekan}{Pertemuan 13}{Relasi dan Representasi}{Membaca hubungan melalui pasangan, matriks, dan graf}{Menganalisis sifat relasi dan mengubah representasinya tanpa mengubah hubungan yang dinyatakan.}
+  \begin{itemize}
+    \item Relasi biner dan sifat-sifatnya
+    \item Operasi serta komposisi relasi
+    \item Representasi matriks dan graf berarah
+  \end{itemize}
+\end{coverpekan}
+
+\begin{capaian}
+  Setelah mengikuti pertemuan ini, mahasiswa mampu:
+  \begin{enumerate}
+    \item mendefinisikan relasi sebagai himpunan pasangan terurut;
+    \item memeriksa sifat refleksif, simetris, antisimetris, dan transitif;
+    \item menentukan invers dan komposisi relasi;
+    \item mengubah relasi ke matriks atau graf berarah.
+  \end{enumerate}
+\end{capaian}
+
+\tableofcontents
+\newpage
+
+\section{Relasi sebagai Himpunan Pasangan}
+Dalam sebuah kelas, satu mahasiswa dapat mengikuti beberapa mata kuliah. Hubungan ``mengikuti'' dapat dicatat sebagai pasangan (mahasiswa, mata kuliah). Urutannya penting karena komponen pertama dan kedua mempunyai peran berbeda. Relasi adalah himpunan pasangan yang dipilih dari semua pasangan yang mungkin.
+
+\begin{definisi}[Relasi biner]
+  Relasi $R$ dari himpunan $A$ ke himpunan $B$ adalah subset dari $A\times B$. Jika $(a,b)\in R$, ditulis juga $aRb$. Relasi pada $A$ adalah relasi dari $A$ ke $A$, yaitu $R\subseteq A\times A$.
+\end{definisi}
+
+\begin{contoh}[Relasi membagi]
+  Pada $A=\{1,2,3,6\}$, definisikan $aRb$ jika $a\mid b$. Daftarkan pasangan dalam $R$.
+\end{contoh}
+\begin{jawab}
+  \[
+    R=\{(1,1),(1,2),(1,3),(1,6),(2,2),(2,6),(3,3),(3,6),(6,6)\}.
+  \]
+  Urutan komponen penting: $(2,6)\in R$, tetapi $(6,2)\notin R$.
+\end{jawab}
+
+\begin{catatan}[Domain dan kodomain]
+  Himpunan pasangan saja tidak selalu cukup menjelaskan relasi. Pernyataan ``$R$ adalah relasi dari $A$ ke $B$'' juga menetapkan himpunan asal dan target, termasuk elemen yang tidak muncul pada pasangan mana pun.
+\end{catatan}
+
+\begin{highlight}[Fungsi adalah relasi khusus]
+  Sebuah relasi $R$ dari $A$ ke $B$ merupakan fungsi jika untuk setiap $a\in A$ ada tepat satu $b\in B$ dengan $(a,b)\in R$. Relasi boleh menghubungkan satu elemen $A$ ke banyak elemen $B$; fungsi tidak boleh demikian.
+\end{highlight}
+
+Jika $A$ berukuran $n$, maka $A\times A$ memiliki $n^2$ pasangan. Karena suatu relasi pada $A$ adalah sembarang subset dari $A\times A$, banyak relasi pada $A$ adalah $2^{n^2}$. Sebagai contoh, himpunan tiga elemen mempunyai $2^9=512$ relasi.
+
+\Needspace{14\baselineskip}
+\section{Empat Sifat Relasi pada Himpunan}
+Untuk $R\subseteq A\times A$, sifat-sifat berikut mempunyai kuantor yang berbeda.
+
+\begin{definisi}[Sifat relasi]
+  \begin{itemize}
+    \item $R$ \emph{refleksif} jika $(a,a)\in R$ untuk setiap $a\in A$.
+    \item $R$ \emph{simetris} jika $(a,b)\in R$ mengakibatkan $(b,a)\in R$ untuk setiap $a,b\in A$.
+    \item $R$ \emph{antisimetris} jika $(a,b),(b,a)\in R$ mengakibatkan $a=b$ untuk setiap $a,b\in A$.
+    \item $R$ \emph{transitif} jika $(a,b),(b,c)\in R$ mengakibatkan $(a,c)\in R$ untuk setiap $a,b,c\in A$.
+  \end{itemize}
+\end{definisi}
+
+\begin{contoh}[Audit sifat relasi membagi]
+  Tentukan sifat relasi membagi pada $A=\{1,2,3,6\}$.
+\end{contoh}
+\begin{jawab}
+  Relasi ini refleksif karena $a\mid a$. Relasi tidak simetris sebab $2\mid6$ tetapi $6\nmid2$. Relasi antisimetris karena $a\mid b$ dan $b\mid a$ untuk bilangan positif memaksa $a=b$. Relasi juga transitif karena $a\mid b$ dan $b\mid c$ mengakibatkan $a\mid c$.
+\end{jawab}
+
+\begin{catatan}[Simetris dan antisimetris]
+  Antisimetris bukan lawan dari simetris. Relasi kesamaan bersifat simetris sekaligus antisimetris. Antisimetris hanya melarang dua arah antara elemen yang berbeda.
+\end{catatan}
+
+\begin{aktivitas}[Cari saksi kegagalan]
+  Untuk setiap sifat yang gagal, satu contoh pasangan atau tiga elemen sudah cukup sebagai saksi. Tentukan saksi kegagalan simetri dan transitivitas pada relasi $R=\{(1,2),(2,1),(2,3)\}$ di $\{1,2,3\}$.
+\end{aktivitas}
+
+\section{Operasi, Invers, dan Komposisi}
+Karena relasi adalah himpunan, operasi $\cup$, $\cap$, dan selisih dapat diterapkan langsung.
+
+\begin{contoh}[Menggabungkan relasi]
+  Pada $A=\{1,2,3\}$, ambil $R_1=\{(1,1),(2,2),(3,3)\}$ dan $R_2=\{(1,1),(1,2),(1,3)\}$. Maka
+  \[
+    R_1\cap R_2=\{(1,1)\},
+    \qquad
+    R_1\setminus R_2=\{(2,2),(3,3)\}.
+  \]
+  Gabungan berisi semua pasangan yang muncul pada salah satu relasi, yaitu $R_1\cup R_2=\{(1,1),(1,2),(1,3),(2,2),(3,3)\}$.
+\end{contoh}
+
+\begin{definisi}[Relasi invers]
+  Jika $R$ adalah relasi dari $A$ ke $B$, relasi inversnya adalah
+  \[
+    R^{-1}=\{(b,a)\in B\times A:(a,b)\in R\}.
+  \]
+\end{definisi}
+
+Untuk menyambungkan hubungan dari $A$ ke $B$ dengan hubungan dari $B$ ke $C$, cari elemen perantara di $B$. Urutan penulisan $S\circ R$ berarti $R$ dipakai lebih dahulu, kemudian $S$.
+
+\begin{definisi}[Komposisi relasi]
+  Jika $R\subseteq A\times B$ dan $S\subseteq B\times C$, komposisi $S\circ R$ adalah relasi dari $A$ ke $C$ yang didefinisikan oleh
+  \[
+    S\circ R=\{(a,c):\exists b\in B,\ (a,b)\in R\land(b,c)\in S\}.
+  \]
+\end{definisi}
+
+\begin{contoh}[Menyambungkan dua relasi]
+  Misalkan
+  \[
+    R=\{(1,a),(2,a),(3,b)\},\qquad
+    S=\{(a,x),(b,x),(b,y)\}.
+  \]
+  Tentukan $S\circ R$.
+\end{contoh}
+\begin{jawab}
+  Elemen 1 dan 2 terhubung ke $a$, kemudian $a$ terhubung ke $x$. Elemen 3 terhubung ke $b$, kemudian $b$ terhubung ke $x$ dan $y$. Jadi
+  \[
+    S\circ R=\{(1,x),(2,x),(3,x),(3,y)\}.
+  \]
+\end{jawab}
+
+Untuk relasi $R$ pada $A$, definisikan $R^1=R$ dan $R^{n+1}=R^n\circ R$ untuk $n\geq 1$. Pasangan $(a,b)\in R^n$ berarti ada urutan $a=x_0,x_1,\ldots,x_n=b$ dengan $(x_{i-1},x_i)\in R$ untuk setiap $i=1,\ldots,n$. Jadi $R^2$ mencatat pasangan yang dapat dihubungkan melalui dua langkah, misalnya $(1,3)$ bila $(1,2)$ dan $(2,3)$ berada dalam $R$.
+
+\section{Representasi Matriks}
+Misalkan $A=\{a_1,\ldots,a_m\}$ dan $B=\{b_1,\ldots,b_n\}$. Matriks relasi $R\subseteq A\times B$ adalah matriks nol-satu $M_R=[m_{ij}]$ dengan
+\[
+  m_{ij}=\begin{cases}
+    1,&(a_i,b_j)\in R,\\
+    0,&(a_i,b_j)\notin R.
+  \end{cases}
+\]
+Matriks ini memiliki $m$ baris dan $n$ kolom. Urutan anggota $A$ dan $B$ harus ditetapkan terlebih dahulu: mengubah urutan dapat mengubah susunan entri matriks, tetapi tidak mengubah relasinya.
+
+\begin{contoh}[Dari pasangan ke matriks]
+  Pada $A=\{1,2,3\}$, misalkan
+  \[
+    R=\{(1,1),(1,2),(2,3),(3,1)\}.
+  \]
+  Dengan urutan baris dan kolom $1,2,3$,
+  \[
+    M_R=\begin{bmatrix}
+      1&1&0\\
+      0&0&1\\
+      1&0&0
+    \end{bmatrix}.
+  \]
+\end{contoh}
+
+Pada relasi di himpunan yang sama, refleksivitas berarti seluruh entri diagonal bernilai 1. Simetri berarti $M_R=M_R^{\mathsf T}$. Antisimetri berarti untuk $i\ne j$, dua entri $m_{ij}$ dan $m_{ji}$ tidak boleh sama-sama bernilai 1; entri diagonal tidak dibatasi oleh sifat ini.
+
+Operasi himpunan juga dapat dibaca per entri: untuk relasi $R$ dan $S$ pada himpunan yang sama, entri matriks $R\cup S$ bernilai 1 jika sedikitnya satu matriks semula bernilai 1, sedangkan entri matriks $R\cap S$ bernilai 1 jika keduanya bernilai 1.
+
+Matriks juga dapat menunjukkan sambungan dua langkah. Untuk memperoleh entri $(i,j)$ dari $R^2$, periksa setiap calon titik perantara $a_k$: kedua entri $m_{ik}$ dan $m_{kj}$ harus bernilai 1. Hasil dari semua calon perantara digabung dengan operasi ``atau''. Inilah perkalian matriks Boolean: ``kali'' diganti $\land$ (dan), sedangkan ``jumlah'' diganti $\lor$ (atau). Pada matriks contoh, entri $(1,3)$ dari $M_{R^2}$ bernilai
+\[
+  (m_{11}\land m_{13})\lor(m_{12}\land m_{23})\lor(m_{13}\land m_{33})
+  =(1\land0)\lor(1\land1)\lor(0\land0)=1.
+\]
+Saksinya adalah jalan $1\to2\to3$. Secara umum, $R$ transitif tepat ketika semua pasangan yang muncul pada $R^2$ sudah ada pada $R$; dengan kata lain, $R^2\subseteq R$.
+
+\section{Representasi Graf Berarah}
+Untuk relasi pada himpunan berhingga $A$, buat satu titik untuk setiap anggota $A$ dan busur $a\to b$ untuk setiap $(a,b)\in R$. Pasangan $(a,a)$ digambar sebagai gelang.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={circle,draw,minimum size=8mm}]
+  \node (a) at (0,0) {$1$};
+  \node (b) at (2.4,0) {$2$};
+  \node (c) at (1.2,-1.8) {$3$};
+  \draw[->] (a) edge[loop above] (a);
+  \draw[->] (a) -- (b);
+  \draw[->] (b) -- (c);
+  \draw[->] (c) -- (a);
+\end{tikzpicture}
+\end{center}
+Graf ini merepresentasikan relasi pada contoh matriks. Baris ke-$i$ menyatakan busur yang keluar dari titik $i$, sedangkan kolom ke-$j$ menyatakan busur yang masuk ke titik $j$.
+
+Pada graf berarah, relasi refleksif mempunyai gelang di setiap titik. Relasi simetris mempunyai busur balik untuk setiap busur, sedangkan relasi antisimetris tidak boleh mempunyai dua busur berlawanan arah antara titik berbeda. Untuk memeriksa transitivitas, setiap rangkaian $a\to b\to c$ harus disertai busur $a\to c$.
+
+\section{Ringkasan}
+Relasi adalah himpunan pasangan terurut. Sifatnya dapat diperiksa melalui kuantor dan saksi kegagalan, lalu dibaca kembali pada matriks atau graf berarah. Invers membalik arah pasangan, sedangkan komposisi menyambungkan dua hubungan melalui elemen perantara.
+
+\begin{latihan}[Latihan mandiri]
+  \small
+  \begin{enumerate}
+    \item Daftarkan relasi $aRb$ jika $a-b$ genap pada $A=\{1,2,3,4\}$.
+    \item Periksa empat sifat utama untuk relasi pada soal 1.
+    \item Berikan contoh relasi yang simetris sekaligus antisimetris pada himpunan dengan tiga elemen.
+    \item Tentukan invers dari $R=\{(1,a),(2,a),(2,b)\}$.
+    \item Hitung $S\circ R$ dan $R^{-1}$ untuk relasi pada contoh komposisi.
+    \item Bentuk matriks relasi $a\leq b$ pada $\{1,2,3,4\}$.
+    \item Baca sifat refleksif dan simetris dari matriks pada soal 6.
+    \item Gambarkan graf berarah relasi $R=\{(1,2),(2,3),(3,1),(3,3)\}$.
+    \item Buktikan bahwa $R$ transitif jika dan hanya jika $R^2\subseteq R$.
+    \item Tentukan apakah $R=\{(1,a),(2,b),(3,b)\}$ dari $\{1,2,3\}$ ke $\{a,b\}$ merupakan fungsi.
+    \item Hitung banyak relasi dan relasi refleksif pada himpunan berukuran 4.
+    \item Tentukan $R_1\cup R_2$, $R_1\cap R_2$, dan $R_1\setminus R_2$ pada contoh operasi relasi.
+    \item Untuk $R=\{(1,1),(2,1),(3,2),(4,3)\}$, tentukan $R^2$ dan $R^3$.
+    \item Berikan relasi pada $\{1,2,3\}$ yang gagal pada keempat sifat utama.
+    \item Periksa empat sifat utama relasi ``memiliki sisa sama ketika dibagi 3'' pada bilangan bulat.
+  \end{enumerate}
+\end{latihan}
+
+\end{document}

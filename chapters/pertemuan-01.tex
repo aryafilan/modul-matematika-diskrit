@@ -1,0 +1,606 @@
+% !TeX program = xelatex
+\documentclass{../class/moduluin2026}
+\input{konfigurasi-mandiri}
+
+\begin{document}
+\modulmainmatter
+
+\begin{coverpekan}{}{Induksi Matematika}{Membangun bukti untuk tak hingga banyak kasus}{Memahami basis, hipotesis, dan langkah induksi sebagai satu rantai argumen deduktif.}
+  \begin{itemize}
+    \item Prinsip induksi dan alasan keabsahannya
+    \item Pemilihan basis dan pola bukti induksi
+    \item Aplikasi pada jumlah, ketaksamaan, keterbagian, himpunan, dan algoritma
+    \item Penggunaan kreatif dan kekeliruan umum dalam bukti induksi
+  \end{itemize}
+\end{coverpekan}
+
+% \modulechapter{1}{5.1 Induksi Matematika}
+
+\begin{capaian}
+  Setelah mengikuti pertemuan ini, mahasiswa mampu:
+  \begin{enumerate}
+    \item merumuskan pernyataan yang akan dibuktikan sebagai $P(n)$ dan menentukan nilai $n$ yang dicakup;
+    \item menyusun bukti induksi melalui basis, hipotesis induksi, dan langkah induksi;
+    \item memilih basis yang sesuai dengan domain klaim;
+    \item menggunakan induksi untuk membuktikan rumus jumlah, ketaksamaan, keterbagian, hasil tentang himpunan, dan hasil sederhana tentang algoritma; serta
+    \item menemukan bagian yang keliru dalam bukti induksi yang tidak sahih.
+  \end{enumerate}
+\end{capaian}
+
+\tableofcontents
+\newpage
+
+\section{Pengantar: Mengapa Induksi Diperlukan?}
+Banyak hasil dalam matematika berlaku untuk setiap bilangan bulat positif $n$. Misalnya, $n^3-n$ selalu habis dibagi 3, setiap himpunan dengan $n$ anggota memiliki $2^n$ subhimpunan, dan
+\[
+  1+2+\cdots+n=\frac{n(n+1)}{2}.
+\]
+Kita bisa memeriksa rumus terakhir untuk $n=1,2,3$, lalu melanjutkannya hingga $n=100$. Namun, masih ada tak hingga banyak nilai yang belum diperiksa. Bagaimana memastikan rumus itu berlaku untuk semuanya? Di sinilah kita memerlukan induksi matematika.
+
+\begin{pemantik}[Tangga tak hingga]
+  Bayangkan tangga dengan anak tangga bernomor $1,2,3,\ldots$. Kita tahu bahwa:
+  \begin{enumerate}
+    \item anak tangga pertama dapat dicapai; dan
+    \item setiap kali anak tangga ke-$k$ dapat dicapai, anak tangga ke-$(k+1)$ juga dapat dicapai.
+  \end{enumerate}
+  Apa yang dapat disimpulkan?
+\end{pemantik}
+
+Kita dapat mencapai anak tangga pertama. Dari sana, aturan kedua membawa kita ke anak tangga kedua, lalu ketiga, dan seterusnya. Setiap anak tangga yang kita tuju dapat dicapai dengan mengulangi langkah ini sebanyak berhingga kali. Gagasan serupa muncul pada deretan domino: jika domino pertama jatuh dan setiap domino yang jatuh menjatuhkan domino berikutnya, seluruh deretan akan jatuh. Dalam bukti induksi, sifat pada urutan ke-$n$ kita tuliskan sebagai $P(n)$.
+
+\begin{materipendukung}[Induksi matematika adalah penalaran deduktif]
+  Istilah \emph{induksi} di sini berbeda dari penalaran induktif dalam logika. Bukti dengan induksi matematika tetap merupakan bukti deduktif: kesimpulannya mengikuti aturan inferensi yang sahih, bukan sekadar pola dari beberapa contoh.
+\end{materipendukung}
+
+Induksi tidak hanya digunakan untuk membuktikan rumus penjumlahan. Kita juga dapat memakainya untuk membuktikan ketaksamaan, sifat graf dan pohon, serta ketepatan algoritma dan program. Sebelum memulai bukti, kita perlu tahu pernyataan apa yang hendak dibuktikan. Pernyataan itu bisa berupa rumus yang sudah dikenal atau dugaan yang muncul setelah mengamati beberapa contoh.
+
+\section{Prinsip Induksi Matematika}
+\begin{definisi}[Pernyataan terbuka $P(n)$]
+  Notasi $P(n)$ menyatakan kalimat terbuka dengan variabel $n$ pada domain tertentu. Setelah $n$ diganti dengan suatu nilai dalam domainnya, kita memperoleh proposisi yang bernilai benar atau salah. Sebagai contoh, untuk bilangan bulat positif $n$, tuliskan
+  \[
+    P(n):\quad 1+2+\cdots+n=\frac{n(n+1)}{2}.
+  \]
+  Mengganti $n$ dengan $3$ menghasilkan $P(3)$, yaitu $1+2+3=3(3+1)/2$. Adapun klaim ``$P(n)$ benar untuk setiap bilangan bulat positif $n$'' merupakan pernyataan universal yang hendak kita buktikan.
+\end{definisi}
+
+\begin{teorema}[Prinsip induksi matematika]
+  Misalkan $b$ suatu bilangan bulat dan $P(n)$ suatu pernyataan terbuka untuk bilangan bulat $n\geq b$. Jika
+  \begin{enumerate}
+    \item \textbf{basis}: $P(b)$ benar; dan
+    \item \textbf{langkah induksi}: untuk setiap $k\geq b$, $P(k)\Rightarrow P(k+1)$ benar,
+  \end{enumerate}
+  maka $P(n)$ benar untuk setiap $n\geq b$.
+\end{teorema}
+
+Untuk domain bilangan bulat positif, bentuk aturan inferensinya adalah
+\[
+  \bigl(P(1)\land \forall k\,(P(k)\to P(k+1))\bigr)
+  \;\Longrightarrow\;
+  \forall n\,P(n).
+\]
+
+Pada langkah induksi, pilih sembarang bilangan bulat $k\geq b$, lalu anggap $P(k)$ benar. Anggapan sementara ini disebut \textbf{hipotesis induksi}. Tugas kita adalah menunjukkan bahwa $P(k+1)$ juga benar dengan bertolak dari anggapan tersebut. Dengan kata lain, kita membuktikan implikasi
+\[
+  P(k)\Rightarrow P(k+1),
+\]
+bukan bahwa $P(k)$ sudah benar untuk semua $k$.
+
+\begin{catatan}[Apakah kita menganggap benar sesuatu yang belum terbukti?]
+  Anggapan bahwa $P(k)$ benar hanya digunakan untuk membuktikan pernyataan bersyarat: \emph{jika} $P(k)$ benar, \emph{maka} $P(k+1)$ benar. Ini sama seperti membuktikan implikasi pada umumnya. Kebenaran seluruh klaim baru kita simpulkan setelah basis dan langkah induksi selesai.
+\end{catatan}
+
+Rantai logikanya dapat dibaca sebagai
+\[
+  P(b)\Rightarrow P(b+1)\Rightarrow P(b+2)\Rightarrow\cdots.
+\]
+Basis memulai rantai, sedangkan langkah induksi menjaga agar rantai tidak terputus.
+
+\section{Mengapa Prinsip Induksi Sahih?}
+Keabsahan induksi dapat dijelaskan melalui \textbf{prinsip keterurutan baik}: setiap himpunan tak kosong dari bilangan bulat positif memiliki elemen terkecil.
+
+\textbf{Bukti.} Misalkan $P(1)$ benar dan $P(k)\Rightarrow P(k+1)$ benar untuk setiap bilangan bulat $k\geq1$. Andaikan masih ada bilangan bulat positif yang membuat $P(n)$ salah. Kumpulkan semua nilai tersebut dalam himpunan
+\[
+  S=\{n\in\Z : n\geq1\text{ dan }P(n)\text{ salah}\}.
+\]
+Menurut pengandaian tadi, $S$ tidak kosong. Prinsip keterurutan baik menjamin bahwa $S$ memiliki anggota terkecil, misalkan $m$. Karena $P(1)$ benar, tentu $m>1$. Jadi, $m-1$ masih merupakan bilangan bulat positif. Nilainya lebih kecil daripada $m$, sehingga $m-1$ tidak termasuk dalam $S$. Artinya, $P(m-1)$ benar. Padahal, langkah induksi memberikan
+\[
+  P(m-1)\Rightarrow P(m),
+\]
+sehingga $P(m)$ juga benar. Ini bertentangan dengan pemilihan $m$ sebagai anggota $S$. Dengan demikian, $S$ kosong: tidak ada bilangan bulat positif yang membuat $P(n)$ salah.
+
+\begin{catatan}[Dua prinsip yang setara]
+  Prinsip induksi matematika dan prinsip keterurutan baik untuk bilangan bulat positif dapat diturunkan satu sama lain. Dalam pembahasan ini, keterurutan baik dipakai untuk menjelaskan mengapa induksi merupakan metode bukti yang sahih.
+\end{catatan}
+
+\section{Memilih Basis yang Tepat}
+Induksi tidak selalu dimulai dari $n=1$. Titik awalnya mengikuti pernyataan yang hendak dibuktikan. Jika kita ingin membuktikan $P(n)$ untuk setiap bilangan bulat $n\geq b$, mulailah dengan memeriksa $P(b)$. Bilangan bulat $b$ boleh positif, nol, atau negatif.
+
+Misalnya, klaim untuk semua $n\geq0$ memerlukan basis $P(0)$. Jika klaim baru berlaku mulai $n=4$, gunakan $P(4)$. Memulai terlalu jauh dapat menyisakan kasus yang belum terbukti; memulai terlalu awal dapat membuat basisnya justru salah.
+
+\section{Pedoman Menulis Bukti Induksi}
+Gunakan pola berikut secara konsisten.
+\begin{enumerate}
+  \item Nyatakan klaim sebagai ``untuk setiap bilangan bulat $n\geq b$, $P(n)$ benar''.
+  \item Tulis \textbf{Basis} dan verifikasi $P(b)$.
+  \item Tulis \textbf{Langkah induksi}; ambil $k\geq b$ sebarang.
+  \item Nyatakan hipotesis induksi $P(k)$ dengan jelas.
+  \item Tuliskan $P(k+1)$ secara lengkap agar jelas apa yang harus dibuktikan.
+  \item Buktikan $P(k+1)$ dengan menggunakan $P(k)$ secara sahih.
+  \item Tutup dengan kesimpulan: berdasarkan prinsip induksi, $P(n)$ benar untuk setiap $n\geq b$.
+\end{enumerate}
+
+\begin{aktivitas}[Peta bukti sebelum menghitung]
+  Untuk setiap soal induksi, tulis empat baris terlebih dahulu:
+  \[
+    P(n),\qquad P(b),\qquad P(k),\qquad P(k+1).
+  \]
+  Bandingkan $P(k)$ dan $P(k+1)$. Apa yang bertambah atau berubah? Gunakan perubahan itu untuk mencari jalan dari hipotesis induksi menuju hasil yang dituju.
+\end{aktivitas}
+
+\section{Kekuatan dan Keterbatasan Induksi}
+Dengan induksi, kita dapat membuktikan sebuah dugaan untuk tak hingga banyak nilai $n$ melalui basis dan satu langkah umum. Namun, bukti itu belum tentu menjelaskan bagaimana orang pertama kali menemukan rumusnya. Kadang-kadang, bukti langsung justru memperlihatkan alasan di balik suatu hasil dengan lebih jelas.
+
+Karena itu, bedakan dua pekerjaan: menemukan dugaan dan membuktikannya. Mengamati pola dapat membantu kita menebak rumus, sedangkan induksi memastikan bahwa rumus tersebut berlaku untuk semua nilai yang dimaksud.
+
+\section{Contoh Bukti dengan Induksi}
+Pada semua contoh dan latihan berikut, $n$ dan $k$ menyatakan bilangan bulat. Perhatikan terutama bagaimana hipotesis induksi digunakan: bagian yang sudah diketahui pada kasus $k$ menjadi bekal untuk menyelesaikan kasus $k+1$.
+
+\subsection{Rumus Penjumlahan}
+Untuk rumus penjumlahan, perubahan dari $k$ ke $k+1$ biasanya hanya berupa satu suku tambahan. Pisahkan suku itu, lalu gunakan hipotesis induksi pada jumlah sebelumnya.
+
+\begin{contoh}[Jumlah $n$ bilangan bulat positif pertama]
+  Buktikan bahwa untuk setiap $n\geq1$,
+  \[
+    1+2+\cdots+n=\frac{n(n+1)}{2}.
+  \]
+\end{contoh}
+\begin{jawab}
+  Misalkan
+  \[
+    P(n):\quad 1+2+\cdots+n=\frac{n(n+1)}{2}.
+  \]
+  \textbf{Basis.} Untuk $n=1$,
+  \[
+    1=\frac{1(1+1)}{2}.
+  \]
+
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq1$ dan andaikan
+  \[
+    1+2+\cdots+k=\frac{k(k+1)}{2}.
+  \]
+  Kita ingin memperoleh jumlah sampai $k+1$, yaitu $(k+1)(k+2)/2$. Jumlah ini memiliki satu suku tambahan, yakni $k+1$. Dengan menggunakan hipotesis induksi pada $k$ suku pertama, diperoleh
+  \[
+    \begin{aligned}
+      1+2+\cdots+k+(k+1)
+       & =\frac{k(k+1)}{2}+(k+1) \\
+       & =\frac{(k+1)(k+2)}{2}.
+    \end{aligned}
+  \]
+  Baris terakhir sama dengan rumus yang ingin dibuktikan untuk $k+1$. Basis dan langkah induksi telah terpenuhi, sehingga rumus berlaku untuk setiap $n\geq1$.
+\end{jawab}
+
+\begin{contoh}[Jumlah bilangan ganjil pertama]
+  Amati
+  \[
+    1=1,\quad 1+3=4,\quad 1+3+5=9,\quad 1+3+5+7=16.
+  \]
+  Dari pola tersebut, tentukan dugaan rumus jumlah $n$ bilangan ganjil positif pertama, lalu buktikan dengan induksi.
+\end{contoh}
+\begin{jawab}
+  Pola tersebut memberi dugaan
+  \[
+    1+3+5+\cdots+(2n-1)=n^2.
+  \]
+  \textbf{Basis.} Untuk $n=1$, jumlahnya $1=1^2$.
+
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq1$ dan andaikan
+  \[
+    1+3+\cdots+(2k-1)=k^2.
+  \]
+  Untuk memperoleh jumlah $k+1$ bilangan ganjil pertama, tambahkan suku berikutnya, yaitu $2k+1$. Hipotesis induksi menggantikan jumlah $k$ suku pertama dengan $k^2$, sehingga
+  \[
+    \begin{aligned}
+      1+3+\cdots+(2k-1)+(2k+1)
+       & =k^2+2k+1 \\
+       & =(k+1)^2.
+    \end{aligned}
+  \]
+  Jadi rumus berlaku untuk setiap $n\geq1$.
+\end{jawab}
+
+\begin{contoh}[Jumlah pangkat-pangkat $2$]
+  Buktikan bahwa untuk setiap $n\geq0$,
+  \[
+    \sum_{j=0}^{n}2^j=2^{n+1}-1.
+  \]
+\end{contoh}
+\begin{jawab}
+  \textbf{Basis.} Untuk $n=0$, jumlah di ruas kiri hanya terdiri atas $2^0=1$, dan
+  \[
+    1=2^1-1.
+  \]
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq0$ dan andaikan
+  \[
+    \sum_{j=0}^{k}2^j=2^{k+1}-1.
+  \]
+  Jumlah sampai pangkat $k+1$ diperoleh dengan menambahkan $2^{k+1}$. Dengan hipotesis induksi,
+  \[
+    \begin{aligned}
+      \sum_{j=0}^{k+1}2^j
+       & =(2^{k+1}-1)+2^{k+1} \\
+       & =2^{k+2}-1.
+    \end{aligned}
+  \]
+  Hasilnya sesuai dengan rumus untuk $k+1$. Jadi, berdasarkan induksi, rumus berlaku untuk setiap $n\geq0$.
+\end{jawab}
+
+\begin{contoh}[Jumlah deret geometri]
+  Misalkan $a,r\in\R$ dengan $r\neq1$. Buktikan bahwa untuk setiap $n\geq0$,
+  \[
+    \sum_{j=0}^{n} ar^j
+    =a+ar+\cdots+ar^n
+    =\frac{ar^{n+1}-a}{r-1}.
+  \]
+\end{contoh}
+\begin{jawab}
+  \textbf{Basis.} Untuk $n=0$, jumlahnya hanya $a$. Rumus memberikan nilai yang sama karena
+  \[
+    \frac{ar-a}{r-1}=a.
+  \]
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq0$ dan andaikan
+  \[
+    \sum_{j=0}^{k}ar^j=\frac{ar^{k+1}-a}{r-1}.
+  \]
+  Suku berikutnya adalah $ar^{k+1}$. Gunakan hipotesis induksi, lalu samakan penyebut:
+  \[
+    \begin{aligned}
+      \sum_{j=0}^{k+1}ar^j
+       & =\frac{ar^{k+1}-a}{r-1}+ar^{k+1} \\
+       & =\frac{ar^{k+1}-a+ar^{k+1}(r-1)}{r-1} \\
+       & =\frac{ar^{k+2}-a}{r-1}.
+    \end{aligned}
+  \]
+  Jadi rumus berlaku untuk setiap $n\geq0$.
+\end{jawab}
+
+\subsection{Ketaksamaan}
+Pada ketaksamaan, kita perlu memperhatikan arah tanda ketika mengubah suatu bentuk. Hipotesis induksi memberi batas awal; selanjutnya, carilah batas yang sesuai dengan pernyataan untuk $k+1$.
+
+\begin{contoh}[Membandingkan $n$ dan $2^n$]
+  Buktikan bahwa
+  \[
+    n<2^n
+  \]
+  untuk setiap bilangan bulat positif $n$.
+\end{contoh}
+\begin{jawab}
+  \textbf{Basis.} Untuk $n=1$, ketaksamaannya $1<2$.
+
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq1$ dan andaikan $k<2^k$. Kita ingin menunjukkan $k+1<2^{k+1}$. Tambahkan $1$ pada kedua ruas hipotesis induksi, lalu gunakan $1\leq2^k$:
+  \[
+    k+1<2^k+1\leq2^k+2^k=2^{k+1}.
+  \]
+  Dengan demikian, langkah induksi selesai. Jadi $n<2^n$ untuk setiap $n\geq1$.
+\end{jawab}
+
+\begin{contoh}[Basis bukan $1$]
+  Buktikan bahwa
+  \[
+    2^n<n!
+  \]
+  untuk setiap $n\geq4$.
+\end{contoh}
+\begin{jawab}
+  \textbf{Basis.} Ketaksamaan ini salah untuk $n=1,2,3$. Kita mulai dari $n=4$:
+  \[
+    2^4=16<24=4!.
+  \]
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq4$ dan andaikan $2^k<k!$. Untuk naik ke $k+1$, ruas kiri dikalikan $2$, sedangkan faktorial di ruas kanan mendapat faktor $k+1$. Karena $k+1>2$, diperoleh
+  \[
+    2^{k+1}=2\cdot2^k<2k!<(k+1)k!=(k+1)!.
+  \]
+  Jadi, berdasarkan induksi, ketaksamaan berlaku untuk setiap $n\geq4$.
+\end{jawab}
+
+\begin{contoh}[Bilangan harmonik]
+  Untuk setiap bilangan bulat $j\geq1$, bilangan harmonik ke-$j$ didefinisikan sebagai
+  \[
+    H_j=1+\frac12+\frac13+\cdots+\frac1j.
+  \]
+  Buktikan bahwa untuk setiap $n\geq0$,
+  \[
+    H_{2^n}\geq1+\frac n2.
+  \]
+\end{contoh}
+\begin{jawab}
+  \textbf{Basis.} Untuk $n=0$,
+  \[
+    H_1=1\geq1.
+  \]
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq0$ dan andaikan
+  \[
+    H_{2^k}\geq1+\frac{k}{2}.
+  \]
+  Pisahkan suku-suku yang sudah tercakup dalam $H_{2^k}$ dari suku-suku tambahannya:
+  \[
+    H_{2^{k+1}}
+    =H_{2^k}+\sum_{j=2^k+1}^{2^{k+1}}\frac1j.
+  \]
+  Jumlah tambahan itu terdiri atas $2^{k+1}-2^k=2^k$ suku. Penyebut setiap suku paling besar $2^{k+1}$, sehingga nilainya paling kecil $1/2^{k+1}$. Dengan memasukkan hipotesis induksi, kita memperoleh
+  \[
+    \begin{aligned}
+      H_{2^{k+1}}
+       & \geq 1+\frac{k}{2}+2^k\frac1{2^{k+1}} \\
+       & =1+\frac{k+1}{2}.
+    \end{aligned}
+  \]
+  Jadi ketaksamaan berlaku untuk setiap $n\geq0$. Karena $1+n/2$ terus membesar, barisan $H_{2^n}$ tidak memiliki batas atas. Semua suku deret harmonik positif, sehingga jumlah parsialnya terus bertambah. Dengan demikian, deret harmonik divergen menuju tak hingga.
+\end{jawab}
+
+\subsection{Keterbagian}
+Untuk membuktikan keterbagian, usahakan agar bentuk pada kasus $k+1$ memuat bentuk pada kasus $k$. Sisanya perlu ditunjukkan sebagai kelipatan bilangan pembagi yang sama.
+
+\begin{contoh}[Keterbagian oleh $3$]
+  Buktikan bahwa $n^3-n$ habis dibagi $3$ untuk setiap $n\geq1$.
+\end{contoh}
+\begin{jawab}
+  Misalkan $P(n)$ menyatakan $3\mid(n^3-n)$.
+
+  \textbf{Basis.} Untuk $n=1$, diperoleh $1^3-1=0$, dan $0$ habis dibagi $3$.
+
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq1$ dan andaikan $3\mid(k^3-k)$. Uraikan bentuk untuk $k+1$, lalu kelompokkan agar $k^3-k$ muncul:
+  \[
+    \begin{aligned}
+      (k+1)^3-(k+1)
+       & =(k^3-k)+3(k^2+k).
+    \end{aligned}
+  \]
+  Suku pertama habis dibagi $3$ berdasarkan hipotesis induksi, sedangkan suku kedua merupakan kelipatan $3$. Jumlahnya pun habis dibagi $3$. Jadi, berdasarkan induksi, $3\mid(n^3-n)$ untuk setiap $n\geq1$.
+
+  \textbf{Bukti lain yang lebih singkat.}
+    Hasil yang sama juga langsung mengikuti dari
+    \[
+      n^3-n=(n-1)n(n+1),
+    \]
+    karena di antara tiga bilangan bulat berurutan selalu ada satu yang habis dibagi $3$. Faktorisasi ini langsung memperlihatkan alasan keterbagiannya.
+\end{jawab}
+
+\begin{contoh}[Keterbagian yang lebih menantang]
+  Buktikan bahwa
+  \[
+    7^{n+2}+8^{2n+1}
+  \]
+  habis dibagi $57$ untuk setiap $n\geq0$.
+\end{contoh}
+\begin{jawab}
+  \textbf{Basis.} Untuk $n=0$,
+  \[
+    7^2+8=49+8=57.
+  \]
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq0$ dan andaikan $57\mid(7^{k+2}+8^{2k+1})$. Pada kasus berikutnya, kedua suku masing-masing mendapat faktor $7$ dan $64$. Selisih kedua faktor itu adalah $57$, sehingga kita dapat mengelompokkan bentuknya sebagai berikut:
+  \[
+    \begin{aligned}
+      7^{k+3}+8^{2k+3}
+       & =7\cdot7^{k+2}+64\cdot8^{2k+1}                  \\
+       & =7\bigl(7^{k+2}+8^{2k+1}\bigr)+57\cdot8^{2k+1}.
+    \end{aligned}
+  \]
+  Kedua suku pada baris terakhir habis dibagi $57$. Jadi klaim berlaku untuk setiap $n\geq0$.
+\end{jawab}
+
+\subsection{Himpunan}
+Induksi juga dapat digunakan ketika yang bertambah adalah banyak anggota atau banyak himpunan. Langkah utamanya tetap sama: pisahkan satu bagian, lalu terapkan hipotesis induksi pada bagian yang tersisa.
+
+\begin{contoh}[Banyak subhimpunan]
+  Buktikan bahwa setiap himpunan dengan $n$ anggota memiliki tepat $2^n$ subhimpunan, untuk $n\geq0$.
+\end{contoh}
+\begin{jawab}
+  \textbf{Basis.} Untuk $n=0$, himpunannya adalah himpunan kosong. Himpunan ini memiliki tepat satu subhimpunan, yaitu dirinya sendiri, dan $1=2^0$.
+
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq0$ dan andaikan setiap himpunan dengan $k$ anggota memiliki $2^k$ subhimpunan. Sekarang ambil himpunan $T$ dengan $k+1$ anggota. Pilih satu anggota $a\in T$ dan sisihkan anggota tersebut:
+  \[
+    T=S\cup\{a\},\qquad S=T\setminus\{a\},\qquad |S|=k.
+  \]
+  Subhimpunan $T$ terbagi menjadi dua kelompok: yang tidak memuat $a$ dan yang memuat $a$. Setiap subhimpunan $X$ dari $S$ berpasangan dengan tepat satu subhimpunan $X\cup\{a\}$ dari kelompok kedua. Semua subhimpunan $T$ tercakup tepat sekali dengan cara ini. Menurut hipotesis induksi, ada $2^k$ pilihan untuk $X$, sehingga banyak subhimpunan $T$ adalah
+  \[
+    2\cdot2^k=2^{k+1}.
+  \]
+  Dengan demikian, setiap himpunan dengan $n$ anggota memiliki $2^n$ subhimpunan untuk semua $n\geq0$.
+\end{jawab}
+
+\begin{contoh}[Hukum De Morgan untuk $n$ himpunan]
+  Jika $A_1,A_2,\ldots,A_n\subseteq U$ dan $n\geq2$, buktikan
+  \[
+    \left(\bigcap_{j=1}^{n}A_j\right)^c
+    =\bigcup_{j=1}^{n}A_j^c.
+  \]
+  Semua komplemen diambil terhadap himpunan semesta $U$.
+\end{contoh}
+\begin{jawab}
+  \textbf{Basis.} Untuk $n=2$, identitasnya adalah $(A_1\cap A_2)^c=A_1^c\cup A_2^c$. Ini merupakan hukum De Morgan untuk dua himpunan: suatu anggota tidak berada dalam irisan jika dan hanya jika ia tidak berada dalam sedikitnya salah satu himpunan.
+
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq2$ dan andaikan identitas berikut berlaku untuk setiap pilihan $k$ himpunan bagian dari $U$:
+  \[
+    \left(\bigcap_{j=1}^{k}A_j\right)^c
+    =\bigcup_{j=1}^{k}A_j^c.
+  \]
+  Untuk $k+1$ himpunan, kelompokkan $k$ himpunan pertama menjadi satu irisan. Gunakan hukum De Morgan untuk dua himpunan, kemudian hipotesis induksi:
+  \[
+    \begin{aligned}
+      \left(\bigcap_{j=1}^{k+1}A_j\right)^c
+       & =\left(\left(\bigcap_{j=1}^{k}A_j\right)\cap A_{k+1}\right)^c \\
+       & =\left(\bigcap_{j=1}^{k}A_j\right)^c\cup A_{k+1}^c            \\
+       & =\left(\bigcup_{j=1}^{k}A_j^c\right)\cup A_{k+1}^c            \\
+       & =\bigcup_{j=1}^{k+1}A_j^c.
+    \end{aligned}
+  \]
+  Jadi identitas berlaku untuk setiap $n\geq2$.
+\end{jawab}
+
+\subsection{Algoritma}
+Dalam penjadwalan, pilihan yang tampak paling baik saat ini belum tentu menghasilkan jadwal terbaik secara keseluruhan. Contoh berikut menunjukkan bagaimana induksi dapat memastikan bahwa suatu aturan pemilihan memang menghasilkan jumlah kegiatan terbanyak.
+
+\begin{contoh}[Optimalitas algoritma greedy untuk penjadwalan]
+  Sebuah ruangan akan digunakan untuk sejumlah kegiatan $t_j$, masing-masing dengan waktu mulai $s_j$ dan waktu selesai $e_j$, dengan $s_j<e_j$. Kita ingin menjadwalkan sebanyak mungkin kegiatan tanpa tumpang tindih. Kegiatan berikutnya boleh dimulai tepat saat kegiatan sebelumnya selesai.
+
+  Algoritma \emph{greedy} mula-mula memilih kegiatan yang selesai paling awal. Setelah itu, algoritma kembali memilih kegiatan yang selesai paling awal di antara kegiatan yang mulai pada atau setelah kegiatan terakhir selesai. Proses ini diulang sampai tidak ada kegiatan yang dapat ditambahkan. Jika beberapa kegiatan selesai bersamaan, pilih salah satunya. Buktikan bahwa strategi ini selalu menghasilkan jumlah kegiatan terbanyak.
+\end{contoh}
+\begin{jawab}
+  Misalkan ada $m$ kegiatan. Urutkan menurut waktu selesai, dengan kegiatan pertama yang dipilih greedy diberi nama $t_1$, sehingga
+  \[
+    e_1\leq e_2\leq\cdots\leq e_m.
+  \]
+  Misalkan $P(n)$ menyatakan: untuk setiap kumpulan kegiatan, jika algoritma greedy memilih $n$ kegiatan, tidak ada jadwal tanpa tumpang tindih yang memuat lebih dari $n$ kegiatan. Jadi, induksi dilakukan terhadap banyak kegiatan yang \emph{dipilih}, bukan banyak kegiatan yang ditawarkan. Jika tidak ada kegiatan, hasilnya tentu optimal; selanjutnya kita membahas $n\geq1$.
+
+  \textbf{Basis.} Andaikan greedy hanya memilih $t_1$. Berarti tidak ada kegiatan lain yang mulai pada atau setelah $e_1$. Jika ada dua kegiatan yang dapat dijadwalkan berurutan, misalkan $t_i$ lalu $t_j$, tentu $s_j\geq e_i\geq e_1$. Namun, ini berarti $t_j$ dapat ditambahkan setelah $t_1$, bertentangan dengan hasil greedy. Jadi satu kegiatan memang merupakan jumlah terbanyak.
+
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq1$ dan andaikan $P(k)$ benar. Sekarang tinjau kumpulan kegiatan yang membuat greedy memilih $k+1$ kegiatan. Kita terlebih dahulu menunjukkan bahwa ada jadwal optimal yang dimulai dengan $t_1$.
+
+  Ambil sebuah jadwal optimal. Jika kegiatan pertamanya adalah $t_i\neq t_1$, ganti $t_i$ dengan $t_1$. Karena $e_1\leq e_i$, semua kegiatan sesudahnya tetap dapat dilaksanakan. Penggantian ini tidak mengurangi jumlah kegiatan, sehingga jadwal yang baru juga optimal.
+
+  Setelah $t_1$ dipilih, kita hanya perlu meninjau kegiatan yang mulai pada atau setelah $e_1$. Pada kumpulan yang tersisa ini, greedy memilih $k$ kegiatan. Hipotesis induksi berlaku untuk setiap kumpulan kegiatan, sehingga tidak ada cara memilih lebih dari $k$ kegiatan dari kumpulan tersebut. Maka jadwal optimal yang diawali $t_1$ memuat paling banyak $k+1$ kegiatan, tepat sebanyak pilihan greedy. Berdasarkan induksi, algoritma ini selalu optimal.
+\end{jawab}
+
+\subsection{Penggunaan Kreatif}
+Pada dua contoh berikut, kita perlu memilih bagian yang disisihkan dengan cermat. Tujuannya adalah menyisakan persoalan yang bentuknya sama, tetapi ukurannya lebih kecil, agar hipotesis induksi dapat digunakan.
+
+\begin{contoh}[Perang pai dengan jumlah peserta ganjil]
+  Sebanyak $2n+1$ orang berdiri di sebuah lapangan. Jarak antara setiap pasangan orang berbeda dari jarak pasangan lainnya, sehingga setiap orang memiliki tepat satu orang terdekat. Mereka serentak melemparkan masing-masing satu pai kepada orang terdekatnya, dan setiap lemparan mengenai sasaran. Buktikan bahwa untuk setiap $n\geq1$, selalu ada sedikitnya satu orang yang tidak terkena pai.
+\end{contoh}
+\begin{jawab}
+  Misalkan $P(n)$ menyatakan klaim tersebut untuk $2n+1$ orang.
+
+  \textbf{Basis.} Untuk tiga orang, ambil pasangan terdekat $A$ dan $B$. Keduanya saling melempar pai. Orang ketiga, sebut $C$, melempar kepada salah satu dari $A$ atau $B$, sehingga $C$ tidak terkena pai.
+
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq1$ dan andaikan $P(k)$ benar. Sekarang tinjau $2(k+1)+1=2k+3$ orang. Pilih pasangan dengan jarak paling kecil, misalkan $A$ dan $B$. Keduanya pasti saling melempar pai.
+
+  Ada dua kasus.
+  \begin{enumerate}
+    \item Jika ada orang lain yang juga melempar pai kepada $A$ atau $B$, sedikitnya tiga pai menuju dua orang tersebut. Tersisa paling banyak $2k$ pai untuk $2k+1$ orang lainnya, sehingga setidaknya satu orang tidak terkena pai.
+    \item Jika tidak ada orang lain yang melempar kepada $A$ atau $B$, sisihkan keduanya untuk sementara. Orang terdekat bagi setiap orang yang tersisa tetap sama, sebab sejak awal sasarannya bukan $A$ maupun $B$. Kita kini memiliki $2k+1$ orang yang memenuhi syarat hipotesis induksi. Jadi, ada seseorang dalam kelompok ini yang tidak terkena pai. Ia juga tidak terkena lemparan $A$ atau $B$, karena keduanya saling melempar.
+  \end{enumerate}
+  Dalam kedua kasus, selalu ada orang yang tidak terkena pai. Berdasarkan induksi, hasil ini berlaku untuk setiap jumlah peserta ganjil yang sedikitnya tiga orang.
+\end{jawab}
+
+\newpage
+\begin{contoh}[Papan catur berlubang dan triomino-L]
+  Buktikan bahwa untuk setiap $n\geq1$, setiap papan berukuran
+  \[
+    2^n\times2^n
+  \]
+  yang kehilangan tepat satu petak dapat ditutup dengan kepingan berbentuk huruf L, masing-masing terdiri atas tiga petak satuan. Kepingan ini disebut \emph{triomino-L} dan boleh diputar. Semua petak yang tersisa harus tertutup tepat sekali, tanpa kepingan saling menumpuk atau melewati batas papan.
+\end{contoh}
+\begin{jawab}
+  Misalkan $P(n)$ menyatakan klaim tersebut.
+
+  \textbf{Basis.} Untuk $n=1$, papan berukuran $2\times2$ dengan satu petak hilang memiliki tiga petak tersisa, tepat bentuk satu triomino-L.
+
+  \textbf{Langkah induksi.} Ambil sembarang $k\geq1$ dan andaikan setiap papan $2^k\times2^k$ dengan satu petak hilang dapat ditutup dengan triomino-L. Sekarang bagi papan $2^{k+1}\times2^{k+1}$ menjadi empat bagian sama besar, masing-masing berukuran $2^k\times2^k$.
+
+  Petak yang hilang berada di salah satu bagian. Letakkan satu triomino-L di tengah papan untuk menutup masing-masing satu petak pada tiga bagian lainnya. Dengan begitu, setiap bagian memiliki tepat satu petak yang tidak perlu ditutup lagi: satu memang hilang, sedangkan tiga lainnya sudah ditempati kepingan tengah.
+
+  \begin{center}
+    \begin{tikzpicture}[x=0.48cm,y=0.48cm]
+      \fill[black!15] (6,1) rectangle (7,2);
+      \draw (6,1)--(7,2) (6,2)--(7,1);
+      \fill[mbGold!70] (3,3)--(4,3)--(4,4)--(5,4)--(5,5)--(3,5)--cycle;
+      \draw[step=1,black!25,thin] (0,0) grid (8,8);
+      \draw[thick] (0,0) rectangle (8,8);
+      \draw[thick] (4,0)--(4,8) (0,4)--(8,4);
+      \node[anchor=west,font=\small,align=left] at (9,5) {Kepingan L di tengah:\\satu petak pada masing-masing\\tiga bagian yang utuh.};
+      \draw[->] (9,4.5)--(5,4.5);
+      \node[anchor=west,font=\small] at (9,1.5) {Petak yang hilang};
+      \draw[->] (9,1.5)--(7,1.5);
+    \end{tikzpicture}
+
+    {\small Ilustrasi pada papan $8\times8$ dengan lubang di bagian kanan bawah.}
+  \end{center}
+
+  Hipotesis induksi dapat diterapkan pada setiap bagian dengan menganggap petak tersebut sebagai lubangnya. Hasil penutupan keempat bagian, bersama kepingan tengah, menutup semua petak yang tersisa tepat sekali. Jadi pernyataan berlaku untuk $k+1$, dan berdasarkan induksi berlaku untuk setiap $n\geq1$.
+\end{jawab}
+
+\section{Bukti Induksi yang Keliru}
+Bukti induksi bisa tampak meyakinkan meskipun ada langkah yang tidak berlaku. Basis dan langkah induksi sama-sama perlu diperiksa. Misalnya, klaim salah $P(n): n=n+1$ memiliki langkah induksi yang sah: dengan menambahkan $1$ pada kedua ruas $k=k+1$, kita memperoleh $k+1=k+2$. Namun, tidak ada basis yang benar, sehingga klaim itu tidak terbukti. Contoh berikut menunjukkan masalah sebaliknya: basis benar, tetapi langkah induksi gagal tepat sesudahnya.
+
+\begin{contoh}[Semua garis berpotongan di satu titik?]
+  Perhatikan klaim salah berikut: ``Setiap himpunan $n\geq2$ garis berbeda di bidang, tanpa dua garis sejajar, berpotongan pada satu titik yang sama.'' Temukan kesalahan pada argumen induksi berikut.
+
+  Basis $P(2)$ benar. Untuk langkah induksi, ambil $k+1$ garis. Berdasarkan hipotesis induksi, $k$ garis pertama berpotongan di $p_1$, sedangkan $k$ garis terakhir berpotongan di $p_2$. Karena kedua kelompok memiliki garis-garis yang sama, disimpulkan $p_1=p_2$.
+\end{contoh}
+\begin{jawab}
+  Masalah muncul saat mencoba membuktikan $P(2)\Rightarrow P(3)$. Untuk tiga garis, kelompok ``dua garis pertama'' dan ``dua garis terakhir'' hanya memiliki \emph{satu} garis yang sama. Titik perpotongan dua garis pertama dapat berbeda dari titik perpotongan dua garis terakhir.
+
+  Argumen bahwa $p_1=p_2$ baru dapat dipakai ketika kedua kelompok memiliki sedikitnya dua garis yang sama, yaitu mulai $k\geq3$. Artinya, langkah induksi tidak mencakup transisi pertama dari basis $P(2)$ ke $P(3)$. Rantai induksi terputus tepat setelah basis.
+\end{jawab}
+
+\begin{catatan}[Pemeriksaan cepat bukti induksi]
+  Sebelum menerima sebuah bukti, periksa tiga hal berikut.
+  \begin{enumerate}
+    \item Apakah basis benar dan sesuai dengan awal domain?
+    \item Apakah langkah induksi benar untuk \emph{setiap} $k$ pada domain, termasuk nilai terkecilnya?
+    \item Apakah $P(k+1)$ diperoleh melalui alasan yang sah, tanpa menganggapnya benar sejak awal? Jika hipotesis induksi digunakan, pada bagian mana?
+  \end{enumerate}
+\end{catatan}
+
+\section{Ringkasan}
+\begin{itemize}
+  \item Induksi membuktikan klaim universal dengan menggabungkan basis dan implikasi $P(k)\Rightarrow P(k+1)$.
+  \item Hipotesis induksi adalah anggapan sementara bahwa $P(k)$ benar untuk sembarang $k$ yang dipilih dalam domain.
+  \item Basis harus mengikuti awal domain: $P(0)$, $P(1)$, $P(4)$, atau nilai lain sesuai klaim.
+  \item Prinsip keterurutan baik menjelaskan keabsahan induksi.
+  \item Induksi dapat digunakan untuk rumus penjumlahan, ketaksamaan, keterbagian, himpunan, algoritma, dan berbagai persoalan pencacahan.
+  \item Bukti induksi tetap harus diperiksa pada transisi pertama setelah basis; banyak bukti keliru gagal tepat di sana.
+\end{itemize}
+
+\newpage
+\begin{latihan}[Latihan mandiri]
+  Gunakan induksi pada soal 1--6, dengan $n\geq1$. Tunjukkan bagian yang menggunakan hipotesis induksi.
+  \begin{enumerate}
+    \item Misalkan
+          \[
+            P(n):\quad 1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}{6}.
+          \]
+          Tuliskan $P(1)$, hipotesis induksi, target $P(k+1)$, lalu lengkapi buktinya.
+
+    \item Buktikan
+          \[
+            1^3+2^3+\cdots+n^3
+            =\left(\frac{n(n+1)}{2}\right)^2
+          \]
+          untuk setiap $n\geq1$.
+
+    \item Buktikan
+          \[
+            2+4+\cdots+2n=n(n+1)
+          \]
+          untuk setiap $n\geq1$.
+
+    \item Buktikan
+          \[
+            1\cdot1!+2\cdot2!+\cdots+n\cdot n!=(n+1)!-1
+          \]
+          untuk setiap $n\geq1$.
+
+    \item Temukan rumus untuk
+          \[
+            \frac1{1\cdot2}+\frac1{2\cdot3}+\cdots+\frac1{n(n+1)},
+          \]
+          lalu buktikan rumus tersebut dengan induksi.
+
+    \item Temukan rumus untuk
+          \[
+            \frac12+\frac14+\frac18+\cdots+\frac1{2^n},
+          \]
+          lalu buktikan dengan induksi.
+
+    \item Jelaskan mengapa memeriksa $P(1),P(2),\ldots,P(100)$ belum membuktikan $P(n)$ untuk semua $n\geq1$.
+
+    \item Buat satu contoh argumen induksi yang basisnya benar tetapi langkah induksinya gagal pada nilai pertama setelah basis.
+  \end{enumerate}
+\end{latihan}
+
+\begin{refleksi}
+  Tanpa melihat catatan, jelaskan dengan kata-kata sendiri peran basis, hipotesis induksi, dan pernyataan $P(k+1)$ yang harus dibuktikan. Pilih satu contoh, lalu tunjukkan di mana hipotesis induksi digunakan dan mengapa langkah tersebut sah.
+\end{refleksi}
+
+\end{document}

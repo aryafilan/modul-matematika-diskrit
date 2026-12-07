@@ -1,0 +1,393 @@
+% !TeX program = xelatex
+% Latihan orisinal berdasarkan cakupan Pertemuan 9--13 dan 15.
+% Dua puluh soal; pengurutan parsial dan relasi ekuivalensi tidak diujikan.
+\documentclass{../class/moduluin2026}
+\input{konfigurasi-mandiri}
+\judulmodul{Matematika Diskrit}
+\sesi{Latihan UAS}
+\topik{Rekurensi, Inklusi--Eksklusi, Relasi, dan Graf}
+\newcounter{nomorlatihan}
+\BeforeBeginEnvironment{latihan}{\refstepcounter{nomorlatihan}}
+
+\begin{document}
+\modulmainmatter
+\begin{coverpekan}{}{Latihan Persiapan UAS}{20 soal dengan pembahasan}{Membangun model, memilih cara menyelesaikan, dan memeriksa hasilnya.}
+  \begin{itemize}
+    \item Relasi rekurensi dan penyelesaiannya
+    \item Inklusi--eksklusi dan pencacahan dengan larangan
+    \item Sifat, komposisi, dan representasi relasi
+    \item Struktur graf dan lintasan terpendek
+  \end{itemize}
+\end{coverpekan}
+
+\section{Relasi Rekurensi}
+
+\begin{latihan}[Latihan \thenomorlatihan: Merancang pesan]
+Suatu alat mengirim pesan dengan tiga jenis sinyal: $A$ berdurasi satu satuan waktu, sedangkan $B$ dan $C$ masing-masing berdurasi dua satuan waktu. Sinyal disusun berurutan tanpa jeda. Misalnya, pesan berdurasi dua dapat berupa $AA$, $B$, atau $C$.
+
+Misalkan $f_n$ banyak pesan yang durasinya tepat $n$. Tentukan $f_0$, $f_1$, relasi rekurensi untuk $n\geq2$, dan $f_5$. Jelaskan mengapa $AB$ dan $BA$ dihitung sebagai pesan berbeda.
+\end{latihan}
+\begin{jawab}
+Pesan kosong adalah satu-satunya pesan berdurasi nol, sehingga $f_0=1$. Untuk durasi satu, hanya pesan $A$ yang mungkin; jadi $f_1=1$.
+
+Untuk pesan berdurasi $n\geq2$, periksa sinyal \emph{terakhir}. Jika terakhirnya $A$, bagian sebelumnya berdurasi $n-1$ dan mempunyai $f_{n-1}$ kemungkinan. Jika terakhirnya $B$, bagian sebelumnya berdurasi $n-2$ dan mempunyai $f_{n-2}$ kemungkinan. Kasus terakhir $C$ juga mempunyai $f_{n-2}$ kemungkinan. Ketiga kasus tidak bertumpang tindih dan mencakup semua pesan. Oleh sebab itu,
+\[
+  \boxed{f_n=f_{n-1}+2f_{n-2}},\qquad f_0=f_1=1.
+\]
+Periksa durasi dua: $f_2=1+2=3$, sesuai daftar pada soal. Selanjutnya $f_3=f_2+2f_1=3+2=5$, $f_4=f_3+2f_2=5+6=11$, dan $\boxed{f_5=f_4+2f_3=11+10=21}$. Urutan sinyal merupakan bagian dari pesan, sehingga $AB$ dan $BA$ berbeda meskipun durasinya sama.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Memilih kegiatan]
+Sebuah ruang dipakai untuk lima kegiatan berikut. Waktu selesai boleh sama dengan waktu mulai kegiatan berikutnya. Nilai menunjukkan manfaat kegiatan.
+\[
+\begin{array}{c|ccccc}
+\text{kegiatan }j&1&2&3&4&5\\\hline
+\text{mulai}&1&2&4&6&7\\
+\text{selesai}&3&5&6&8&9\\
+\text{nilai}&4&7&6&5&8
+\end{array}
+\]
+Pilih kegiatan yang tidak saling bertumpang tindih agar jumlah nilainya maksimum. Bentuk relasi untuk $T(j)$, yaitu nilai maksimum dari kegiatan $1,\ldots,j$, lalu hitung $T(5)$.
+\end{latihan}
+\begin{jawab}
+Kegiatan sudah diurutkan menurut waktu selesai. Untuk kegiatan $j$, tulis $p(j)$ sebagai indeks kegiatan terakhir yang selesai paling lambat saat $j$ dimulai; gunakan $p(j)=0$ bila tidak ada. Dari tabel, diperoleh
+\[
+  (p(1),p(2),p(3),p(4),p(5))=(0,0,1,3,3).
+\]
+Sebagai contoh, kegiatan 4 mulai pada waktu 6, tepat ketika kegiatan 3 selesai, sehingga keduanya boleh dipilih. Kegiatan 5 mulai pada waktu 7; kegiatan 3 sudah selesai, sedangkan kegiatan 4 belum.
+
+Untuk mencari $T(j)$, ada dua pilihan. Jika kegiatan $j$ tidak diambil, nilainya $T(j-1)$. Jika diambil, kegiatan sebelumnya harus berasal dari $1,\ldots,p(j)$, sehingga nilainya $w_j+T(p(j))$. Karena yang dicari maksimum,
+\[
+  T(0)=0,\qquad T(j)=\max\{T(j-1),\ w_j+T(p(j))\}.
+\]
+Hitung berurutan; nilai sebelumnya selalu sudah tersedia:
+\[
+\begin{array}{c|c|c|c}
+j&T(j-1)&w_j+T(p(j))&T(j)\\\hline
+1&0&4+0=4&4\\
+2&4&7+0=7&7\\
+3&7&6+4=10&10\\
+4&10&5+10=15&15\\
+5&15&8+10=18&18
+\end{array}
+\]
+Pada langkah 5, nilai 18 berasal dari kegiatan 5 bersama solusi terbaik hingga kegiatan 3. Pada langkah 3, nilai 10 berasal dari kegiatan 3 bersama kegiatan 1. Jadi pilih $\boxed{1,3,5}$ dengan nilai $\boxed{4+6+8=18}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Menemukan rumus suku]
+Barisan memenuhi $a_n=4a_{n-1}-3a_{n-2}$ untuk $n\geq2$, dengan $a_0=2$ dan $a_1=4$. Tentukan rumus $a_n$ dan periksa dengan menghitung $a_2$ melalui dua cara.
+\end{latihan}
+\begin{jawab}
+Kita mencoba solusi berbentuk $r^n$. Setelah $r^n=4r^{n-1}-3r^{n-2}$ dibagi dengan $r^{n-2}$, diperoleh persamaan karakteristik
+\[
+  r^2-4r+3=(r-1)(r-3)=0.
+\]
+Akarnya 1 dan 3. Keduanya menghasilkan solusi, dan kombinasi linear juga solusi karena relasinya linear. Maka $a_n=A\cdot1^n+B\cdot3^n=A+B3^n$. Gunakan nilai awal:
+\[
+  a_0=A+B=2,\qquad a_1=A+3B=4.
+\]
+Selisih kedua persamaan adalah $2B=2$, sehingga $B=1$ dan $A=1$. Jadi $\boxed{a_n=1+3^n}$. Dari rumus $a_2=1+9=10$; dari relasi $a_2=4(4)-3(2)=10$. Kedua cara cocok.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Akar yang sama muncul dua kali]
+Barisan memenuhi $a_n=6a_{n-1}-9a_{n-2}$ untuk $n\geq2$, dengan $a_0=2$ dan $a_1=9$. Tentukan rumusnya. Jelaskan mengapa bentuk $C3^n$ saja tidak dapat memenuhi kedua nilai awal.
+\end{latihan}
+\begin{jawab}
+Persamaan karakteristiknya $r^2-6r+9=(r-3)^2=0$. Akar 3 muncul dua kali. Jika kita hanya memakai $a_n=C3^n$, nilai $a_0=2$ memaksa $C=2$, tetapi nilai $a_1$ lalu menjadi 6, bukan 9. Jadi kita membutuhkan bentuk kedua.
+
+Tulis $a_n=3^nb_n$. Substitusi ke relasi dan pembagian dengan $3^n$ menghasilkan
+\[
+ b_n=2b_{n-1}-b_{n-2}
+ \quad\Longleftrightarrow\quad b_n-b_{n-1}=b_{n-1}-b_{n-2}.
+\]
+Selisih berurutan pada $b_n$ tetap, sehingga $b_n=A+Bn$. Dengan demikian $a_n=(A+Bn)3^n$. Dari $a_0=2$ diperoleh $A=2$; dari $a_1=9$ diperoleh $3(2+B)=9$, jadi $B=1$. Hasilnya $\boxed{a_n=(n+2)3^n}$. Pemeriksaan: rumus menghasilkan $a_2=4(9)=36$, sama dengan $6(9)-9(2)=36$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tambahan satu pada setiap tahap]
+Suatu proses dimulai dengan satu berkas pada tahap 0. Pada setiap tahap, setiap berkas lama menghasilkan dua berkas baru, lalu satu berkas pengantar ditambahkan. Jika $a_n$ banyak berkas pada tahap $n$, tentukan $a_n$ dan jelaskan mengapa dugaan $a_n=2^n$ keliru.
+\end{latihan}
+\begin{jawab}
+Pada tahap 0 ada $a_0=1$ berkas. Dari $a_{n-1}$ berkas pada tahap sebelumnya diperoleh $2a_{n-1}$ berkas baru, kemudian satu berkas pengantar. Jadi $a_n=2a_{n-1}+1$ untuk $n\geq1$.
+
+Nilai awalnya $a_0=1$, $a_1=3$, $a_2=7$. Dugaan $2^n$ sudah salah pada $n=1$ karena menghasilkan 2, bukan 3; dugaan tersebut melupakan berkas pengantar. Agar tambahan 1 terserap, definisikan $b_n=a_n+1$. Maka
+\[
+ b_n=(2a_{n-1}+1)+1=2(a_{n-1}+1)=2b_{n-1},\qquad b_0=2.
+\]
+Karena setiap $b_n$ dua kali nilai sebelumnya, $b_n=2\cdot2^n$. Jadi $\boxed{a_n=2^{n+1}-1}$. Untuk $n=2$ diperoleh $2^3-1=7$, sesuai perhitungan bertahap.
+\end{jawab}
+
+\section{Prinsip Inklusi--Eksklusi}
+
+\begin{latihan}[Latihan \thenomorlatihan: Tiga kelas pilihan]
+Dari 50 mahasiswa, 25 mengambil kelas pemrograman ($P$), 23 mengambil statistika ($S$), dan 20 mengambil visualisasi ($V$). Banyak mahasiswa yang mengambil dua kelas tertentu adalah $\card{P\cap S}=10$, $\card{P\cap V}=8$, dan $\card{S\cap V}=7$. Sebanyak 3 mahasiswa mengambil ketiganya. Data dua kelas tersebut \emph{termasuk} mahasiswa yang mengambil ketiganya.
+
+Tentukan banyak mahasiswa yang mengambil sedikitnya satu kelas, tepat dua kelas, tepat satu kelas, dan tidak mengambil kelas pilihan mana pun.
+\end{latihan}
+\begin{jawab}
+Untuk ``sedikitnya satu'', hitung ukuran $P\cup S\cup V$. Penjumlahan $25+23+20$ menghitung anggota setiap irisan dua kali. Kurangkan ketiga irisan, lalu tambahkan kembali anggota irisan tiga yang menjadi kurang terhitung:
+\[
+ \card{P\cup S\cup V}=25+23+20-10-8-7+3=46.
+\]
+Pada kelompok ``tepat dua'', mahasiswa yang mengambil tiga kelas harus dikeluarkan dari setiap irisan berpasangan. Tiga bagiannya saling lepas, sehingga jumlahnya
+\[
+ (10-3)+(8-3)+(7-3)=7+5+4=16.
+\]
+Kelompok ``sedikitnya satu'' terbagi menjadi tepat satu, tepat dua, dan tepat tiga. Maka tepat satu berjumlah $46-16-3=27$. Dari 50 mahasiswa, yang tidak mengambil kelas mana pun berjumlah $50-46=4$. Jadi jawabannya berturut-turut $\boxed{46,16,27,4}$. Pemeriksaan: $27+16+3+4=50$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Menyaring nomor berkas]
+Berkas diberi nomor 1 sampai 120. Sebuah sistem menolak nomor yang habis dibagi 4, 6, atau 9. Berapa nomor yang diterima? Jelaskan mengapa nomor 36 harus diperhatikan saat menghitung irisan.
+\end{latihan}
+\begin{jawab}
+Misalkan $A_d$ himpunan nomor kelipatan $d$. Nomor yang ditolak berada dalam $A_4\cup A_6\cup A_9$. Banyak anggota masing-masing adalah
+\[
+ \card{A_4}=\lfloor120/4\rfloor=30,\quad
+ \card{A_6}=20,\quad \card{A_9}=13.
+\]
+Nomor dalam irisan dua himpunan harus habis dibagi KPK kedua pembaginya. Jadi
+\[
+\begin{array}{c|ccc}
+\text{irisan}&A_4\cap A_6&A_4\cap A_9&A_6\cap A_9\\\hline
+\text{KPK}&12&36&18\\
+\text{banyak nomor}&10&3&6
+\end{array}
+\]
+Nomor yang habis dibagi ketiganya adalah kelipatan $\operatorname{KPK}(4,6,9)=36$, sebanyak 3. Khususnya, 36 berada pada ketiga himpunan; dalam penjumlahan awal terhitung tiga kali, lalu dalam pengurangan irisan terhapus tiga kali. Karena seharusnya terhitung sekali, irisan tiga ditambahkan kembali:
+\[
+ \card{A_4\cup A_6\cup A_9}=30+20+13-10-3-6+3=47.
+\]
+Nomor yang diterima berada di luar gabungan, sehingga jumlahnya $\boxed{120-47=73}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Membagi kapasitas]
+Sepuluh unit kapasitas dibagi ke tiga layanan $x,y,z$. Setiap layanan boleh mendapat nol unit, tetapi berlaku $x\leq3$, $y\leq4$, dan $z\leq7$. Berapa banyak tripel bilangan bulat tak negatif $(x,y,z)$ yang memenuhi $x+y+z=10$ dan seluruh batas tersebut?
+\end{latihan}
+\begin{jawab}
+Hitung dahulu seluruh solusi tanpa batas atas. Bayangkan sepuluh unit sebagai sepuluh tanda dan tempatkan dua pemisah untuk membaginya menjadi bagian $x,y,z$. Dua pemisah dipilih dari 12 posisi, sehingga ada $\binom{12}{2}=66$ solusi.
+
+Sekarang nyatakan pelanggaran batas sebagai syarat minimum. Jika $x\geq4$, tulis $x'=x-4\geq0$; persamaan menjadi $x'+y+z=6$ dan mempunyai $\binom82=28$ solusi. Dengan cara sama, pelanggaran $y\geq5$ menghasilkan $\binom72=21$ solusi, sedangkan pelanggaran $z\geq8$ menghasilkan $\binom42=6$ solusi.
+
+Solusi dengan $x\geq4$ dan $y\geq5$ terhapus dua kali. Setelah mengambil 4 unit untuk $x$ dan 5 untuk $y$, masih tersisa satu unit untuk dibagi ke tiga variabel; banyaknya $\binom32=3$. Dua irisan lain mustahil karena batas bawah $x+z\geq12$ atau $y+z\geq13$ sudah melebihi 10. Maka banyak pembagian yang sah adalah
+\[
+ \boxed{66-28-21-6+3=14}.
+\]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Membagi tugas tim]
+Lima tugas berbeda akan diberikan kepada tiga anggota tim $A,B,C$. Setiap tugas dikerjakan tepat satu orang. Tugas pertama wajib diberikan kepada $A$, dan setiap anggota tim harus memperoleh sedikitnya satu tugas. Berapa banyak penugasan yang mungkin?
+\end{latihan}
+\begin{jawab}
+Karena tugas pertama sudah untuk $A$, syarat bahwa $A$ memperoleh tugas otomatis terpenuhi. Empat tugas lainnya masing-masing mempunyai tiga pilihan pekerja, sehingga ada $3^4=81$ penugasan sebelum memeriksa $B$ dan $C$.
+
+Penugasan tanpa tugas untuk $B$ berjumlah $2^4=16$ karena empat tugas lain hanya boleh diberikan kepada $A$ atau $C$. Penugasan tanpa tugas untuk $C$ juga 16. Satu penugasan, yaitu keempat tugas lain seluruhnya untuk $A$, masuk ke kedua kelompok terlarang dan telah dikurangkan dua kali. Tambahkan penugasan tersebut sekali:
+\[
+ \boxed{3^4-2\cdot2^4+1=81-32+1=50}.
+\]
+Syarat tambahan pada tugas pertama membuat masalah berbeda dari menghitung semua fungsi surjektif tanpa batasan.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Larangan yang tidak seragam]
+Empat pekerjaan berbeda $J_1,J_2,J_3,J_4$ dibagikan kepada empat petugas berbeda $P_1,P_2,P_3,P_4$, satu pekerjaan per petugas. Karena konflik kepentingan, $J_1$ tidak boleh diberikan kepada $P_1$, $J_2$ tidak boleh kepada $P_2$, dan $J_3$ tidak boleh kepada $P_3$. Tidak ada larangan untuk $J_4$. Berapa banyak pembagian yang sah?
+\end{latihan}
+\begin{jawab}
+Tanpa larangan ada $4!=24$ penugasan bijektif. Misalkan $E_i$ adalah peristiwa bahwa $J_i$ justru diberikan kepada $P_i$, untuk $i=1,2,3$. Penugasan yang sah berada di luar $E_1\cup E_2\cup E_3$.
+
+Jika satu pelanggaran tertentu terjadi, satu pasangan pekerjaan--petugas sudah ditetapkan dan tiga pekerjaan lain dapat diatur dalam $3!=6$ cara. Ada tiga pilihan pelanggaran tunggal. Jika dua pelanggaran tertentu terjadi, sisa dua pekerjaan dapat diatur dalam $2!=2$ cara; ada $\binom32=3$ pasangan pelanggaran. Jika ketiganya terjadi, pekerjaan terakhir juga terpaksa menuju petugas terakhir, sehingga ada satu penugasan. Inklusi--eksklusi menghasilkan
+\[
+ \boxed{4!-\binom31 3!+\binom32 2!-1=24-18+6-1=11}.
+\]
+Tidak ada syarat yang melarang $J_4$ menuju $P_4$; melarangnya juga akan menghitung masalah yang berbeda.
+\end{jawab}
+
+\section{Relasi dan Representasinya}
+
+\begin{latihan}[Latihan \thenomorlatihan: Memeriksa suatu relasi]
+Pada $A=\{u,v,w\}$, relasi $R$ memuat pasangan
+\[
+ R=\{(u,u),(u,v),(v,v),(v,w),(w,w)\}.
+\]
+Buat matriks $R$ dengan urutan baris dan kolom $u,v,w$. Tentukan apakah $R$ refleksif, simetris, antisimetris, dan transitif. Untuk sifat yang gagal, tunjukkan pasangan yang menjadi saksinya.
+\end{latihan}
+\begin{jawab}
+Baris $u$ menunjukkan tujuan $u,v$; baris $v$ menunjukkan tujuan $v,w$; baris $w$ hanya menunjukkan tujuan $w$. Dengan 1 untuk pasangan yang ada dan 0 untuk pasangan yang tidak ada,
+\[
+ M_R=\begin{bmatrix}1&1&0\\0&1&1\\0&0&1\end{bmatrix}.
+\]
+Refleksif berarti semua pasangan $(a,a)$ ada. Ketiga entri diagonal bernilai 1, sehingga sifat tersebut berlaku. Simetris berarti setiap $(a,b)$ mempunyai pasangan balik $(b,a)$; $(u,v)$ ada tetapi $(v,u)$ tidak ada, sehingga simetri gagal.
+
+Antisimetris hanya melarang pasangan dua arah antara \emph{anggota yang berbeda}. Di sini tidak ada pasangan dua arah semacam itu, sehingga $R$ antisimetris. Transitif berarti dua langkah $aRb$ dan $bRc$ harus disertai langkah langsung $aRc$. Pasangan $(u,v)$ dan $(v,w)$ ada, tetapi $(u,w)$ tidak ada; maka $R$ tidak transitif. Jadi jawabannya berturut-turut $\boxed{\text{ya, tidak, ya, tidak}}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Menyambung dua hubungan]
+Tiga mahasiswa $1,2,3$ mempelajari modul $M,N$. Relasi $R$ dari mahasiswa ke modul diberikan oleh
+\[
+ R=\{(1,M),(1,N),(2,N),(3,M)\}.
+\]
+Modul $M$ memuat keterampilan $X$, sedangkan modul $N$ memuat $X$ dan $Y$. Jadi relasi $S$ dari modul ke keterampilan adalah $S=\{(M,X),(N,X),(N,Y)\}$. Tentukan $R^{-1}$ dan $S\circ R$. Apakah mahasiswa 3 terhubung dengan keterampilan $Y$ melalui kedua relasi tersebut?
+\end{latihan}
+\begin{jawab}
+Untuk membentuk invers, balik urutan setiap pasangan pada $R$. Hasilnya relasi dari modul ke mahasiswa:
+\[
+ R^{-1}=\{(M,1),(N,1),(N,2),(M,3)\}.
+\]
+Dalam $S\circ R$, jalankan $R$ dahulu untuk memilih modul, kemudian $S$ untuk membaca keterampilannya. Mahasiswa 1 mempelajari $M$ dan $N$, sehingga mencapai $X,Y$. Mahasiswa 2 mempelajari $N$, sehingga mencapai $X,Y$. Mahasiswa 3 hanya mempelajari $M$, sehingga hanya mencapai $X$. Maka
+\[
+ S\circ R=\{(1,X),(1,Y),(2,X),(2,Y),(3,X)\}.
+\]
+Pasangan $(3,Y)$ tidak ada: satu-satunya perantara dari 3 adalah $M$, sementara $(M,Y)\notin S$. Komposisi menyatakan adanya \emph{sedikitnya satu} perantara yang menghubungkan dua ujung.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Hubungan dekat belum tentu transitif]
+Pada $A=\{1,2,3,4\}$, definisikan $aRb$ jika $|a-b|\leq1$. Tentukan matriks $R$ dengan urutan $1,2,3,4$. Periksa sifat refleksif, simetris, antisimetris, dan transitif. Jelaskan mengapa ``jarak paling jauh satu'' dapat gagal pada transitivitas.
+\end{latihan}
+\begin{jawab}
+Anggota 1 berelasi dengan 1 dan 2; anggota 2 dengan 1, 2, dan 3; anggota 3 dengan 2, 3, dan 4; anggota 4 dengan 3 dan 4. Jadi
+\[
+ M_R=\begin{bmatrix}
+ 1&1&0&0\\1&1&1&0\\0&1&1&1\\0&0&1&1
+ \end{bmatrix}.
+\]
+Untuk setiap $a$, $|a-a|=0\leq1$, sehingga $R$ refleksif. Karena $|a-b|=|b-a|$, relasi simetris. Namun $(1,2)$ dan $(2,1)$ ada dengan $1\ne2$, sehingga relasi tidak antisimetris.
+
+Untuk transitivitas, pilih $1R2$ dan $2R3$. Keduanya benar karena setiap selisih mutlak bernilai 1. Akan tetapi, $1R3$ salah sebab $|1-3|=2>1$. Dua hubungan dekat yang disambung dapat mencapai jarak dua; karena itu $R$ tidak transitif.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Membaca dua langkah]
+Pada $A=\{a,b,c\}$ diberikan $R=\{(a,b),(b,c),(c,a),(c,c)\}$. Nyatakan $R$ sebagai matriks dengan urutan $a,b,c$, lalu tentukan $R^2=R\circ R$ dengan menelusuri semua jalan yang panjangnya tepat dua. Apakah $(a,a)$ termasuk $R^2$?
+\end{latihan}
+\begin{jawab}
+Baris matriks menunjukkan titik awal dan kolom menunjukkan titik tujuan. Dengan aturan tersebut,
+\[
+ M_R=\begin{bmatrix}0&1&0\\0&0&1\\1&0&1\end{bmatrix}.
+\]
+Untuk $R^2$, mulai dari suatu titik, ikuti satu pasangan $R$, lalu ikuti satu pasangan $R$ lagi. Seluruh kemungkinan adalah
+\[
+\begin{array}{c|l|l}
+\text{awal}&\text{jalan dua langkah}&\text{pasangan hasil}\\\hline
+a&a\to b\to c&(a,c)\\
+b&b\to c\to a,\ b\to c\to c&(b,a),(b,c)\\
+c&c\to a\to b,\ c\to c\to a,\ c\to c\to c&(c,b),(c,a),(c,c)
+\end{array}
+\]
+Jadi $R^2=\{(a,c),(b,a),(b,c),(c,b),(c,a),(c,c)\}$. Pasangan $(a,a)$ tidak termasuk: dari $a$ langkah pertama wajib ke $b$ dan langkah kedua wajib ke $c$, bukan kembali ke $a$. Pasangan $(c,c)$ termasuk karena gelang $(c,c)$ dapat dipakai dua kali.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Relasi atau fungsi?]
+Suatu sistem mencatat pilihan pembimbing: $R=\{(p,A),(q,A),(q,B)\}$, dari mahasiswa $X=\{p,q,r\}$ ke pembimbing $Y=\{A,B\}$. Apakah $R$ fungsi dari $X$ ke $Y$? Jika belum, ubah pasangan sesedikit mungkin agar menjadi fungsi. Tulis matriks relasi hasilnya dengan urutan baris $p,q,r$ dan kolom $A,B$.
+\end{latihan}
+\begin{jawab}
+Fungsi harus memasangkan \emph{setiap} anggota $X$ dengan \emph{tepat satu} anggota $Y$. Mahasiswa $p$ mempunyai satu tujuan, tetapi $q$ mempunyai dua dan $r$ belum mempunyai tujuan. Karena itu, $R$ belum menjadi fungsi.
+
+Satu pasangan yang berawal di $q$ harus dihapus, dan satu pasangan yang berawal di $r$ harus ditambahkan. Sebagai contoh, hapus $(q,B)$ dan tambahkan $(r,B)$. Diperoleh
+\[
+ F=\{(p,A),(q,A),(r,B)\},\qquad
+ M_F=\begin{bmatrix}1&0\\1&0\\0&1\end{bmatrix}.
+\]
+Setiap baris matriks $M_F$ sekarang mengandung tepat satu angka 1. Dua perubahan memang minimal: penghapusan saja tidak memperbaiki $r$, sedangkan penambahan saja tidak memperbaiki $q$. Fungsi tidak menuntut setiap pembimbing memperoleh jumlah mahasiswa yang sama.
+\end{jawab}
+
+\section{Teori Graf}
+
+\begin{latihan}[Latihan \thenomorlatihan: Memilih model yang menyimpan semua informasi]
+Log panggilan mencatat dua panggilan dari $U$ ke $V$, satu dari $V$ ke $U$, satu dari $W$ ke $V$, dan satu panggilan dari $V$ ke nomor sendiri. Jenis graf apa yang dapat menyimpan arah dan banyaknya setiap panggilan? Nyatakan busurnya dengan label bila perlu, lalu tentukan derajat masuk dan keluar setiap titik.
+\end{latihan}
+\begin{jawab}
+Panggilan $U\to V$ terjadi dua kali, sehingga dua busur dengan ujung sama harus tetap dibedakan. Arah panggilan juga penting, dan panggilan $V\to V$ membentuk gelang. Gunakan multigraf berarah dengan
+\[
+ V(G)=\{U,V,W\},\qquad
+ E(G)=\{(U,V)_1,(U,V)_2,(V,U),(W,V),(V,V)\}.
+\]
+Derajat masuk menghitung busur yang \emph{berakhir} di titik, sedangkan derajat keluar menghitung busur yang \emph{berawal} di titik. Gelang $(V,V)$ menambah satu pada keduanya. Hitung satu per satu:
+\[
+\begin{array}{c|ccc}
+\text{titik}&U&V&W\\\hline
+\deg^-&1&4&0\\
+\deg^+&2&2&1
+\end{array}
+\]
+Sebagai pemeriksaan, jumlah derajat masuk $1+4+0=5$ dan jumlah derajat keluar $2+2+1=5$, sama dengan banyak panggilan. Graf sederhana berarah akan kehilangan informasi bahwa panggilan $U\to V$ terjadi dua kali.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Menemukan bagian jaringan yang rapuh]
+Suatu graf tak berarah mempunyai titik $A,B,C,D,E,F$ dan sisi $AB,BC,CD,DA,CE,EF$. Empat titik pertama membentuk siklus, sedangkan $C-E-F$ adalah cabang. Tentukan derajat setiap titik, seluruh jembatan, dan seluruh titik potong. Untuk setiap jembatan dan titik potong, sebutkan bagian yang terpisah setelah penghapusannya.
+\end{latihan}
+\begin{jawab}
+Gambarkan siklus dan cabang agar hubungan antartitik tampak jelas:
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw,minimum size=7mm}]
+ \node (A) at (0,1.5) {$A$}; \node (B) at (2,1.5) {$B$};
+ \node (C) at (2,0) {$C$}; \node (D) at (0,0) {$D$};
+ \node (E) at (3.7,0) {$E$}; \node (F) at (5.4,0) {$F$};
+ \draw (A)--(B)--(C)--(D)--(A) (C)--(E)--(F);
+\end{tikzpicture}
+\end{center}
+Sisi yang berujung di $A$ adalah $AB,DA$, sehingga $\deg A=2$. Dengan cara yang sama,
+\[
+ (\deg A,\deg B,\deg C,\deg D,\deg E,\deg F)=(2,2,3,2,2,1).
+\]
+Jumlahnya 12, sesuai dua kali enam sisi.
+
+Jembatan adalah sisi yang penghapusannya menambah banyak komponen. Tidak ada sisi pada siklus yang menjadi jembatan: bila satu sisi siklus hilang, masih ada rute lain mengitari siklus. Menghapus $CE$ memisahkan $E,F$ dari $A,B,C,D$; menghapus $EF$ memisahkan $F$. Jadi jembatannya $\boxed{CE,EF}$.
+
+Titik potong adalah titik yang penghapusannya menambah banyak komponen. Tanpa $C$, cabang $E,F$ terpisah dari $A,B,D$. Tanpa $E$, $F$ terpisah dari $A,B,C,D$. Menghapus titik lain tidak memisahkan bagian yang masih ada. Jadi titik potongnya $\boxed{C,E}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Deret derajat belum menentukan graf]
+Pada enam titik, buat graf $G$ berupa satu siklus panjang enam. Buat graf $H$ berupa dua segitiga yang tidak saling terhubung. Tentukan deret derajat keduanya. Apakah $G$ dan $H$ isomorfik? Jelaskan tanpa hanya membandingkan gambar.
+\end{latihan}
+\begin{jawab}
+Kita dapat menamai titik $1,\ldots,6$. Ambil
+\[
+\begin{aligned}
+ E(G)&=\{12,23,34,45,56,61\},\\
+ E(H)&=\{12,23,31,45,56,64\}.
+\end{aligned}
+\]
+Pada $G$, setiap titik mempunyai dua tetangga di siklus. Pada $H$, setiap titik juga mempunyai dua tetangga di segitiganya. Jadi keduanya memiliki deret derajat $\boxed{(2,2,2,2,2,2)}$.
+
+Walaupun deret derajat sama, $G$ terhubung: dari titik mana pun kita dapat menelusuri siklus menuju titik lain. Graf $H$ mempunyai dua komponen, yaitu $\{1,2,3\}$ dan $\{4,5,6\}$; tidak ada sisi di antara keduanya. Penamaan ulang titik tidak dapat mengubah banyak komponen. Karena isomorfisme mempertahankan keterhubungan, $\boxed{G\not\cong H}$. Kesamaan deret derajat hanya pemeriksaan awal, bukan bukti isomorfisme.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Sisi dan titik menuntut penelusuran berbeda]
+Graf $G$ dibentuk dari dua segitiga $a-b-c-a$ dan $c-d-e-c$ yang bertemu hanya di $c$. Tentukan apakah $G$ mempunyai sirkuit Euler dan sirkuit Hamilton. Jika ada sirkuit, tuliskan salah satunya; jika tidak ada, jelaskan hambatannya.
+\end{latihan}
+\begin{jawab}
+Sirkuit Euler memakai setiap \emph{sisi} tepat sekali dan kembali ke titik awal. Graf terhubung; titik $c$ berderajat 4, sedangkan $a,b,d,e$ masing-masing berderajat 2. Karena setiap derajat genap, sirkuit Euler ada. Contohnya
+\[
+ \boxed{a-b-c-d-e-c-a}.
+\]
+Perjalanan itu memakai keenam sisi tepat sekali. Pengulangan $c$ diperbolehkan karena syarat Euler mengenai sisi.
+
+Sirkuit Hamilton harus melewati setiap \emph{titik} tepat sekali, selain mengulang titik awal untuk menutup sirkuit. Titik $c$ merupakan satu-satunya penghubung antara $\{a,b\}$ dan $\{d,e\}$. Untuk melewati kedua bagian dan kembali, perjalanan harus menggunakan $c$ lebih dari sekali di tengah atau pada kedua peralihan. Karena satu titik tidak boleh dikunjungi ulang, $\boxed{\text{tidak ada sirkuit Hamilton}}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Pilihan awal yang murah bisa menyesatkan]
+Suatu jaringan tak berarah mempunyai titik $s,a,b,c,t$. Bobot sisi menyatakan waktu tempuh:
+\[
+\begin{array}{c|rrrrrrr}
+\text{sisi}&sa&sb&ac&at&bc&bt&ct\\\hline
+\text{bobot}&1&4&10&10&1&6&2
+\end{array}
+\]
+Jalankan Dijkstra dari $s$ sampai $t$ ditetapkan. Tunjukkan perubahan jarak sementara, lalu tentukan rute tercepat dan waktunya. Mengapa langsung mengikuti sisi termurah $sa$ belum menentukan jawaban akhir?
+\end{latihan}
+\begin{jawab}
+Tuliskan $d(v)$ untuk waktu rute terbaik dari $s$ ke $v$ yang \emph{sudah ditemukan}; nilai $\infty$ berarti belum ada rute yang ditemukan. Pada setiap tahap, tetapkan titik belum diproses dengan $d$ terkecil, lalu periksa rute melalui titik tersebut menuju tetangganya. Pemeriksaan ini disebut relaksasi.
+
+Mulai dari $d(s)=0$. Setelah $s$ ditetapkan, $d(a)=1$ dan $d(b)=4$. Titik $a$ ditetapkan berikutnya karena bernilai 1. Melalui $a$, ditemukan rute ke $c$ sepanjang $1+10=11$ dan ke $t$ sepanjang $1+10=11$. Berikutnya $b$ ditetapkan dengan nilai 4. Rute melalui $b$ memperbaiki $d(c)$ menjadi $4+1=5$ dan $d(t)$ menjadi $4+6=10$. Setelah $c$ ditetapkan dengan nilai 5, rute melalui $c$ memperbaiki $d(t)$ menjadi $5+2=7$.
+
+Nilai setelah tiap penetapan dirangkum di bawah. Notasi $c\leftarrow b$ berarti bahwa rute terbaik yang saat itu diketahui menuju $c$ datang dari $b$.
+\[
+\begin{array}{c|rrrr|l}
+\text{ditetapkan}&d(a)&d(b)&d(c)&d(t)&\text{pendahulu baru}\\\hline
+s&1&4&\infty&\infty&a\leftarrow s,\ b\leftarrow s\\
+a&1&4&11&11&c\leftarrow a,\ t\leftarrow a\\
+b&1&4&5&10&c\leftarrow b,\ t\leftarrow b\\
+c&1&4&5&7&t\leftarrow c\\
+t&1&4&5&7&\text{selesai}
+\end{array}
+\]
+Pendahulu akhir $t$ adalah $c$, pendahulu $c$ adalah $b$, dan pendahulu $b$ adalah $s$. Membaca kembali dari awal menghasilkan rute $\boxed{s-b-c-t}$ dengan waktu $\boxed{4+1+2=7}$. Sisi $sa$ memang paling murah untuk langkah pertama, tetapi melanjutkan dari $a$ ke $t$ memerlukan tambahan 10. Dijkstra tetap memeriksa calon rute lain sebelum menetapkan jarak ke $t$. Seluruh bobot tidak negatif, sesuai syarat algoritma.
+\end{jawab}
+
+\end{document}

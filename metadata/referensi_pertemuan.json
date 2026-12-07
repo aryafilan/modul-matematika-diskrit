@@ -1,0 +1,115 @@
+{
+  "master_pdf": "refs/Rosen, Kenneth H - Discrete mathematics and its applications-8ed.pdf",
+  "source": "Kenneth H. Rosen, Discrete Mathematics and Its Applications, edisi ke-8",
+  "page_numbering": "Nomor halaman PDF (1-indexed), bukan nomor halaman cetak buku.",
+  "meetings": [
+    {
+      "meeting": 1,
+      "code": "P01",
+      "title": "Induksi Matematika",
+      "output": "P01_Induksi_Matematika.pdf",
+      "ranges": [{"subsection": "Bagian 5.1 - Mathematical Induction", "pages": [354, 376]}]
+    },
+    {
+      "meeting": 2,
+      "code": "P02",
+      "title": "Definisi Rekursif dan Induksi Struktural",
+      "output": "P02_Definisi_Rekursif_dan_Induksi_Struktural.pdf",
+      "ranges": [{"subsection": "Bagian 5.3 - Recursive Definitions and Structural Induction", "pages": [388, 403]}]
+    },
+    {
+      "meeting": 3,
+      "code": "P03",
+      "title": "Dasar-Dasar Pencacahan",
+      "output": "P03_Dasar_Dasar_Pencacahan.pdf",
+      "ranges": [{"subsection": "Bagian 6.1 - The Basics of Counting", "pages": [428, 442]}]
+    },
+    {
+      "meeting": 4,
+      "code": "P04",
+      "title": "Prinsip Rumah Merpati",
+      "output": "P04_Prinsip_Rumah_Merpati.pdf",
+      "ranges": [{"subsection": "Bagian 6.2 - The Pigeonhole Principle", "pages": [443, 450]}]
+    },
+    {
+      "meeting": 5,
+      "code": "P05",
+      "title": "Permutasi dan Kombinasi",
+      "output": "P05_Permutasi_dan_Kombinasi.pdf",
+      "ranges": [{"subsection": "Bagian 6.3 - Permutations and Combinations", "pages": [451, 459]}]
+    },
+    {
+      "meeting": 6,
+      "code": "P06",
+      "title": "Koefisien Binomial dan Identitas",
+      "output": "P06_Koefisien_Binomial_dan_Identitas.pdf",
+      "ranges": [{"subsection": "Bagian 6.4 - Binomial Coefficients and Identities", "pages": [460, 467]}]
+    },
+    {
+      "meeting": 7,
+      "code": "P07",
+      "title": "Permutasi dan Kombinasi yang Diperumum",
+      "output": "P07_Permutasi_dan_Kombinasi_Diperumum.pdf",
+      "ranges": [{"subsection": "Bagian 6.5 - Generalized Permutations and Combinations", "pages": [468, 479]}]
+    },
+    {
+      "meeting": 9,
+      "code": "P09",
+      "title": "Relasi Rekurensi dan Pemodelannya",
+      "output": "P09_Relasi_Rekurensi_dan_Pemodelannya.pdf",
+      "ranges": [{"subsection": "Bagian 8.1 - Applications of Recurrence Relations", "pages": [550, 562]}]
+    },
+    {
+      "meeting": 10,
+      "code": "P10",
+      "title": "Penyelesaian Relasi Rekurensi Linear",
+      "output": "P10_Penyelesaian_Relasi_Rekurensi_Linear.pdf",
+      "ranges": [{"subsection": "Bagian 8.2 - Solving Linear Recurrence Relations", "pages": [563, 575]}]
+    },
+    {
+      "meeting": 11,
+      "code": "P11",
+      "title": "Prinsip Inklusi--Eksklusi",
+      "output": "P11_Prinsip_Inklusi_Eksklusi.pdf",
+      "ranges": [{"subsection": "Bagian 8.5 - Inclusion-Exclusion", "pages": [602, 607]}]
+    },
+    {
+      "meeting": 12,
+      "code": "P12",
+      "title": "Aplikasi Prinsip Inklusi--Eksklusi",
+      "output": "P12_Aplikasi_Prinsip_Inklusi_Eksklusi.pdf",
+      "ranges": [{"subsection": "Bagian 8.6 - Applications of Inclusion-Exclusion", "pages": [608, 614]}]
+    },
+    {
+      "meeting": 13,
+      "code": "P13",
+      "title": "Relasi, Sifat, Representasi, dan Penutupan",
+      "output": "P13_Relasi_Sifat_Representasi_dan_Penutupan.pdf",
+      "ranges": [
+        {"subsection": "Bagian 9.1 - Relations and Their Properties", "pages": [622, 633]},
+        {"subsection": "Bagian 9.3 - Representing Relations", "pages": [644, 650]},
+        {"subsection": "Bagian 9.4 - Closures of Relations", "pages": [651, 660]}
+      ]
+    },
+    {
+      "meeting": 14,
+      "code": "P14",
+      "title": "Relasi Ekuivalensi dan Pengurutan Parsial",
+      "output": "P14_Relasi_Ekuivalensi_dan_Pengurutan_Parsial.pdf",
+      "ranges": [
+        {"subsection": "Bagian 9.5 - Equivalence Relations", "pages": [661, 672]},
+        {"subsection": "Bagian 9.6 - Partial Orderings", "pages": [673, 687]}
+      ]
+    },
+    {
+      "meeting": 15,
+      "code": "P15",
+      "title": "Pengantar Teori Graf",
+      "output": "P15_Pengantar_Teori_Graf.pdf",
+      "ranges": [
+        {"subsection": "Bagian 10.1 - Graphs and Graph Models", "pages": [696, 707]},
+        {"subsection": "Bagian 10.2 - Graph Terminology and Special Types of Graphs", "pages": [708, 725]}
+      ]
+    }
+  ]
+}
