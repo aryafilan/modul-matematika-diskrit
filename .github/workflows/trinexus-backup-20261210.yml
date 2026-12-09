@@ -1,0 +1,241 @@
+name: TriNexus Full Git Backup 20261210
+on:
+  push:
+    branches: [trinexus-backup-20261210]
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Mirror and verify Git bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/git-askpass" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf 'x-access-token' ;;
+            *Password*) printf '%s' "$GH_TOKEN" ;;
+          esac
+          SH
+          chmod 700 "$RUNNER_TEMP/git-askpass"
+          export GIT_ASKPASS="$RUNNER_TEMP/git-askpass" GIT_TERMINAL_PROMPT=0
+          git clone --mirror "https://github.com/$GITHUB_REPOSITORY.git" mirror.git
+          git -C mirror.git update-ref -d refs/heads/trinexus-backup-20261210
+          git -C mirror.git symbolic-ref HEAD "refs/heads/$DEFAULT_BRANCH"
+          git -C mirror.git fsck --full --no-reflogs
+          mkdir -p dist
+          export HEAD_SHA="$(git -C mirror.git rev-parse HEAD)" STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+          export BASE="$(echo "$GITHUB_REPOSITORY" | tr / _)_${STAMP}_${HEAD_SHA:0:12}"
+          git -C mirror.git bundle create "$PWD/dist/$BASE.bundle" --all
+          git -C mirror.git bundle verify "$PWD/dist/$BASE.bundle"
+          git clone --mirror "$PWD/dist/$BASE.bundle" restored.git
+          git -C restored.git fsck --full
+          git -C mirror.git for-each-ref --format='%(refname) %(objectname)' | sort > original.refs
+          git -C restored.git for-each-ref --format='%(refname) %(objectname)' | sort > restored.refs
+          diff -u original.refs restored.refs
+          python3 - <<'PY'
+          import os,json,hashlib,pathlib
+          name=os.environ['BASE']; b=pathlib.Path('dist',name+'.bundle')
+          h=hashlib.sha256()
+          with b.open('rb') as f:
+              for block in iter(lambda:f.read(1048576),b''): h.update(block)
+          m={'source':os.environ['GITHUB_REPOSITORY'],'created_utc':os.environ['STAMP'],
+             'default_branch':os.environ['DEFAULT_BRANCH'],'head_sha':os.environ['HEAD_SHA'],
+             'refs':dict(s.split(' ',1) for s in pathlib.Path('original.refs').read_text().splitlines()),
+             'bundle':b.name,'bytes':b.stat().st_size,'sha256':h.hexdigest(),
+             'bundle_verify':'passed','restore_fsck':'passed','ref_comparison':'passed',
+             'excluded_ref':'refs/heads/trinexus-backup-20261210',
+             'limitations':['LFS and submodule external objects not separately included','GitHub settings, secrets, issues, PR discussions and Actions artifacts excluded','Unpushed or unreachable objects not guaranteed']}
+          pathlib.Path('dist',name+'.manifest.json').write_text(json.dumps(m,indent=2)+'\n')
+          print(json.dumps(m,indent=2))
+          PY
+      - name: Prepare transferable archive parts
+        id: parts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, os, shutil
+          dist=pathlib.Path('dist')
+          bundle=next(dist.glob('*.bundle'))
+          manifest=next(dist.glob('*.manifest.json'))
+          limit=55*1024*1024
+          if bundle.stat().st_size <= limit:
+              count=0
+          else:
+              parts=[]
+              with bundle.open('rb') as f:
+                  for i, data in enumerate(iter(lambda:f.read(limit),b'')):
+                      folder=dist/'parts'/f'part-{i:03}'
+                      folder.mkdir(parents=True)
+                      name=bundle.name+f'.part-{i:03}'
+                      (folder/name).write_bytes(data)
+                      parts.append({'file':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+              count=len(parts)
+              if count>20:
+                  raise SystemExit('Bundle exceeds 20 parts; manual larger transfer required')
+              data={'bundle':bundle.name,'bundle_sha256':json.loads(manifest.read_text())['sha256'],'parts':parts,'restore':'Concatenate part files in order into the original bundle, check SHA256, then git clone --mirror and fsck.'}
+              for i in range(count):
+                  folder=dist/'parts'/f'part-{i:03}'
+                  shutil.copy2(manifest,folder/manifest.name)
+                  (folder/'parts.json').write_text(json.dumps(data,indent=2)+'\n')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print(f'count={count}',file=f)
+          print(f'Archive parts: {count}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.parts.outputs.count == '0'
+        with:
+          name: trinexus-full-git-backup
+          path: |
+            dist/*.bundle
+            dist/*.manifest.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 0
+        with:
+          name: trinexus-full-git-backup-part-000
+          path: dist/parts/part-000/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 1
+        with:
+          name: trinexus-full-git-backup-part-001
+          path: dist/parts/part-001/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 2
+        with:
+          name: trinexus-full-git-backup-part-002
+          path: dist/parts/part-002/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 3
+        with:
+          name: trinexus-full-git-backup-part-003
+          path: dist/parts/part-003/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 4
+        with:
+          name: trinexus-full-git-backup-part-004
+          path: dist/parts/part-004/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 5
+        with:
+          name: trinexus-full-git-backup-part-005
+          path: dist/parts/part-005/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 6
+        with:
+          name: trinexus-full-git-backup-part-006
+          path: dist/parts/part-006/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 7
+        with:
+          name: trinexus-full-git-backup-part-007
+          path: dist/parts/part-007/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 8
+        with:
+          name: trinexus-full-git-backup-part-008
+          path: dist/parts/part-008/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 9
+        with:
+          name: trinexus-full-git-backup-part-009
+          path: dist/parts/part-009/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 10
+        with:
+          name: trinexus-full-git-backup-part-010
+          path: dist/parts/part-010/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 11
+        with:
+          name: trinexus-full-git-backup-part-011
+          path: dist/parts/part-011/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 12
+        with:
+          name: trinexus-full-git-backup-part-012
+          path: dist/parts/part-012/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 13
+        with:
+          name: trinexus-full-git-backup-part-013
+          path: dist/parts/part-013/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 14
+        with:
+          name: trinexus-full-git-backup-part-014
+          path: dist/parts/part-014/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 15
+        with:
+          name: trinexus-full-git-backup-part-015
+          path: dist/parts/part-015/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 16
+        with:
+          name: trinexus-full-git-backup-part-016
+          path: dist/parts/part-016/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 17
+        with:
+          name: trinexus-full-git-backup-part-017
+          path: dist/parts/part-017/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 18
+        with:
+          name: trinexus-full-git-backup-part-018
+          path: dist/parts/part-018/*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: fromJSON(steps.parts.outputs.count) > 19
+        with:
+          name: trinexus-full-git-backup-part-019
+          path: dist/parts/part-019/*
+          if-no-files-found: error
+          retention-days: 7
