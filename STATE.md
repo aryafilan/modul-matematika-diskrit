@@ -224,6 +224,15 @@ Cakupan UAS adalah pertemuan 9–15. Buat kisi-kisi dan soal tanpa jawaban. Soal
 - Pemeriksaan struktur: 24 soal dan 24 pembahasan, empat soal berlabel HOTS, environment dan kurung kurawal seimbang. Audit matematis mencakup enumerasi seluruh kemungkinan penambahan pasangan (minimum 3) dan sisi (minimum 2), pemeriksaan komposisi, serta perbandingan empat lintasan (bobot maksimum sisi baru 3).
 - Source terverifikasi pada [commit 3c58614](https://github.com/aryafilan/modul-matematika-diskrit/commit/3c58614f2cf95da913845a6811166d3c357c3d96). [Build PDF](https://github.com/aryafilan/modul-matematika-diskrit/actions/runs/49024907808) sedang berjalan saat diperiksa. PDF dan visual hasil revisi belum diverifikasi. Next action: periksa hasil build dan tata letak PDF versi 24 soal.
 
+
+### Pembatasan Rekurensi Homogen dan Penambahan HOTS (13 Desember 2026)
+
+- Keputusan pengguna: materi rekurensi untuk UAS hanya mencakup relasi homogen. Latihan tak homogen dan pembahasannya dihapus; dua latihan HOTS baru ditempatkan pada akhir bagian Relasi Rekurensi. Cakupan modul pertemuan reguler tidak diubah.
+- Latihan 5 menguji apakah satu barisan dapat dihasilkan oleh lebih dari satu relasi rekurensi homogen berorde dua, termasuk pembuktian syarat perlu dan cukup. Latihan 6 menguji pemilihan nilai awal agar seluruh suku suatu barisan dengan akar karakteristik berulang tetap positif.
+- Jumlah terkini 25 soal dan 25 pembahasan (6 rekurensi, 5 inklusi–eksklusi, 7 relasi, 7 graf); enam soal berlabel HOTS. Ketiga bagian selain rekurensi tetap identik. Sampul dan pengantar diperbarui.
+- Verifikasi: pembuktian analitis kedua soal, pemeriksaan numerik independen terhadap beberapa koefisien dan nilai awal termasuk kasus batas, pemeriksaan jumlah soal serta keseimbangan environment dan kurung kurawal LaTeX. Source dibaca ulang pada [commit ee00528](https://github.com/aryafilan/modul-matematika-diskrit/commit/ee00528f123f08279dcf0901f522e599f1cf72bb).
+- [Build PDF](https://github.com/aryafilan/modul-matematika-diskrit/actions/runs/49026486184) berstatus pending saat diperiksa. PDF dan tata letak versi 25 soal belum diverifikasi. Next action: periksa hasil build dan visual PDF terbaru.
+
 ### Daftar pertemuan
 
 - [ ] Struktur proyek dan gaya LaTeX ditentukan.
