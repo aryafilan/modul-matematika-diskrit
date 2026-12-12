@@ -1,5 +1,6 @@
 % Latihan orisinal berdasarkan cakupan Pertemuan 9--13 dan 15.
-% Dua puluh empat soal bertahap untuk mahasiswa semester 1.
+% Dua puluh lima soal bertahap untuk mahasiswa semester 1.
+% Relasi rekurensi dibatasi pada bentuk homogen.
 % Relasi ekuivalensi dan pengurutan parsial tidak diujikan.
 \documentclass{../class/moduluin2026}
 \input{konfigurasi-mandiri}
@@ -11,9 +12,9 @@
 
 \begin{document}
 \modulmainmatter
-\begin{coverpekan}{}{Latihan Persiapan UAS}{24 soal dengan pembahasan}{Berlatih memahami konsep dasar dan menerapkannya pada masalah sederhana.}
+\begin{coverpekan}{}{Latihan Persiapan UAS}{25 soal dengan pembahasan}{Berlatih memahami konsep dasar dan menerapkannya pada masalah sederhana.}
   \begin{itemize}
-    \item Relasi rekurensi dan penyelesaiannya
+    \item Relasi rekurensi linier homogen dan penyelesaiannya
     \item Prinsip inklusi--eksklusi
     \item Sifat, operasi, dan representasi relasi
     \item Teori graf dan lintasan terpendek
@@ -21,7 +22,7 @@
 \end{coverpekan}
 
 \section{Relasi Rekurensi}
-Lima soal berikut dimulai dari menghitung suku barisan, membentuk relasi rekurensi sederhana, hingga menentukan rumus suku ke-$n$.
+Enam soal berikut dimulai dari menghitung suku barisan dan membentuk model sederhana, lalu berlanjut ke penyelesaian relasi rekurensi linier homogen serta analisis sifat solusinya.
 
 \begin{latihan}[Latihan \thenomorlatihan: Menghitung suku barisan]
 Diketahui $a_0=2$, $a_1=3$, dan $a_n=a_{n-1}+a_{n-2}$ untuk $n\geq 2$. Hitung $a_2$, $a_3$, $a_4$, dan $a_5$.
@@ -112,21 +113,90 @@ Dari persamaan kedua diperoleh $A+B=2$. Karena $A=1$, diperoleh $B=1$. Jadi,
 \]
 \end{jawab}
 
-\begin{latihan}[Latihan \thenomorlatihan: Relasi tak homogen]
-Diketahui $a_0=1$ dan $a_n=2a_{n-1}+1$ untuk $n\geq1$. Tentukan rumus $a_n$ dengan mencari solusi homogen dan solusi khusus berbentuk konstanta.
+\begin{latihan}[Latihan \thenomorlatihan: Satu barisan, banyak relasi (HOTS)]
+Diketahui barisan $1,2,4,8,\ldots$ dengan rumus $a_n=2^n$ untuk $n\geq0$. Seorang mahasiswa menduga bahwa hanya ada satu relasi rekurensi berbentuk
+\[
+ a_n=pa_{n-1}+qa_{n-2},\qquad n\geq2,
+\]
+dengan $p,q$ konstanta real dan $q\ne0$, yang menghasilkan barisan tersebut.
+
+Benarkah dugaan tersebut? Tentukan semua pasangan $(p,q)$ yang menghasilkan barisan tersebut dengan nilai awal $a_0=1$ dan $a_1=2$.
 \end{latihan}
 \begin{jawab}
-Relasi homogen yang bersesuaian adalah $a_n=2a_{n-1}$. Solusinya berbentuk $C2^n$.
+Mulai dari tiga suku pertama, yaitu $a_0=1$, $a_1=2$, dan $a_2=4$. Substitusi $n=2$ menghasilkan
+\[
+ 4=2p+q\quad\Longrightarrow\quad q=4-2p.
+\]
+Syarat ini diperlukan. Namun, apakah syarat tersebut juga cukup untuk menghasilkan seluruh barisan?
 
-Karena suku tambahan pada relasi semula adalah konstanta $1$, coba solusi khusus yang juga konstan, yaitu $a_n=K$. Substitusi menghasilkan
+Untuk setiap $n\geq2$, substitusi $q=4-2p$ ke ruas kanan relasi menghasilkan
 \[
- K=2K+1\quad\Longrightarrow\quad K=-1.
+\begin{aligned}
+ p\,2^{n-1}+(4-2p)2^{n-2}
+ &=(2p+4-2p)2^{n-2}\\
+ &=4\cdot2^{n-2}=2^n.
+\end{aligned}
 \]
-Gabungkan kedua bagian untuk memperoleh $a_n=C2^n-1$. Dari $a_0=1$ diperoleh $C-1=1$, sehingga $C=2$. Jadi,
+Jadi, syarat tersebut berlaku untuk setiap $n\geq2$, bukan hanya untuk beberapa suku awal. Karena nilai awalnya sama dan setiap suku berikutnya ditentukan oleh dua suku sebelumnya, relasi tersebut menghasilkan barisan yang diminta.
+
+Syarat $q\ne0$ berarti $4-2p\ne0$, sehingga $p\ne2$. Seluruh pasangan yang memenuhi adalah
 \[
- \boxed{a_n=2^{n+1}-1}.
+ \boxed{(p,q)=(p,4-2p),\qquad p\in\mathbb{R}\setminus\{2\}.}
 \]
-Pemeriksaan: dari relasi $a_1=2(1)+1=3$, sama dengan $2^2-1=3$.
+Sebagai contoh, pasangan $(1,2)$ dan $(3,-2)$ menghasilkan dua relasi berbeda:
+\[
+ a_n=a_{n-1}+2a_{n-2},\qquad
+ a_n=3a_{n-1}-2a_{n-2}.
+\]
+Keduanya menghasilkan barisan yang sama. Jadi, dugaan mahasiswa tersebut salah.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Menjaga semua suku tetap positif (HOTS)]
+Diketahui relasi rekurensi
+\[
+ a_n=4a_{n-1}-4a_{n-2},\qquad n\geq2,
+\]
+dengan $a_0=2$ dan $a_1=k$, di mana $k$ bilangan bulat. Tentukan semua nilai $k$ agar $a_n>0$ untuk setiap $n\geq0$.
+\end{latihan}
+\begin{jawab}
+Kita tidak mungkin memeriksa satu per satu seluruh suku karena banyaknya suku tidak terbatas. Oleh karena itu, cari rumus $a_n$ terlebih dahulu.
+
+Persamaan karakteristiknya adalah
+\[
+ r^2-4r+4=(r-2)^2=0.
+\]
+Karena akar 2 muncul dua kali, bentuk umum solusinya adalah
+\[
+ a_n=(A+Bn)2^n.
+\]
+Dari $a_0=2$, diperoleh $A=2$. Dari $a_1=k$, diperoleh
+\[
+ k=2(2+B)\quad\Longrightarrow\quad B=\frac{k-4}{2}.
+\]
+Maka
+\[
+ a_n=\left(2+\frac{k-4}{2}n\right)2^n.
+\]
+Karena $2^n$ selalu positif, tanda $a_n$ hanya ditentukan oleh $2+\frac{k-4}{2}n$.
+
+Jika $k\geq4$, maka $\frac{k-4}{2}\geq0$. Untuk setiap $n\geq0$,
+\[
+ 2+\frac{k-4}{2}n\geq2>0.
+\]
+Jadi, seluruh suku positif.
+
+Sebaliknya, jika $k<4$, karena $k$ bilangan bulat, berlaku $k\leq3$. Cukup periksa suku dengan indeks 4:
+\[
+ a_4=\left(2+2(k-4)\right)2^4
+     =32(k-3)\leq0.
+\]
+Artinya, sedikitnya satu suku tidak positif. Nilai $k$ tersebut tidak memenuhi syarat.
+
+Jadi, semua suku positif tepat ketika
+\[
+ \boxed{k\geq4,\qquad k\in\mathbb{Z}.}
+\]
+Perhatikan bahwa nilai awal yang positif saja belum menjamin seluruh suku tetap positif.
 \end{jawab}
 
 \section{Prinsip Inklusi--Eksklusi}
