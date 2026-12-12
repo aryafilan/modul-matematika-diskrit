@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1797109491.43629 "build/Latihan UAS Matematika Diskrit 2026.xdv" "build/Latihan UAS Matematika Diskrit 2026.pdf" "build/Latihan UAS Matematika Diskrit 2026" 1797109492.01226 0
-  "build/Latihan UAS Matematika Diskrit 2026.xdv" 1797109491 605448 50fe6e4478262e6ca084b2f5a46a3f26 "xelatex"
+["xdvipdfmx"] 1797109853.70812 "build/Latihan UAS Matematika Diskrit 2026.xdv" "build/Latihan UAS Matematika Diskrit 2026.pdf" "build/Latihan UAS Matematika Diskrit 2026" 1797109854.34454 0
+  "build/Latihan UAS Matematika Diskrit 2026.xdv" 1797109853 651572 c045cde97642d3977ce152e8504004c4 "xelatex"
   (generated)
   "build/Latihan UAS Matematika Diskrit 2026.pdf"
   (rewritten before read)
-["xelatex"] 1797109485.30242 "d:/GitHub/modul/modul-matematika-diskrit/chapters/Latihan UAS Matematika Diskrit 2026.tex" "build/Latihan UAS Matematika Diskrit 2026.xdv" "Latihan UAS Matematika Diskrit 2026" 1797109492.00375 0
+["xelatex"] 1797109848.01349 "d:/GitHub/modul/modul-matematika-diskrit/chapters/Latihan UAS Matematika Diskrit 2026.tex" "build/Latihan UAS Matematika Diskrit 2026.xdv" "Latihan UAS Matematika Diskrit 2026" 1797109854.33421 0
   "../assets/branding/logouin.png" 1769904979 71462 85a68c5afe47cb06e7673a1c8cddc571 ""
   "../assets/cover/cover-diago.pdf" 1782877631 201858 e6df54d4403d8942eaeb65f38bf66c84 ""
   "../class/moduluin2026.cls" 1792866067 20144 dd667074f276437bdbfee126e6751a60 ""
@@ -190,10 +190,10 @@
   "C:/Users/Premio/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Premio/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/Premio/AppData/Local/Programs/MiKTeX/tex/latex/xurl/xurl.sty" 1641733940 4675 e4b8c405820368c2dfb03526e16d725a ""
-  "Latihan UAS Matematika Diskrit 2026.tex" 1797109484 22958 2801341e9102df86e46bd894f9babed6 ""
-  "build/Latihan UAS Matematika Diskrit 2026.aux" 1797109491 2066 88bf76bc96fc82c8cc24368a8df454a9 "xelatex"
-  "build/Latihan UAS Matematika Diskrit 2026.out" 1797109491 578 c24390bbdbaa1efed625658f8ed625c4 "xelatex"
-  "d:/GitHub/modul/modul-matematika-diskrit/chapters/Latihan UAS Matematika Diskrit 2026.tex" 1797109484 22958 2801341e9102df86e46bd894f9babed6 ""
+  "Latihan UAS Matematika Diskrit 2026.tex" 1797109795 25362 e82cc96ca9c5f457d2affe212c21bd26 ""
+  "build/Latihan UAS Matematika Diskrit 2026.aux" 1797109853 2248 08a43d46a994cbed7cbe587ec31310a6 "xelatex"
+  "build/Latihan UAS Matematika Diskrit 2026.out" 1797109853 578 c24390bbdbaa1efed625658f8ed625c4 "xelatex"
+  "d:/GitHub/modul/modul-matematika-diskrit/chapters/Latihan UAS Matematika Diskrit 2026.tex" 1797109795 25362 e82cc96ca9c5f457d2affe212c21bd26 ""
   "konfigurasi-mandiri.tex" 1788180705 276 6c01edcac106995890164d5086efc97e ""
   (generated)
   "build/Latihan UAS Matematika Diskrit 2026.aux"
