@@ -209,6 +209,14 @@ Cakupan UAS adalah pertemuan 9–15. Buat kisi-kisi dan soal tanpa jawaban. Soal
 - Koreksi notasi sumber hlm. 377: perbandingan leksikografis ditulis sebagai urutan ketat; pernyataan adanya elemen terkecil dibatasi pada himpunan tak kosong. Substansi argumen sumber dipertahankan.
 - Pemeriksaan sumber, matematika, alur bahasa, struktur environment, kurung kurawal, dan label/referensi dilakukan. Tidak dikompilasi atas instruksi pengguna; tata letak PDF belum diverifikasi. Gambar hasil pembacaan sumber disimpan di `build/astra2-source/`.
 
+
+### Revisi Latihan UAS (12 Desember 2026)
+
+- Seluruh 20 latihan dan pembahasan pada `chapters/Latihan UAS Matematika Diskrit 2026.tex` diganti dengan versi yang lebih mudah untuk mahasiswa semester pertama. Empat kelompok tetap masing-masing berisi lima soal: relasi rekurensi, inklusi--eksklusi, relasi dan representasinya, serta teori graf. Pertemuan 14 (relasi ekuivalensi dan pengurutan parsial) tetap tidak diujikan dalam paket latihan.
+- Soal menggunakan kasus kecil, pertanyaan langsung, hitungan sederhana, diagram graf, dan pembahasan bertahap. Penyelesaian rekurensi linier, aplikasi inklusi--eksklusi, sifat dan komposisi relasi, serta Dijkstra tetap tercakup. Tidak ada perubahan class atau peta perkuliahan.
+- Pemeriksaan naskah: 20 environment latihan dan 20 pembahasan, lima per bagian, nesting environment seimbang; perhitungan, pasangan relasi, derajat, lintasan, dan tabel Dijkstra diperiksa secara matematis. Commit sumber: [f257d1e](https://github.com/aryafilan/modul-matematika-diskrit/commit/f257d1ea8af6462650fb30c8b73729f76ffa30df).
+- [Build GitHub Actions](https://github.com/aryafilan/modul-matematika-diskrit/actions/runs/48990626028) terpantau sedang berjalan saat pemeriksaan. PDF terbaru, log akhir, dan visual belum diverifikasi; jangan menganggap PDF lama sudah sesuai revisi. Next action: periksa hasil build dan PDF baru, kemudian gunakan paket sebagai dasar penyusunan soal UAS jika disetujui pengguna.
+
 ### Daftar pertemuan
 
 - [ ] Struktur proyek dan gaya LaTeX ditentukan.
