@@ -1,5 +1,5 @@
 % Latihan orisinal berdasarkan cakupan Pertemuan 9--13 dan 15.
-% Dua puluh soal bertahap untuk mahasiswa semester 1.
+% Dua puluh empat soal bertahap untuk mahasiswa semester 1.
 % Relasi ekuivalensi dan pengurutan parsial tidak diujikan.
 \documentclass{../class/moduluin2026}
 \input{konfigurasi-mandiri}
@@ -11,7 +11,7 @@
 
 \begin{document}
 \modulmainmatter
-\begin{coverpekan}{}{Latihan Persiapan UAS}{20 soal dengan pembahasan}{Berlatih memahami konsep dasar dan menerapkannya pada masalah sederhana.}
+\begin{coverpekan}{}{Latihan Persiapan UAS}{24 soal dengan pembahasan}{Berlatih memahami konsep dasar dan menerapkannya pada masalah sederhana.}
   \begin{itemize}
     \item Relasi rekurensi dan penyelesaiannya
     \item Prinsip inklusi--eksklusi
@@ -309,6 +309,53 @@ Dari 1 kita dapat mencapai $p$ dan $q$ melalui $a$. Dari 2 kita hanya dapat menc
 \]
 \end{jawab}
 
+\begin{latihan}[Latihan \thenomorlatihan: Memperbaiki relasi (HOTS)]
+Pada $A=\{1,2,3,4\}$ diberikan relasi
+\[
+ R=\{(1,2),(2,3),(3,4)\}.
+\]
+Tambahkan sesedikit mungkin pasangan berurutan agar relasi menjadi transitif. Pasangan yang sudah ada tidak boleh dihapus. Jelaskan mengapa jumlah pasangan yang ditambahkan tidak dapat dikurangi.
+\end{latihan}
+\begin{jawab}
+Relasi transitif harus memuat $(a,c)$ setiap kali $(a,b)$ dan $(b,c)$ tersedia.
+\begin{itemize}
+ \item Dari $(1,2)$ dan $(2,3)$, pasangan $(1,3)$ harus ditambahkan.
+ \item Dari $(2,3)$ dan $(3,4)$, pasangan $(2,4)$ harus ditambahkan.
+ \item Setelah $(1,3)$ ditambahkan, pasangan $(1,3)$ dan $(3,4)$ mengharuskan adanya $(1,4)$.
+\end{itemize}
+Jadi, relasi hasilnya adalah
+\[
+ R'=\{(1,2),(2,3),(3,4),(1,3),(2,4),(1,4)\}.
+\]
+Relasi $R'$ memuat tepat semua pasangan $(a,b)$ pada $A$ dengan $a<b$. Jika $a<b$ dan $b<c$, maka $a<c$, sehingga $R'$ transitif.
+
+Ketiga pasangan tambahan tadi wajib ada pada setiap relasi transitif yang memuat $R$. Karena ketiganya juga sudah cukup, jumlah minimum pasangan yang harus ditambahkan adalah $\boxed{3}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Menguji suatu dugaan (HOTS)]
+Pada $A=\{1,2,3\}$ diberikan dua relasi simetris,
+\[
+ R=\{(1,2),(2,1)\},\qquad
+ S=\{(2,3),(3,2)\}.
+\]
+Seorang mahasiswa menduga bahwa komposisi dua relasi simetris selalu simetris. Gunakan $S\circ R$ untuk menguji dugaan tersebut.
+\end{latihan}
+\begin{jawab}
+Kedua relasi memang simetris karena setiap pasangan mempunyai pasangan balik. Untuk menentukan $S\circ R$, ikuti $R$ terlebih dahulu, kemudian $S$.
+\begin{itemize}
+ \item Dari 1, relasi $R$ menuju 2, lalu relasi $S$ menuju 3. Jadi $(1,3)\in S\circ R$.
+ \item Dari 2, relasi $R$ menuju 1. Tidak ada pasangan dalam $S$ yang berawal dari 1.
+ \item Dari 3, tidak ada pasangan dalam $R$ yang dapat diikuti.
+\end{itemize}
+Dengan demikian,
+\[
+ \boxed{S\circ R=\{(1,3)\}}.
+\]
+Pasangan $(1,3)$ tersedia, tetapi pasangan balik $(3,1)$ tidak tersedia. Jadi $S\circ R$ tidak simetris.
+
+Dugaan mahasiswa tersebut salah. Satu contoh tandingan sudah cukup untuk menunjukkan bahwa pernyataan yang menggunakan kata \emph{selalu} tidak berlaku secara umum.
+\end{jawab}
+
 \section{Teori Graf}
 Perhatikan titik dan sisi pada setiap graf. Pada soal graf berbobot, panjang lintasan dihitung dengan menjumlahkan bobot sisi yang dilalui.
 
@@ -422,6 +469,87 @@ Selanjutnya pilih $C$. Melalui $C$, jarak ke $D$ diperbaiki menjadi $3+2=5$. Ket
 \[
  \boxed{A-B-C-D},\qquad \text{panjang}=2+1+2=\boxed{5}.
 \]
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Menghubungkan dua bagian graf (HOTS)]
+Suatu graf sederhana tak berarah terdiri atas dua lintasan seperti gambar berikut.
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw,minimum size=7mm}]
+ \node (A) at (0,0) {$A$};
+ \node (B) at (1.4,0) {$B$};
+ \node (C) at (2.8,0) {$C$};
+ \node (D) at (0,-1.6) {$D$};
+ \node (E) at (1.4,-1.6) {$E$};
+ \node (F) at (2.8,-1.6) {$F$};
+ \draw (A)--(B)--(C) (D)--(E)--(F);
+\end{tikzpicture}
+\end{center}
+Tambahkan sesedikit mungkin sisi agar graf menjadi terhubung dan mempunyai sirkuit Euler. Sisi yang sudah ada tidak boleh dihapus. Tentukan sisi tambahan dan jelaskan mengapa jumlahnya minimum.
+\end{latihan}
+\begin{jawab}
+Graf semula mempunyai empat titik berderajat ganjil, yaitu $A,C,D,F$. Titik $B$ dan $E$ berderajat 2.
+
+Agar terdapat sirkuit Euler, graf harus terhubung dan setiap titik harus berderajat genap. Penambahan satu sisi hanya mengubah derajat kedua titik ujungnya. Karena ada empat titik ganjil, sedikitnya dua sisi harus ditambahkan.
+
+Tambahkan sisi $AD$ dan $CF$.
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw,minimum size=7mm}]
+ \node (A) at (0,0) {$A$};
+ \node (B) at (1.4,0) {$B$};
+ \node (C) at (2.8,0) {$C$};
+ \node (D) at (0,-1.6) {$D$};
+ \node (E) at (1.4,-1.6) {$E$};
+ \node (F) at (2.8,-1.6) {$F$};
+ \draw (A)--(B)--(C) (D)--(E)--(F);
+ \draw[thick,dashed] (A)--(D) (C)--(F);
+\end{tikzpicture}
+\end{center}
+Graf hasilnya terhubung dan setiap titik berderajat 2. Salah satu sirkuit Euler adalah $A-B-C-F-E-D-A$.
+
+Karena dua sisi diperlukan dan dua sisi sudah cukup, jumlah minimum sisi tambahan adalah $\boxed{2}$.
+\end{jawab}
+
+\begin{latihan}[Latihan \thenomorlatihan: Merancang sisi baru (HOTS)]
+Perhatikan graf berbobot tak berarah berikut. Akan ditambahkan sisi baru $BC$ dengan bobot bilangan bulat positif $x$, seperti ditunjukkan oleh garis putus-putus.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+ \node[circle,draw,minimum size=7mm] (A) at (0,0) {$A$};
+ \node[circle,draw,minimum size=7mm] (B) at (2,1.3) {$B$};
+ \node[circle,draw,minimum size=7mm] (C) at (2,-1.3) {$C$};
+ \node[circle,draw,minimum size=7mm] (D) at (4,0) {$D$};
+ \draw (A)--node[above left] {$1$}(B)
+       (B)--node[above right] {$6$}(D)
+       (A)--node[below left] {$5$}(C)
+       (C)--node[below right] {$2$}(D);
+ \draw[dashed,thick] (B)--node[right] {$x$}(C);
+\end{tikzpicture}
+\end{center}
+Tentukan nilai terbesar $x$ agar penambahan sisi $BC$ membuat jarak terpendek dari $A$ ke $D$ menjadi lebih kecil daripada sebelumnya.
+\end{latihan}
+\begin{jawab}
+Sebelum sisi $BC$ ditambahkan, terdapat dua lintasan dari $A$ ke $D$:
+\[
+\begin{array}{c|c}
+\text{Lintasan}&\text{Panjang}\\ \hline
+ A-B-D&1+6=7\\
+ A-C-D&5+2=7
+\end{array}
+\]
+Jarak terpendek semula adalah 7. Setelah sisi $BC$ ditambahkan, terdapat dua lintasan baru:
+\[
+\begin{array}{c|c}
+\text{Lintasan}&\text{Panjang}\\ \hline
+ A-B-C-D&1+x+2=3+x\\
+ A-C-B-D&5+x+6=11+x
+\end{array}
+\]
+Karena $x>0$, lintasan kedua tidak mungkin lebih pendek daripada 7. Agar lintasan pertama lebih pendek daripada jarak semula, harus berlaku
+\[
+ 3+x<7\quad\Longleftrightarrow\quad x<4.
+\]
+Karena $x$ bilangan bulat positif, nilai yang memenuhi adalah $1,2,3$. Jadi nilai terbesar yang diperbolehkan adalah $\boxed{x=3}$. Pada nilai tersebut, jarak terpendek menjadi $3+3=6$.
+
+Jika $x=4$, lintasan baru hanya menyamai jarak semula. Oleh karena itu, $x=4$ tidak memenuhi permintaan soal.
 \end{jawab}
 
 \end{document}

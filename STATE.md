@@ -217,6 +217,13 @@ Cakupan UAS adalah pertemuan 9–15. Buat kisi-kisi dan soal tanpa jawaban. Soal
 - Pemeriksaan naskah: 20 environment latihan dan 20 pembahasan, lima per bagian, nesting environment seimbang; perhitungan, pasangan relasi, derajat, lintasan, dan tabel Dijkstra diperiksa secara matematis. Commit sumber: [f257d1e](https://github.com/aryafilan/modul-matematika-diskrit/commit/f257d1ea8af6462650fb30c8b73729f76ffa30df).
 - [Build GitHub Actions](https://github.com/aryafilan/modul-matematika-diskrit/actions/runs/48990626028) terpantau sedang berjalan saat pemeriksaan. PDF terbaru, log akhir, dan visual belum diverifikasi; jangan menganggap PDF lama sudah sesuai revisi. Next action: periksa hasil build dan PDF baru, kemudian gunakan paket sebagai dasar penyusunan soal UAS jika disetujui pengguna.
 
+
+### Penambahan Latihan HOTS UAS (13 Desember 2026)
+
+- Ditambahkan masing-masing dua soal HOTS pada Relasi dan Teori Graf tanpa mengganti 20 soal sebelumnya. Jumlah baru: 24 soal dengan pembahasan (5, 5, 7, 7). HOTS menguji minimalitas penambahan pasangan untuk transitivitas, contoh tandingan simetri komposisi, minimalitas penambahan sisi untuk sirkuit Euler, dan batas bobot sisi agar jarak terpendek berkurang. Semua soal memakai objek kecil dan perhitungan manual.
+- Pemeriksaan struktur: 24 soal dan 24 pembahasan, empat soal berlabel HOTS, environment dan kurung kurawal seimbang. Audit matematis mencakup enumerasi seluruh kemungkinan penambahan pasangan (minimum 3) dan sisi (minimum 2), pemeriksaan komposisi, serta perbandingan empat lintasan (bobot maksimum sisi baru 3).
+- Source terverifikasi pada [commit 3c58614](https://github.com/aryafilan/modul-matematika-diskrit/commit/3c58614f2cf95da913845a6811166d3c357c3d96). [Build PDF](https://github.com/aryafilan/modul-matematika-diskrit/actions/runs/49024907808) sedang berjalan saat diperiksa. PDF dan visual hasil revisi belum diverifikasi. Next action: periksa hasil build dan tata letak PDF versi 24 soal.
+
 ### Daftar pertemuan
 
 - [ ] Struktur proyek dan gaya LaTeX ditentukan.
