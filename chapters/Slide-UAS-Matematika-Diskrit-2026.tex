@@ -1,7 +1,32 @@
 % !TeX program = xelatex
 \documentclass[aspectratio=169,10pt]{beamer}
-\usepackage{lmodern}
+\usepackage{fontspec}
 \usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usefonttheme{professionalfonts}
+\usefonttheme[onlymath]{serif}
+% Use the repository's bundled Hanken Grotesk fonts.
+\IfFileExists{../assets/fonts/HankenGrotesk-Regular.ttf}
+  {\newcommand{\hankenpath}{../assets/fonts/}}
+  {\newcommand{\hankenpath}{assets/fonts/}}
+\setsansfont{HankenGrotesk}[
+  Path=\hankenpath,
+  Extension=.ttf,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic
+]
+\setmainfont{HankenGrotesk}[
+  Path=\hankenpath,
+  Extension=.ttf,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic
+]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
 \usepackage{tikz}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{headline}{}
