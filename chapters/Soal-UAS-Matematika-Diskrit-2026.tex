@@ -82,13 +82,13 @@ dengan $a_n$ menyatakan hasil pengamatan pada tahap ke-$n$, serta $p$ dan $q$ me
 
 Diberikan suatu graf sederhana tak berarah $G$ sebagai berikut.
 \begin{center}
-\begin{tikzpicture}[x=1.65cm,y=1cm,vertex/.style={circle,draw,thick,minimum size=7mm,inner sep=1pt}]
-  \node[vertex] (A) at (0,0) {$A$};
-  \node[vertex] (B) at (1,0) {$B$};
-  \node[vertex] (C) at (2,0) {$C$};
-  \node[vertex] (D) at (3,0) {$D$};
-  \node[vertex] (E) at (4,0) {$E$};
-  \draw[thick] (A)--(B)--(C)--(D)--(E);
+\begin{tikzpicture}[x=1.65cm,y=1cm,vertex/.style={circle,fill=black,inner sep=0pt,minimum size=3.2pt,outer sep=0pt}]
+  \node[vertex,label=above:{$a$}] (a) at (0,0) {};
+  \node[vertex,label=above:{$b$}] (b) at (1,0) {};
+  \node[vertex,label=above:{$c$}] (c) at (2,0) {};
+  \node[vertex,label=above:{$d$}] (d) at (3,0) {};
+  \node[vertex,label=above:{$e$}] (e) at (4,0) {};
+  \draw (a)--(b)--(c)--(d)--(e);
 \end{tikzpicture}
 \end{center}
 Pada himpunan titik graf $G$, didefinisikan relasi $R$ dengan
@@ -97,7 +97,7 @@ Pada himpunan titik graf $G$, didefinisikan relasi $R$ dengan
 \]
 
 \begin{enumerate}
-  \item Tentukan matriks relasi $R$ dengan urutan titik $A,B,C,D,E$, kemudian selidiki apakah $R$ bersifat refleksif, simetris, antisimetris, dan transitif.
+  \item Tentukan matriks relasi $R$ dengan urutan titik $a,b,c,d,e$, kemudian selidiki apakah $R$ bersifat refleksif, simetris, antisimetris, dan transitif.
   \item Tentukan banyak sisi minimum yang harus ditambahkan pada $G$ agar relasi $R$ menjadi transitif, dengan himpunan titik tetap. Sebutkan sisi-sisi tersebut dan jelaskan mengapa jumlahnya minimum.
 \end{enumerate}
 
