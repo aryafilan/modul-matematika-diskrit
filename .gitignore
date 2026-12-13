@@ -1,5 +1,7 @@
 # Local build and cache
-/build/
+# Ignore local build directories at every depth
+build/
+.build/
 **/__pycache__/
 *.pyc
 *.aux
