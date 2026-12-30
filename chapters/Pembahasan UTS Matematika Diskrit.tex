@@ -1,0 +1,191 @@
+% !TeX program = xelatex
+% Pembahasan untuk chapters/Soal UTS Matematika Diskrit.tex.
+\documentclass{../class/moduluin2026}
+\input{konfigurasi-mandiri}
+
+\judulmodul{Matematika Diskrit}
+\sesi{Pembahasan UTS}
+\topik{Semester Ganjil 2026/2027}
+\footerteks{Matematika Diskrit --- Pembahasan UTS}
+\hypersetup{pdftitle={Pembahasan UTS Matematika Diskrit}}
+\showdraftnotesfalse
+\setlist[enumerate]{label=\alph*.,leftmargin=1.7em,itemsep=3pt}
+
+\begin{document}
+\modulmainmatter
+
+\section{Soal 1: Induksi Matematika}
+
+\begin{latihan}[Soal Nomor 1 (40 poin)]
+Barisan Fibonacci didefinisikan secara rekursif oleh
+\[
+  F_0=0,\qquad F_1=1,\qquad
+  F_{n+2}=F_{n+1}+F_n \quad (n\in\Z_{\ge 0}).
+\]
+Buktikan dengan induksi matematika bahwa untuk setiap $n\in\Z_{\ge 0}$ berlaku
+\[
+  F_n\text{ genap}\quad\Longleftrightarrow\quad n\text{ habis dibagi }3.
+\]
+\end{latihan}
+
+\begin{jawab}[Pembahasan 1]
+\textbf{Ide.} Beberapa suku pertama adalah $0,1,1,2,3,5,8,\ldots$ dengan pola genap, ganjil, ganjil yang berulang setiap tiga suku. Karena itu, kita bandingkan $F_n$ dengan $F_{n-3}$ dan memakai induksi kuat dengan tiga kasus basis.
+
+\textbf{Langkah 1: Menghubungkan suku yang berjarak tiga.}
+
+Untuk setiap bilangan bulat $n\ge 3$, gunakan definisi barisan dua kali:
+\[
+\begin{aligned}
+  F_n&=F_{n-1}+F_{n-2}\\
+     &=(F_{n-2}+F_{n-3})+F_{n-2}\\
+     &=2F_{n-2}+F_{n-3}.
+\end{aligned}
+\]
+Bilangan $2F_{n-2}$ selalu genap. Jadi, $F_n$ dan $F_{n-3}$ sama-sama genap atau sama-sama ganjil:
+\begin{equation}\label{eq:paritas}
+  F_n\text{ genap}\quad\Longleftrightarrow\quad F_{n-3}\text{ genap}.
+\end{equation}
+
+\textbf{Langkah 2: Menyatakan $P(n)$ dan memeriksa basis.}
+
+Misalkan $P(n)$ adalah pernyataan ``$F_n$ genap jika dan hanya jika $n$ habis dibagi $3$''.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $F_n$ & $F_n$ genap? & $n$ habis dibagi $3$?\\
+\midrule
+$0$ & $0$ & Ya & Ya\\
+$1$ & $1$ & Tidak & Tidak\\
+$2$ & $1$ & Tidak & Tidak\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Pada setiap baris, kedua jawaban sama. Jadi, $P(0)$, $P(1)$, dan $P(2)$ benar. Tiga basis diperlukan karena langkah induksi mundur sejauh tiga indeks.
+
+\textbf{Langkah 3: Langkah induksi.}
+
+Ambil sebarang bilangan bulat $n\ge 3$ dan andaikan $P(m)$ benar untuk setiap bilangan bulat $m$ dengan $0\le m<n$. Karena $0\le n-3<n$, pernyataan $P(n-3)$ benar. Dengan demikian,
+\[
+\begin{aligned}
+  F_n\text{ genap}
+  &\Longleftrightarrow F_{n-3}\text{ genap} &&\text{(dari \eqref{eq:paritas})}\\
+  &\Longleftrightarrow 3\mid(n-3) &&\text{(hipotesis induksi)}\\
+  &\Longleftrightarrow 3\mid n &&\text{(karena $n=(n-3)+3$)}.
+\end{aligned}
+\]
+Jadi, $P(n)$ benar.
+
+\textbf{Kesimpulan.} Berdasarkan induksi kuat, untuk setiap $n\in\Z_{\ge 0}$, bilangan $F_n$ genap jika dan hanya jika $n$ habis dibagi $3$.
+\end{jawab}
+
+\begin{catatan}
+Setiap langkah pada rangkaian di atas berupa ekuivalensi, sehingga kedua arah pernyataan terbukti sekaligus. Bukti yang hanya menunjukkan ``jika $3\mid n$, maka $F_n$ genap'' belum lengkap karena belum menjelaskan mengapa $F_n$ ganjil untuk $n$ lainnya.
+\end{catatan}
+
+\clearpage
+\section{Soal 2: Prinsip Sarang Merpati}
+
+\begin{latihan}[Soal Nomor 2 (25 poin)]
+Dalam suatu kelompok terdapat $n\ge 2$ orang. Hubungan saling mengenal bersifat timbal balik, dan seseorang tidak dianggap mengenal dirinya sendiri. Buktikan bahwa selalu terdapat dua orang yang mempunyai jumlah kenalan yang sama di dalam kelompok tersebut. Nyatakan dengan jelas objek dan kategori yang Anda gunakan.
+\end{latihan}
+
+\begin{jawab}[Pembahasan 2]
+\textbf{Langkah 1: Menentukan objek dan kategori.}
+
+\begin{itemize}
+  \item \textbf{Objek:} $n$ orang dalam kelompok.
+  \item \textbf{Kategori:} jumlah kenalan yang dimiliki seseorang di dalam kelompok.
+\end{itemize}
+
+Setiap orang dapat mengenal paling sedikit $0$ dan paling banyak $n-1$ orang lain. Jadi, nilai yang mungkin adalah
+\[
+  0,1,2,\ldots,n-1.
+\]
+Ada $n$ nilai untuk $n$ orang, sehingga prinsip sarang merpati belum dapat langsung dipakai. Banyak kategori perlu dikurangi terlebih dahulu.
+
+\textbf{Langkah 2: Menunjukkan bahwa nilai $0$ dan $n-1$ tidak muncul bersamaan.}
+
+Andaikan ada orang $A$ dengan $0$ kenalan dan orang $B$ dengan $n-1$ kenalan. Karena $n\ge 2$, kedua nilai itu berbeda, sehingga $A$ dan $B$ adalah dua orang yang berbeda. Orang $B$ mengenal semua orang lain, termasuk $A$. Hubungan saling mengenal bersifat timbal balik, sehingga $A$ juga mengenal $B$. Hal ini bertentangan dengan $A$ yang tidak mempunyai kenalan.
+
+\textbf{Langkah 3: Menerapkan prinsip sarang merpati.}
+
+Dari Langkah 2, hanya ada dua kemungkinan.
+\begin{enumerate}
+  \item Tidak ada orang dengan $0$ kenalan. Semua jumlah kenalan berada dalam $\{1,2,\ldots,n-1\}$.
+  \item Ada orang dengan $0$ kenalan. Akibatnya, tidak ada orang dengan $n-1$ kenalan, dan semua jumlah kenalan berada dalam $\{0,1,\ldots,n-2\}$.
+\end{enumerate}
+Pada setiap kemungkinan hanya tersedia $n-1$ kategori untuk $n$ orang. Karena $n>n-1$, sedikitnya dua orang berada pada kategori yang sama.
+
+\textbf{Kesimpulan.} Selalu terdapat dua orang yang mempunyai jumlah kenalan yang sama.
+\end{jawab}
+
+\begin{catatan}
+Sifat timbal balik diperlukan pada Langkah 2. Tanpa sifat itu, $B$ dapat mengenal $A$ walaupun $A$ tidak mengenal $B$, sehingga nilai $0$ dan $n-1$ dapat muncul bersamaan.
+\end{catatan}
+
+\clearpage
+\section{Soal 3: Pencacahan}
+
+\begin{latihan}[Soal Nomor 3 (35 poin)]
+Tentukan banyak tripel terurut bilangan bulat tak negatif $(x,y,z)$ yang memenuhi
+\[
+  x+y+z=12
+\]
+dengan $x$, $y$, dan $z$ saling berbeda. Jelaskan model atau pembagian kasus yang digunakan sehingga tidak ada tripel yang terlewat atau dihitung lebih dari sekali.
+\end{latihan}
+
+\begin{jawab}[Pembahasan 3]
+\textbf{Ide.} Hitung semua tripel tanpa syarat berbeda, kemudian kurangi dengan tripel yang mempunyai sedikitnya dua komponen sama.
+
+\textbf{Langkah 1: Menghitung semua tripel.}
+
+Setiap tripel $(x,y,z)$ sesuai dengan tepat satu susunan $12$ bintang dan $2$ sekat: $x$, $y$, dan $z$ adalah banyak bintang sebelum sekat pertama, di antara kedua sekat, dan setelah sekat kedua. Kita memilih posisi $2$ sekat dari $14$ tempat, sehingga banyak tripel adalah
+\[
+  \binom{12+2}{2}=\binom{14}{2}=91.
+\]
+
+\textbf{Langkah 2: Menghitung tripel yang ketiga komponennya sama.}
+
+Dari $x=y=z$ diperoleh $3x=12$, sehingga $x=4$. Hanya ada $1$ tripel, yaitu $(4,4,4)$.
+
+\textbf{Langkah 3: Menghitung tripel yang tepat dua komponennya sama.}
+
+Tinjau dahulu $x=y$. Persamaannya menjadi $2x+z=12$, atau $z=12-2x$. Syarat $z\ge 0$ dipenuhi oleh $x=0,1,\ldots,6$, sehingga ada $7$ tripel:
+\[
+  (0,0,12),\ (1,1,10),\ (2,2,8),\ (3,3,6),\ (4,4,4),\ (5,5,2),\ (6,6,0).
+\]
+Tripel $(4,4,4)$ sudah dihitung pada Langkah 2. Jadi, ada $7-1=6$ tripel dengan $x=y\ne z$.
+
+Pasangan yang sama dapat berupa $x=y$, $y=z$, atau $x=z$. Ketiganya mempunyai banyak tripel yang sama karena peran ketiga variabel dalam persamaan setara. Ketiga kasus itu juga tidak bertumpang tindih, sebab masing-masing mensyaratkan komponen yang tersisa berbeda. Banyak tripel yang tepat dua komponennya sama adalah
+\[
+  3\cdot 6=18.
+\]
+
+\textbf{Langkah 4: Mengurangkan.}
+
+Setiap tripel termasuk tepat satu dari tiga jenis: ketiga komponennya sama, tepat dua komponennya sama, atau semuanya berbeda. Jadi, banyak tripel yang diminta adalah
+\[
+  91-1-18=\boxed{72}.
+\]
+
+\textbf{Pemeriksaan.} Tripel dengan komponen berbeda dapat dikelompokkan menurut himpunan nilainya, dan setiap himpunan $\{a,b,c\}$ menghasilkan $3!=6$ tripel terurut. Daftarkan himpunan tersebut dengan $a<b<c$ dan $a+b+c=12$.
+
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+$a$ & Himpunan $\{a,b,c\}$ & Banyak\\
+\midrule
+$0$ & $\{0,1,11\},\{0,2,10\},\{0,3,9\},\{0,4,8\},\{0,5,7\}$ & $5$\\
+$1$ & $\{1,2,9\},\{1,3,8\},\{1,4,7\},\{1,5,6\}$ & $4$\\
+$2$ & $\{2,3,7\},\{2,4,6\}$ & $2$\\
+$3$ & $\{3,4,5\}$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Seluruhnya ada $12$ himpunan, sehingga banyak tripel adalah $12\cdot 6=72$. Hasil ini sama dengan perhitungan sebelumnya.
+\end{jawab}
+
+\end{document}
