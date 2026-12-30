@@ -30,84 +30,30 @@ dengan $a_n$ menyatakan hasil pengamatan pada tahap ke-$n$, serta $p$ dan $q$ me
 \end{latihan}
 
 \begin{jawab}[Pembahasan 1(a)]
-\textbf{Langkah 1: Menentukan $p$ dan $q$.}
+Substitusi $n=2$ dan $n=3$ ke dalam relasi menghasilkan
+\[
+  3p+q=7,\qquad 7p+3q=15.
+\]
+Dari $q=7-3p$ diperoleh $7p+3(7-3p)=15$, sehingga $\boxed{p=3}$ dan $\boxed{q=-2}$.
 
-Diketahui $a_0=1$, $a_1=3$, $a_2=7$, dan $a_3=15$. Gunakan relasi untuk $n=2$ dan $n=3$:
-\[
-\begin{aligned}
-  a_2=pa_1+qa_0 &\quad\Longrightarrow\quad 3p+q=7,\\
-  a_3=pa_2+qa_1 &\quad\Longrightarrow\quad 7p+3q=15.
-\end{aligned}
-\]
-Dari persamaan pertama, $q=7-3p$. Substitusikan ke persamaan kedua:
-\[
-  7p+3(7-3p)=15
-  \quad\Longrightarrow\quad 21-2p=15
-  \quad\Longrightarrow\quad p=3.
-\]
-Akibatnya, $q=7-9=-2$. Jadi, $\boxed{p=3}$ dan $\boxed{q=-2}$, sehingga
-\[
-  a_n=3a_{n-1}-2a_{n-2},\qquad n\ge 2.
-\]
-
-\textbf{Langkah 2: Menyelesaikan persamaan karakteristik.}
-
-Relasi tersebut linier homogen berorde dua. Persamaan karakteristiknya adalah
-\[
-  r^2-3r+2=0
-  \quad\Longleftrightarrow\quad (r-1)(r-2)=0.
-\]
-Akarnya berbeda, yaitu $1$ dan $2$, sehingga bentuk umum solusinya adalah
-\[
-  a_n=A\cdot 1^n+B\cdot 2^n=A+B\,2^n.
-\]
-
-\needspace{5\baselineskip}
-\textbf{Langkah 3: Menggunakan nilai awal.}\par\nopagebreak
-
-Dari $a_0=1$ dan $a_1=3$ diperoleh
-\[
-  A+B=1,\qquad A+2B=3.
-\]
-Selisih kedua persamaan adalah $B=2$, sehingga $A=-1$. Jadi,
+Persamaan karakteristiknya $r^2-3r+2=(r-1)(r-2)=0$ dengan akar $1$ dan $2$. Jadi, $a_n=A+B\,2^n$. Dari $a_0=A+B=1$ dan $a_1=A+2B=3$ diperoleh $B=2$ dan $A=-1$, sehingga
 \[
   \boxed{a_n=2^{n+1}-1,\qquad n\ge 0}.
 \]
-
-\textbf{Pemeriksaan.} Untuk $n=0,1,2,3$, rumus tersebut menghasilkan $1,3,7,15$, sesuai dengan data.
 \end{jawab}
 
 \begin{jawab}[Pembahasan 1(b)]
-\textbf{Langkah 1: Menentukan rumus $a_n$ dalam $k$.}
-
-Relasinya tidak berubah, sehingga bentuk umum $a_n=A+B\,2^n$ tetap berlaku. Yang berubah hanya konstantanya. Dari $a_0=1$ dan $a_1=k$ diperoleh
+Bentuk umum $a_n=A+B\,2^n$ tetap berlaku. Dari $A+B=1$ dan $A+2B=k$ diperoleh $B=k-1$ dan $A=2-k$, sehingga
 \[
-  A+B=1,\qquad A+2B=k
-  \quad\Longrightarrow\quad B=k-1,\quad A=2-k.
-\]
-Jadi,
-\[
-  a_n=(2-k)+(k-1)2^n=1+(k-1)(2^n-1),\qquad n\ge 0.
-\]
-Bentuk terakhir memudahkan pemeriksaan tanda karena $2^n-1\ge 0$ untuk setiap $n\ge 0$.
-
-\textbf{Langkah 2: Syarat perlu.}
-
-Agar semua suku positif, khususnya $a_1=k$ harus positif. Karena $k$ bilangan bulat, haruslah $k\ge 1$.
-
-\textbf{Langkah 3: Syarat tersebut juga cukup.}
-
-Misalkan $k\ge 1$. Maka $k-1\ge 0$ dan $2^n-1\ge 0$, sehingga
-\[
-  a_n=1+(k-1)(2^n-1)\ge 1>0\qquad\text{untuk setiap } n\ge 0.
+  a_n=(2-k)+(k-1)2^n=1+(k-1)(2^n-1).
 \]
 
-\textbf{Kesimpulan.} Semua suku positif jika dan hanya jika $\boxed{k\ge 1}$, yaitu $k\in\{1,2,3,\ldots\}$.
+\textbf{Syarat perlu.} Suku $a_1=k$ harus positif. Karena $k$ bilangan bulat, haruslah $k\ge 1$.
+
+\textbf{Syarat cukup.} Jika $k\ge 1$, maka $(k-1)(2^n-1)\ge 0$, sehingga $a_n\ge 1>0$ untuk setiap $n\ge 0$.
+
+Jadi, semua suku positif jika dan hanya jika $\boxed{k\ge 1}$.
 \end{jawab}
-
-\begin{catatan}
-Nilai $k=1$ termasuk jawaban. Pada kasus ini $a_n=1$ untuk setiap $n\ge 0$, sehingga barisannya konstan dan tetap positif. Memeriksa beberapa suku pertama saja belum cukup; Langkah 3 diperlukan untuk menjamin \emph{semua} suku positif.
-\end{catatan}
 
 \clearpage
 \section{Soal 2: Relasi dan Teori Graf}
@@ -132,9 +78,7 @@ Pada himpunan titik graf $G$, didefinisikan relasi $R$ dengan
 \end{latihan}
 
 \begin{jawab}[Pembahasan 2(a)]
-\textbf{Langkah 1: Menyusun matriks relasi.}
-
-Entri baris $u$ kolom $v$ bernilai $1$ jika $uRv$ dan bernilai $0$ jika tidak. Syarat $u=v$ mengisi diagonal utama dengan $1$. Sisi $ab$, $bc$, $cd$, dan $de$ mengisi entri tepat di atas dan di bawah diagonal. Jadi,
+\begin{minipage}[c]{0.34\linewidth}
 \[
   M_R=
   \begin{bmatrix}
@@ -143,71 +87,30 @@ Entri baris $u$ kolom $v$ bernilai $1$ jika $uRv$ dan bernilai $0$ jika tidak. S
     0&1&1&1&0\\
     0&0&1&1&1\\
     0&0&0&1&1
-  \end{bmatrix}.
+  \end{bmatrix}
 \]
-
-\textbf{Langkah 2: Memeriksa sifat relasi.}
-
-\begin{itemize}
-  \item \textbf{Refleksif.} Untuk setiap titik $u$ berlaku $u=u$, sehingga $uRu$. Pada matriks, semua entri diagonal bernilai $1$.
-  \item \textbf{Simetris.} Jika $uRv$, maka $u=v$ atau $u$ bertetangga dengan $v$. Graf $G$ tak berarah, sehingga $v=u$ atau $v$ bertetangga dengan $u$. Jadi, $vRu$. Pada matriks, $M_R=M_R^{T}$.
-  \item \textbf{Tidak antisimetris.} Berlaku $aRb$ dan $bRa$, padahal $a\ne b$.
-  \item \textbf{Tidak transitif.} Berlaku $aRb$ dan $bRc$, tetapi $a\ne c$ dan $a$ tidak bertetangga dengan $c$, sehingga $aRc$ tidak berlaku.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.63\linewidth}
+\begin{itemize}[nosep]
+  \item \textbf{Refleksif:} $u=u$, sehingga $uRu$ untuk setiap titik $u$.
+  \item \textbf{Simetris:} $G$ tak berarah, sehingga $uRv$ mengakibatkan $vRu$.
+  \item \textbf{Tidak antisimetris:} $aRb$ dan $bRa$, tetapi $a\ne b$.
+  \item \textbf{Tidak transitif:} $aRb$ dan $bRc$, tetapi $aRc$ tidak berlaku.
 \end{itemize}
-
-\textbf{Kesimpulan.} Relasi $R$ refleksif dan simetris, tetapi tidak antisimetris dan tidak transitif.
+\end{minipage}
 \end{jawab}
 
 \begin{jawab}[Pembahasan 2(b)]
-\textbf{Ide.} Transitif berarti dua titik yang terhubung melalui satu titik perantara harus bertetangga langsung. Kita gunakan syarat ini berulang kali untuk menemukan semua sisi yang wajib ada.
+\textbf{Enam sisi wajib ditambahkan.} Agar $R$ transitif, sisi yang sudah ada memaksa munculnya sisi berikut secara berurutan.
+\begin{itemize}[nosep]
+  \item Dari $ab,bc,cd,de$: sisi $ac$ (melalui $b$), $bd$ (melalui $c$), dan $ce$ (melalui $d$).
+  \item Dari $ac,cd$ dan $bd,de$: sisi $ad$ (melalui $c$) dan $be$ (melalui $d$).
+  \item Dari $ad,de$: sisi $ae$ (melalui $d$).
+\end{itemize}
 
-\textbf{Langkah 1: Menentukan sisi yang wajib ditambahkan.}
+\textbf{Enam sisi sudah cukup.} Setelah penambahan, banyak sisi menjadi $4+6=10=\binom{5}{2}$, sehingga graf menjadi graf lengkap $K_5$. Pada $K_5$, $uRv$ berlaku untuk semua titik $u$ dan $v$, sehingga $R$ transitif.
 
-Misalkan $G'$ adalah graf setelah penambahan sisi dan relasi $R$ pada $G'$ transitif. Sisi $ab$, $bc$, $cd$, dan $de$ tetap ada di $G'$. Sifat transitif memaksa adanya sisi berikut.
-
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-Jarak dua titik pada $G$ & Alasan & Sisi yang wajib ada\\
-\midrule
-$2$ & $aRb,\ bRc$ & $ac$\\
-    & $bRc,\ cRd$ & $bd$\\
-    & $cRd,\ dRe$ & $ce$\\
-\midrule
-$3$ & $aRc,\ cRd$ & $ad$\\
-    & $bRd,\ dRe$ & $be$\\
-\midrule
-$4$ & $aRd,\ dRe$ & $ae$\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Setiap baris hanya memakai sisi yang sudah ada pada $G$ atau sudah terbukti wajib ada pada baris sebelumnya. Kedua titik pada setiap sisi baru berbeda, sehingga relasi di antara keduanya hanya dapat berlaku jika keduanya bertetangga. Jadi, sedikitnya $6$ sisi harus ditambahkan.
-
-\textbf{Langkah 2: Menunjukkan bahwa enam sisi sudah cukup.}
-
-Setelah enam sisi tersebut ditambahkan, banyak sisi menjadi $4+6=10=\binom{5}{2}$. Artinya, setiap dua titik berbeda bertetangga dan graf yang terbentuk adalah graf lengkap $K_5$.
-
-\begin{center}
-\begin{tikzpicture}
-  \foreach \nama/\sudut in {a/162,b/90,c/18,d/-54,e/-126}
-    \node[titik] (\nama) at (\sudut:1.6cm) {};
-  \foreach \nama/\sudut in {a/162,b/90,c/18,d/-54,e/-126}
-    \node at (\sudut:1.95cm) {$\nama$};
-  \draw[thick] (a)--(b)--(c)--(d)--(e);
-  \draw[thick,dashed] (a)--(c) (b)--(d) (c)--(e) (a)--(d) (b)--(e) (a)--(e);
-\end{tikzpicture}
-
-{\small Garis utuh: sisi semula. Garis putus-putus: sisi tambahan.}
-\end{center}
-
-Pada $K_5$, $uRv$ berlaku untuk semua titik $u$ dan $v$. Akibatnya, jika $uRv$ dan $vRw$, maka $uRw$ juga berlaku. Jadi, $R$ transitif.
-
-\textbf{Kesimpulan.} Banyak sisi minimum yang harus ditambahkan adalah $\boxed{6}$, yaitu
-\[
-  ac,\quad ad,\quad ae,\quad bd,\quad be,\quad ce.
-\]
-Jumlah ini minimum karena setiap sisi tersebut wajib ada menurut Langkah 1, dan keenamnya sudah cukup menurut Langkah 2.
+Jadi, banyak sisi minimum adalah $\boxed{6}$, yaitu $ac,\ ad,\ ae,\ bd,\ be,\ ce$.
 \end{jawab}
 
 \end{document}
